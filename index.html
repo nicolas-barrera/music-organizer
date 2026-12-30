@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Music Organizer V12.2.1</title>
+<title>Music Organizer V12.3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f6f8;--card:#fff;--text:#17181c;--muted:#737780;--line:#e3e5e9;--accent:#111827;--red:#ef4444;--orange:#f59e0b;--green:#22c55e}
@@ -131,6 +131,26 @@ body.dark .result:hover{background:#20243a}
 .cf-pl{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:13px;font-weight:600}
 .cf-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
 @media (max-width:640px){.ed-head{flex-wrap:wrap}.ed-cover{width:72px;height:72px}.ed-head-side{flex-direction:row;width:100%;justify-content:space-between}#editor .grid{grid-template-columns:1fr 1fr}#editor .playlists{grid-template-columns:1fr}.ed-actions{margin:16px -16px 0;padding:10px 16px}}
+/* ===== V12.3 sync, home, versus ===== */
+.card{scroll-margin-top:84px}
+.sync-pill{display:inline-flex;align-items:center;gap:7px;padding:10px 13px}.sync-pill .dot{width:9px;height:9px;border-radius:50%;display:inline-block}.pill-n{background:var(--orange);color:#1c1300;border-radius:999px;font-size:11px;font-weight:800;padding:2px 7px}
+#toolFind{width:100%;padding:11px 13px;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--text);margin-bottom:6px}
+.menu-items{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.menu-items button{text-align:left;display:flex;flex-direction:column;gap:2px;align-items:flex-start}.menu-items button>span{font-weight:400;font-size:12px;color:var(--muted)}.menu-items button.active>span{color:inherit}.menu-items button.active::before{content:none!important}
+.menu-group.finding:not([open])>.menu-items{display:grid!important}.menu-group.finding::details-content{content-visibility:visible;block-size:auto}
+.home-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.home-tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow)}
+.home-n{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.15}.home-t b{display:block;font-size:14px}.home-t span{font-size:13px;color:var(--muted)}.home-b{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}.home-b button{font-size:13px;padding:8px 11px}
+.hub-flow{display:flex;align-items:stretch;gap:10px;margin:14px 0 4px}.hub-node{flex:1;background:var(--soft);border-radius:14px;padding:11px 14px}.hub-node b{display:block;font-size:14px}.hub-node span{font-size:13px;color:var(--muted)}.hub-arrow{align-self:center;font-size:22px;color:var(--muted)}
+.hub-group{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px}.hub-group.on{border-color:var(--accent)}.hub-head{display:flex;gap:12px;align-items:center}.hub-icon{font-size:20px}.hub-title .song{font-weight:700;font-size:15px}.hub-title .artist{font-size:13px;color:var(--muted);margin-top:2px}.hub-title{flex:1;min-width:0}.hub-act{max-width:290px;font-weight:600}
+.hub-group>details>summary,.hub-adv>summary{cursor:pointer;margin-top:8px;font-size:13px;color:var(--muted)}.hub-pl{border-top:1px solid var(--line);padding:8px 0}.hub-pl summary{cursor:pointer;font-weight:600;font-size:14px}.hub-song{display:flex;gap:8px;align-items:center;padding:5px 0 5px 22px;font-size:14px;cursor:pointer}.hub-song .sub{margin:0;font-size:13px}.hub-more{margin:6px 0 0 22px;font-size:12px}
+.hub-apply{position:sticky;bottom:0;z-index:4;background:var(--card);border-top:1px solid var(--line);margin-top:12px;padding:12px 0;display:flex;gap:12px;align-items:center;justify-content:flex-end}.hub-apply span{flex:1;font-size:14px}.hub-apply button{min-width:110px}
+.hub-note{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:9px 12px;margin-top:8px;font-size:13px}.hub-note button{font-size:12px;padding:7px 11px}
+.hub-auto{display:flex;gap:9px;align-items:flex-start;margin:16px 0 6px;font-size:14px;cursor:pointer}.hub-adv .menu-items{padding:10px 0 0}
+.save-sp{margin-top:8px;font-size:13px}.save-sp button{font-size:13px;white-space:normal;text-align:left}
+.vs-duel{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.vs-card{display:flex;flex-direction:column;gap:8px}.vs-pick{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px;background:var(--soft);color:var(--text);border:2px solid var(--line);border-radius:18px;white-space:normal}.vs-pick:hover,.vs-pick:focus-visible{border-color:var(--accent)}.vs-pick img{width:min(170px,100%);aspect-ratio:1;object-fit:cover;border-radius:12px}.vs-title{display:block;font-size:18px;font-weight:800}.vs-artist{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:3px}.vs-play{font-size:13px}
+.vs-row{display:flex;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.vs-row>b{min-width:26px}.vs-row>span:nth-child(2){flex:1;min-width:0}.vs-row .sub{margin:0;font-size:13px}
+@media(max-width:900px){.home-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.hub-head{flex-wrap:wrap}.hub-act{max-width:none;width:100%}.home-tile{padding:12px}.home-n{font-size:22px}.vs-duel{gap:8px}.vs-pick{padding:12px}.vs-title{font-size:15px}.menu-items{grid-template-columns:1fr 1fr!important}}
 </style>
 </head>
 <body>
@@ -145,15 +165,15 @@ body.dark .result:hover{background:#20243a}
   <button id="backToTop" title="Back to top">↑</button>
   <div class="top">
     <div><h1>Music Organizer</h1><div class="sub" id="accountText"></div></div>
-    <div class="top-actions top-menu">
-      <button class="secondary menu-toggle" id="mainMenuBtn" aria-expanded="false" aria-label="Open menu">☰</button>
+    <div class="top-actions top-menu" style="flex-direction:row;align-items:center">
+      <button class="secondary sync-pill" id="syncPill">Sync</button><button class="secondary menu-toggle" id="mainMenuBtn" aria-expanded="false" aria-label="Open menu">☰</button>
       <div id="topMenuPanel" class="top-menu-panel hidden">
-        <details class="menu-group" data-group="rate" open><summary>🎧 Rate &amp; Review</summary><div class="menu-items"><button class="secondary" id="randomBtn">🎲 Random Unclassified</button><button class="secondary" id="nowToggleBtn">🎧 Now Playing</button><button class="secondary toggleBtn" id="sessionBtn">🎶 Listening Session</button><button class="secondary toggleBtn" id="quickMixBtn">⚡ Quick Mix</button><button class="secondary" id="sotdBtn">🎵 Song of the Day</button><button class="secondary toggleBtn ai-only" id="autofillBtn">✨ AI Autofill</button><button class="secondary toggleBtn" id="reviewBtn">🟠 Review Orange</button><button class="secondary toggleBtn" id="suggestBtn">💡 Suggestions</button><button class="secondary toggleBtn" id="cleanupBtn">🧹 Needs Cleanup</button></div></details>
-        <details class="menu-group" data-group="library"><summary>📚 Library</summary><div class="menu-items"><button class="secondary toggleBtn" id="addSongOpenBtn">+ Add Song</button><button class="secondary toggleBtn" id="albumBtn">💿 Albums</button><button class="secondary toggleBtn" id="discoverBtn">🔭 Discover</button><button class="secondary toggleBtn" id="artistBtn">🎤 Artists</button><button class="secondary toggleBtn" id="duplicatesBtn" title="Find duplicate songs in Master">🔎 Duplicates</button></div></details>
-        <details class="menu-group" data-group="spotify"><summary>🟢 Spotify &amp; Playlists</summary><div class="menu-items"><button class="secondary toggleBtn" id="spotifyBtn">🔗 Spotify Connect &amp; Sync</button><button class="secondary toggleBtn" id="spotifyUpdateBtn">🟢 Spotify Update</button><button class="secondary toggleBtn" id="mismatchBtn">🔁 Mismatches</button><button class="secondary toggleBtn" id="orderBtn">🔀 Order &amp; Shuffle</button><button class="secondary toggleBtn" id="smartBtn">🧠 Smart Playlists</button><button class="secondary toggleBtn" id="orphanBtn">🧹 Clean Up Playlists</button><button class="secondary toggleBtn" id="staleBtn">💤 Stale Check</button><button class="secondary toggleBtn" id="healthBtn">🩺 Playlist Health</button><button class="secondary toggleBtn" id="membershipCheckBtn" title="Check which playlist sheets were read and linked">✓ Playlist Check</button></div></details>
-        <details class="menu-group" data-group="history"><summary>🕘 History</summary><div class="menu-items"><button class="secondary toggleBtn" id="latestChangesBtn">↩ Latest Changes</button><button class="secondary toggleBtn" id="activityBtn">📈 Your Activity</button><button class="secondary toggleBtn" id="pendingSyncBtn">Pending Sync <span id="pendingChangeCount" class="badge new" style="margin-left:4px">0</span></button></div></details>
-        <details class="menu-group" data-group="insights"><summary>📊 Insights</summary><div class="menu-items"><button class="secondary toggleBtn" id="statsBtn">📊 Stats</button><button class="secondary toggleBtn" id="achBtn">🏆 Achievements</button><button class="secondary toggleBtn" id="recapBtn">🎁 Recap</button><button class="secondary toggleBtn" id="overlapBtn">🧬 Overlap Finder</button></div></details>
-        <details class="menu-group" data-group="system"><summary>⚙ System</summary><div class="menu-items"><button class="secondary toggleBtn" id="settingsBtn">Settings</button><button class="secondary toggleBtn" id="backupBtn">🛟 Backups</button><button class="secondary" id="shortcutsBtn">⌨ Shortcuts</button><button class="secondary toggleBtn" id="helpBtn">❓ How it works</button><button class="secondary" id="darkModeBtn">☾ Dark Mode</button><button class="secondary" id="reloadBtn">Reload Excel</button><button class="secondary" id="logoutBtn">Sign out</button></div></details>
+        <input id="toolFind" type="search" placeholder="Find a tool... (e.g. shuffle, undo, stats)" aria-label="Find a tool" autocomplete="off">
+        <details class="menu-group" data-group="rate" open><summary>🎧 Rate songs</summary><div class="menu-items"><button class="secondary " id="randomBtn"><b>🎲 Random song</b><span>One that still needs ratings</span></button><button class="secondary toggleBtn" id="sessionBtn"><b>🎶 Listening Session</b><span>Spotify plays, you rate</span></button><button class="secondary toggleBtn" id="cleanupBtn" data-find="needs cleanup missing" ><b>🧹 Quick Fill</b><span>Only what is missing, song by song</span></button><button class="secondary toggleBtn" id="reviewBtn"><b>🟠 Review Orange</b><span>Turn maybes into yes or no</span></button><button class="secondary toggleBtn" id="suggestBtn"><b>💡 Suggestions</b><span>Unrated songs that fit a playlist</span></button><button class="secondary toggleBtn ai-only" id="autofillBtn"><b>✨ AI Autofill</b><span>AI guesses, you approve</span></button><button class="secondary " id="nowToggleBtn"><b>🎧 Now Playing bar</b><span>Show or hide it</span></button></div></details>
+        <details class="menu-group" data-group="spotify"><summary>🎵 My playlists</summary><div class="menu-items"><button class="secondary toggleBtn" id="syncHubBtn" data-find="spotify connect update push mismatches pending import clean up" ><b>🔄 Sync</b><span>Make Excel and Spotify match</span></button><button class="secondary toggleBtn" id="versusBtn" data-find="ranking duel best" ><b>⚔️ Versus</b><span>Pick the better song, build a ranking</span></button><button class="secondary toggleBtn" id="orderBtn"><b>🔀 Order &amp; Shuffle</b><span>Change the order on Spotify</span></button><button class="secondary toggleBtn" id="smartBtn"><b>🧠 Smart Playlists</b><span>Fill themselves from rules</span></button><button class="secondary toggleBtn" id="quickMixBtn"><b>⚡ Quick Mix</b><span>Send Greens to your queue</span></button><button class="secondary toggleBtn" id="healthBtn"><b>🩺 Playlist Health</b><span>A score for each playlist</span></button><button class="secondary toggleBtn" id="staleBtn"><b>💤 Stale Check</b><span>Greens you never play</span></button><button class="secondary toggleBtn" id="overlapBtn"><b>🧬 Overlap Finder</b><span>Songs in several playlists</span></button></div></details>
+        <details class="menu-group" data-group="library"><summary>📚 Library</summary><div class="menu-items"><button class="secondary toggleBtn" id="discoverBtn"><b>🔭 Discover</b><span>New songs for a playlist</span></button><button class="secondary toggleBtn" id="artistBtn"><b>🎤 Artists</b><span>Browse by artist</span></button><button class="secondary toggleBtn" id="albumBtn"><b>💿 Albums</b><span>Browse by album</span></button><button class="secondary toggleBtn" id="addSongOpenBtn"><b>+ Add Song</b><span>Type one in yourself</span></button><button class="secondary toggleBtn" id="duplicatesBtn"><b>🔎 Duplicates</b><span>Find repeated songs</span></button><button class="secondary " id="sotdBtn"><b>🎵 Song of the Day</b><span>Bring back today's pick</span></button></div></details>
+        <details class="menu-group" data-group="insights"><summary>📊 Stats &amp; history</summary><div class="menu-items"><button class="secondary toggleBtn" id="statsBtn"><b>📊 Stats</b><span>Library and Spotify listening</span></button><button class="secondary toggleBtn" id="activityBtn"><b>📈 Your Activity</b><span>Streaks and weekly chart</span></button><button class="secondary toggleBtn" id="recapBtn"><b>🎁 Recap</b><span>Week, month or year</span></button><button class="secondary toggleBtn" id="achBtn"><b>🏆 Achievements</b><span>Your medals</span></button><button class="secondary toggleBtn" id="latestChangesBtn" data-find="undo history" ><b>↩ Latest Changes</b><span>See and undo what you did</span></button></div></details>
+        <details class="menu-group" data-group="system"><summary>⚙ Settings &amp; help</summary><div class="menu-items"><button class="secondary toggleBtn" id="settingsBtn"><b>⚙ Settings</b><span>Options, playlists, AI key</span></button><button class="secondary toggleBtn" id="backupBtn" data-find="restore" ><b>🛟 Backups</b><span>Go back to an earlier moment</span></button><button class="secondary toggleBtn" id="helpBtn"><b>❓ How it works</b><span>The 1-minute version</span></button><button class="secondary " id="shortcutsBtn"><b>⌨ Shortcuts</b><span>Keyboard keys</span></button><button class="secondary " id="darkModeBtn"><b>☾ Dark Mode</b><span>Switch the look</span></button><button class="secondary " id="reloadBtn"><b>↻ Reload Excel</b><span>If you edited the file yourself</span></button><button class="secondary " id="logoutBtn"><b>Sign out</b><span>Leave Microsoft</span></button></div></details>
       </div>
     </div>
   </div>
@@ -179,6 +199,37 @@ body.dark .result:hover{background:#20243a}
     <div class="results" id="results"></div>
   </div>
 
+  <div id="homeCard" class="home-grid" aria-label="What needs you today">
+    <div class="home-tile"><div class="home-n" id="homeRateN">…</div><div class="home-t"><b>Rate</b><span id="homeRateT"></span></div><div class="home-b"><button id="homeRandom">Random song</button><button class="secondary" id="homeFill">Quick Fill</button><button class="secondary" id="homeListen">While listening</button></div></div>
+    <div class="home-tile"><div class="home-n" id="homeOrangeN">…</div><div class="home-t"><b>Decide</b><span id="homeOrangeT"></span></div><div class="home-b"><button id="homeReview">Review Orange</button></div></div>
+    <div class="home-tile"><div class="home-n" id="homeSyncN">…</div><div class="home-t"><b>Sync</b><span id="homeSyncT"></span></div><div class="home-b"><button id="homeSync">Open Sync</button></div></div>
+    <div class="home-tile"><div class="home-n">🔭</div><div class="home-t"><b>Find music</b><span>New songs, or hidden fits you already have</span></div><div class="home-b"><button id="homeDiscover">Discover</button><button class="secondary" id="homeSuggest">Suggestions</button></div></div>
+  </div>
+
+  <div id="syncPanel" class="card hidden">
+    <div class="selected"><div><h2>Sync</h2><p>Compares your ratings with your Spotify playlists. Nothing changes until you press Apply.</p></div></div>
+    <div class="hub-flow"><div class="hub-node"><b>📗 Your ratings (Excel)</b><span id="hubExcel"></span></div><div class="hub-arrow" aria-hidden="true">⇄</div><div class="hub-node"><b>🟢 Spotify</b><span id="hubSpotify"></span></div></div>
+    <div class="actions" style="justify-content:flex-start;align-items:center;flex-wrap:wrap"><button id="hubConnectBtn" class="hidden">Connect Spotify</button><button id="hubCheckBtn">🔄 Check now</button><span id="hubStatus" class="status" style="margin:0"></span></div>
+    <div id="hubGroups"></div>
+    <div id="hubApplyRow" class="hub-apply hidden"><span id="hubSummary"></span><button id="hubApplyBtn" disabled>Apply</button></div>
+    <div id="hubMsg" class="message"></div>
+    <div id="hubTabs" class="sub"></div>
+    <div id="hubNotes"></div>
+    <label class="hub-auto"><input type="checkbox" id="hubAutoPush"> <span><b>Update Spotify as I rate.</b> When you save one song, Green adds it to that Spotify playlist and Red removes it.</span></label>
+    <details class="hub-adv"><summary>More sync tools (the step-by-step versions)</summary><div class="menu-items"><button class="secondary toggleBtn" id="spotifyBtn"><b>🔗 Playlists &amp; import</b><span>Import, delete or open Spotify playlists</span></button><button class="secondary toggleBtn" id="orphanBtn"><b>🧹 Clean Up Playlists</b><span>Playlists deleted on Spotify</span></button><button class="secondary toggleBtn" id="spotifyUpdateBtn"><b>🟢 Spotify Update</b><span>Only Greens missing on Spotify</span></button><button class="secondary toggleBtn" id="mismatchBtn"><b>🔁 Mismatches</b><span>On Spotify, not Green here</span></button><button class="secondary toggleBtn" id="membershipCheckBtn"><b>✓ Playlist Check</b><span>Which Excel tab belongs to what</span></button><button class="secondary toggleBtn" id="pendingSyncBtn"><b>⏳ Pending Sync <span id="pendingChangeCount" class="badge new">0</span></b><span>Ratings on their way to the tabs</span></button></div></details>
+    <div class="actions"><button class="secondary" id="hubUndoBtn">↩ Undo something</button><button class="secondary" id="closeSyncBtn">Close</button></div>
+  </div>
+
+  <div id="versusPanel" class="card hidden">
+    <div class="selected"><div><h2>Versus</h2><p>Which one is better? Your picks build a real ranking for the playlist.</p></div><select id="vsPlaylist" class="chip-select" aria-label="Playlist"></select></div>
+    <div id="vsDuel" class="vs-duel"></div>
+    <div id="vsActions" class="actions hidden" style="justify-content:center"><button class="secondary" id="vsUndoBtn">↩ Undo pick</button><button class="secondary" id="vsSkipBtn">Can't decide</button></div>
+    <div class="cf-progress"><div id="vsBar" style="width:0"></div></div>
+    <div id="vsStatus" class="status"></div><div id="vsMsg" class="message"></div>
+    <details class="hub-adv"><summary id="vsRankTitle">Your ranking</summary><div id="vsRank" style="margin-top:8px"></div></details>
+    <div class="actions"><button class="secondary" id="closeVersusBtn">Close</button><button id="vsOrderBtn" disabled>Order the Spotify playlist this way</button></div>
+  </div>
+
   <div id="latestChangesPanel" class="card hidden">
     <div class="selected"><div><h2>Latest Changes</h2></div><span id="historyCount" class="badge new">0</span></div>
     <div class="sub" style="margin:10px 0">The latest 50 saved songs are shown here with the changes that were made.</div>
@@ -187,7 +238,7 @@ body.dark .result:hover{background:#20243a}
   </div>
 
   <div id="pendingSyncPanel" class="card hidden">
-    <div class="selected"><div><h2>Pending Sync</h2><p>Saves waiting to be copied into the playlist tabs.</p></div><span id="pendingChangeCountTop" class="badge new">0</span></div>
+    <div class="selected"><div><h2>Pending Sync</h2><p>Ratings about to be copied into the Excel playlist tabs. This happens by itself.</p></div><span id="pendingChangeCountTop" class="badge new">0</span></div>
     <div id="pendingChangeList" class="results" style="margin-top:14px"></div>
     <div class="actions"><button class="secondary" id="closePendingSyncBtn">Close</button><button id="syncPendingBtn">Sync Playlist Sheets</button></div>
     <div class="message" id="pendingChangesMsg"></div>
@@ -241,7 +292,7 @@ body.dark .result:hover{background:#20243a}
   <div id="orderPanel" class="card hidden">
     <div class="selected"><div><h2>Order &amp; Shuffle</h2><p>Changes the saved order of a Spotify playlist for good (undo in Latest Changes). Preview first.</p></div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><select id="orderPlaylist" style="flex:1;min-width:180px;padding:10px;border:1px solid var(--line);border-radius:10px"></select>
-      <select id="orderMode" style="flex:1;min-width:180px;padding:10px;border:1px solid var(--line);border-radius:10px"><option value="random">Random (true shuffle)</option><option value="smart">Smart shuffle (artists spread out)</option><option value="up">Energy: build up</option><option value="down">Energy: wind down</option><option value="arc">Energy: peak in the middle</option><option value="mood">Grouped by mood</option><option value="ai" class="ai-only">✨ AI order</option></select>
+      <select id="orderMode" style="flex:1;min-width:180px;padding:10px;border:1px solid var(--line);border-radius:10px"><option value="random">Random (true shuffle)</option><option value="smart">Smart shuffle (artists spread out)</option><option value="up">Energy: build up</option><option value="down">Energy: wind down</option><option value="arc">Energy: peak in the middle</option><option value="mood">Grouped by mood</option><option value="rank">My Versus ranking (best first)</option><option value="ai" class="ai-only">✨ AI order</option></select>
       <button id="orderPreviewBtn">Preview</button></div>
     <input id="orderAiText" class="ai-only" placeholder='✨ Optional: tell the AI what you want, e.g. "start chill, peak in the middle, end mellow"' style="width:100%;margin-top:8px">
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><span id="orderPresetNote" class="sub" style="font-size:12px"></span><button class="secondary" id="orderPresetBtn" style="font-size:12px;padding:6px 10px">⭐ Make this mode the default for this playlist</button></div>
@@ -334,6 +385,7 @@ body.dark .result:hover{background:#20243a}
     <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:13px">
       <label><input type="checkbox" class="afField" value="Energy" checked> Energy</label><label><input type="checkbox" class="afField" value="Mood" checked> Mood</label><label><input type="checkbox" class="afField" value="Setting" checked> Setting</label><label><input type="checkbox" class="afField" value="Genres"> Genres</label>
       <select id="afFitPl" class="chip-select" title="Or rate songs for one playlist"><option value="">Fields above</option></select><select id="afCountSel" class="chip-select"><option value="10">10 songs</option><option value="20" selected>20 songs</option><option value="40">40 songs</option></select><button id="afillFindBtn">✨ Guess</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:13px"><span class="sub" style="margin:0">Only songs</span><input id="afillArtist" placeholder="by artist (any)" aria-label="Only songs by this artist" list="afillArtists" style="padding:7px 10px;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--text);width:170px"><datalist id="afillArtists"></datalist><select id="afillEnergy" class="chip-select" aria-label="Only songs with this energy"></select><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="afillNew"> not rated in any playlist yet</label></div>
     <div id="afillStatus" class="status"></div>
     <div id="afillList" class="results" style="max-height:460px"></div>
     <div class="actions"><button class="secondary" id="closeAutofillBtn">Close</button><button id="afillApplyBtn" disabled>Save checked</button></div>
@@ -444,7 +496,7 @@ body.dark .result:hover{background:#20243a}
   <div id="spotifyUpdatePanel" class="card hidden">
     <div class="selected"><div><h2>Spotify Update</h2><p>Green here, missing on Spotify.</p></div><span id="spotifyUpdateCount" class="badge new">0</span></div>
     <div class="actions" style="justify-content:flex-start;flex-wrap:wrap"><button id="spotifyUpdateFindBtn">Find New Greens</button><button class="secondary" id="spotifyUpdateAllBtn">Select All</button><button class="secondary" id="spotifyUpdateNoneBtn">Clear All</button></div>
-    <div id="spotifyUpdateStatus" class="status">Connect Spotify first (☰ → Spotify), then press Find New Greens.</div>
+    <div id="spotifyUpdateStatus" class="status">Connect Spotify first (Sync button at the top), then press Find New Greens.</div>
     <div id="spotifyUpdateList" class="results" style="max-height:520px"></div>
     <div class="actions"><button class="secondary" id="closeSpotifyUpdateBtn">Close</button><button id="spotifyUpdatePushBtn">Push Selected (0)</button></div>
     <div id="spotifyUpdateMsg" class="message"></div>
@@ -528,6 +580,7 @@ body.dark .result:hover{background:#20243a}
       <button class="save" id="saveBtn">Save</button>
     </div>
     <div class="message" id="saveMsg"></div>
+    <div id="saveSpotify" class="save-sp"></div>
   </div>
 
   <div id="spotifyPanel" class="card hidden">
@@ -573,10 +626,12 @@ body.dark .result:hover{background:#20243a}
     <div class="selected"><div><h2>Settings</h2></div></div>
     <div id="settingsCategories"></div>
     <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="prefOneTool" checked> Show one tool at a time (opening a tool closes the last one)</label>
+    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
     <h3>Playlists</h3>
     <div class="sub">Playlist columns are stored directly in your master Excel file.</div>
     <div id="settingsPlaylists" style="margin-top:12px"></div>
-    <div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">✨ AI (optional)</h3><p class="sub" style="margin:0 0 10px">Paste a Gemini key (free, starts with AIza) or an Anthropic key (paid, starts with sk-ant-). It stays in this browser only. Model is optional.</p>
+    <div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">✨ AI (optional)</h3><p class="sub" style="margin:0 0 10px">Paste a Gemini key (free, starts with AIza or AQ.) or an Anthropic key (paid, starts with sk-ant-). It stays in this browser only. Model is optional.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="aiKey" type="password" placeholder="sk-ant-..." style="flex:2;min-width:220px"><select id="aiProviderPick" class="chip-select" title="Which AI this key is for"><option value="">Auto-detect</option><option value="gemini">Gemini (free)</option><option value="anthropic">Claude (paid)</option></select><input id="aiModel" placeholder="Model (optional)" style="flex:1;min-width:150px"><button class="secondary" id="aiSaveBtn">Save</button><button class="secondary" id="aiTestBtn">Test</button></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><input id="aiPin" type="password" placeholder="Optional PIN to lock the key" style="flex:1;min-width:180px"><button class="secondary" id="aiLockBtn">🔒 Lock with PIN</button><button class="secondary" id="aiRemoveBtn">Remove key</button><span id="aiLockState" class="sub" style="font-size:12px"></span></div>
       <div id="aiMsg" class="message"></div></div>
@@ -657,7 +712,7 @@ function addChangeHistory(before,after){
   if(!changes.length)return;
   if(historyNote!=="undo"){ trackActivity(before,after); try{recapTrack(before,after);}catch(e){console.warn(e);} }
   changeHistory.push({type:"excel",key:rowIdentity(after),track:String(after?.[headers.indexOf("Track Name")]??""),artist:String(after?.[headers.indexOf("Artist Name(s)")]??""),savedAt:new Date().toISOString(),changes,note:historyNote||"",batchId:historyBatch?.id||"",batchLabel:historyBatch?.label||""});
-  changeHistory=changeHistory.slice(-100);saveChangeHistory();renderChangeHistory();
+  changeHistory=changeHistory.slice(-100);saveChangeHistory();renderChangeHistory();renderHomeSoon();
 }
 function renderChangeHistory(){
   const historyCountEl=$("historyCount");
@@ -777,6 +832,7 @@ async function loadRoleConfig(){
     smartPlaylists=Array.isArray(saved.smartPlaylists)?saved.smartPlaylists:[];
     createdPlaylistIds=Array.isArray(saved.createdPlaylists)?saved.createdPlaylists:[];
     multiCats=(saved.multiCats&&typeof saved.multiCats==="object")?saved.multiCats:{};
+    prefs={autoPush:false,oneTool:true,lastSync:"",...((saved.prefs&&typeof saved.prefs==="object")?saved.prefs:{})}; $("prefOneTool").checked=prefs.oneTool!==false;
     // V9.2: dropdown options live in Excel now. Move this device's old options up once.
     try{if(localStorage.getItem("musicOrganizerOptionsMigrated")!=="1"){localStorage.setItem("musicOrganizerOptionsMigrated","1");const local=JSON.parse(localStorage.getItem("musicOrganizerOptions")||"{}");for(const [k,v] of Object.entries(local)){const merged=[...new Set([...(sharedOptions[k]||[]),...(v||[])])];if(merged.length!==(sharedOptions[k]||[]).length){sharedOptions[k]=merged;optionsNeedUpload=true;}}}}catch{}
     playlistHeaders.forEach(h=>{if(typeof playlistTrafficLights[h]!=="boolean") playlistTrafficLights[h]=true;});
@@ -797,7 +853,7 @@ async function createRoleConfig(){
 }
 async function saveRoleConfig(){
   const base="/me/drive/root:/"+escapePath(CONFIG.workbookPath)+":/workbook/worksheets/"+encodeURIComponent(CONFIG.configSheetName);
-  const main=JSON.stringify({playlists:playlistHeaders,categories:categoryRoleHeaders,trafficLights:playlistTrafficLights,playlistSheets:playlistSheetMap,sheetLinks,spotifyLinks,options:sharedOptions,activity:activityLog,orderPresets,smartPlaylists,createdPlaylists:createdPlaylistIds,multiCats});
+  const main=JSON.stringify({playlists:playlistHeaders,categories:categoryRoleHeaders,trafficLights:playlistTrafficLights,playlistSheets:playlistSheetMap,sheetLinks,spotifyLinks,options:sharedOptions,activity:activityLog,orderPresets,smartPlaylists,createdPlaylists:createdPlaylistIds,multiCats,prefs});
   let recap=JSON.stringify(recapLog||{}); if(recap.length>30000){ const ks=Object.keys(recapLog.w||{}).sort(); ks.slice(0,Math.ceil(ks.length/2)).forEach(k=>delete recapLog.w[k]); recap=JSON.stringify(recapLog); }
   if(main.length>32000) console.warn("Config is getting large: "+main.length+" characters");
   await graph(base+"/range(address='A1:A2')",{method:"PATCH",body:JSON.stringify({values:[[main],[recap]]})});
@@ -821,7 +877,10 @@ async function loadWorkbook(){
   buildExtraCategories();
   renderPlaylistControls();
   $("dataStatus").textContent=`Loaded ${Math.max(0,rows.length-1).toLocaleString()} songs from ${sheetName}.`;
+  hub.live=null; hub.plan=null; hub.notes=null; spTodo.clear(); renderHub(); renderSyncStatus();
   loadExcelPlaylistMembership();
+  if(pendingPlaylistUpdates.length) scheduleTabFlush(20000);
+  try{ if(sessionStorage.getItem("musicOrganizerOpenSync")){ sessionStorage.removeItem("musicOrganizerOpenSync"); setTimeout(()=>openTool("syncHubBtn"),400); } }catch{}
 }
 function spotifyArtistNamesFromMaster(v){
   return String(v??"").split(/[;,]|\s+&\s+|\s+feat\.?\s+|\s+ft\.?\s+/i).map(normalizeSpotifyText).filter(Boolean);
@@ -876,13 +935,13 @@ async function graphWithRetry(path, options={}, attempts=3){
 function loadPendingPlaylistUpdates(){
   try{ const raw=JSON.parse(localStorage.getItem("musicOrganizerPendingPlaylistUpdates")||"[]"); return Array.isArray(raw)?raw:[]; }catch(e){ return []; }
 }
-function savePendingPlaylistUpdates(){ localStorage.setItem("musicOrganizerPendingPlaylistUpdates",JSON.stringify(pendingPlaylistUpdates.slice(-100))); }
+function savePendingPlaylistUpdates(){ localStorage.setItem("musicOrganizerPendingPlaylistUpdates",JSON.stringify(pendingPlaylistUpdates.slice(-2000))); }
 function rowIdentity(r){ return [r[headers.indexOf("Track Name")],r[headers.indexOf("Artist Name(s)")],r[headers.indexOf("Album Name")]].map(v=>String(v??"").trim().toLowerCase()).join("|"); }
 function queuePendingPlaylistUpdate(r){
   const key=rowIdentity(r); if(!key) return;
   pendingPlaylistUpdates=pendingPlaylistUpdates.filter(x=>x.key!==key);
   pendingPlaylistUpdates.push({key,track:r[headers.indexOf("Track Name")]||"",artist:r[headers.indexOf("Artist Name(s)")]||"",album:r[headers.indexOf("Album Name")]||"",savedAt:new Date().toISOString()});
-  savePendingPlaylistUpdates(); renderPendingChanges();
+  savePendingPlaylistUpdates(); renderPendingChanges(); scheduleTabFlush();
 }
 function renderPendingChanges(){
   const count=$("pendingChangeCount"), list=$("pendingChangeList"), msgEl=$("pendingChangesMsg");
@@ -891,25 +950,14 @@ function renderPendingChanges(){
   list.innerHTML="";
   if(!pendingPlaylistUpdates.length){ list.innerHTML='<div class="sub">No playlist-sheet updates are waiting.</div>'; return; }
   pendingPlaylistUpdates.slice().reverse().forEach(x=>{ const d=document.createElement("div"); d.className="result"; d.innerHTML=`<div><b>${escapeHtml(x.track)}</b><div class="sub">${escapeHtml(x.artist)}${x.album?" · "+escapeHtml(x.album):""}</div></div><span class="badge new">Waiting</span>`; list.appendChild(d); });
-  if(msgEl) msgEl.textContent="These are Master saves waiting for the manual playlist-sheet refresh.";
+  if(msgEl) msgEl.textContent="These copy themselves a few seconds after you save. Press the button to do it now.";
 }
 function invalidateMembershipIndex(){ playlistMembershipIndex=new Map(); playlistMembershipIndexLoaded=false; playlistMembership={}; }
 async function syncPendingPlaylistUpdates(){
-  const btn=$("syncPendingBtn"); if(!pendingPlaylistUpdates.length){ renderPendingChanges(); return; }
-  if(btn) btn.disabled=true;
-  const status=$("pendingChangesMsg");
-  let completed=0, failed=0;
-  try{
-    for(const item of pendingPlaylistUpdates.slice()){
-      const found=rows.find((r,i)=>i>0&&rowIdentity(r)===item.key);
-      if(!found){ pendingPlaylistUpdates=pendingPlaylistUpdates.filter(x=>x.key!==item.key); continue; }
-      status.textContent=`Updating playlist sheets ${completed+1}/${pendingPlaylistUpdates.length}: ${item.track}`;
-      const result=await syncMasterSongToPlaylistSheets(found);
-      if(result.failed){ failed++; } else { completed++; pendingPlaylistUpdates=pendingPlaylistUpdates.filter(x=>x.key!==item.key); savePendingPlaylistUpdates(); renderPendingChanges(); }
-    }
-    status.textContent=failed?`Finished with ${completed} updated and ${failed} failed. Click Sync again for the failed items.`:`✓ Finished. ${completed} song(s) updated in playlist sheets.`;
-  }catch(e){ status.textContent="Playlist-sheet update stopped: "+e.message; }
-  finally{ if(btn) btn.disabled=false; renderPendingChanges(); }
+  const btn=$("syncPendingBtn"), status=$("pendingChangesMsg"); if(btn) btn.disabled=true;
+  try{ const r=await flushPendingTabs(t=>{status.textContent=t;}); status.textContent=r.failed?`${r.failed} tab(s) could not be updated. The app tries again after your next save, or press the button.`:`✓ Finished. ${r.songs} song(s) copied to the playlist tabs.`; }
+  catch(e){ status.textContent="Stopped: "+e.message; }
+  finally{ if(btn) btn.disabled=false; }
 }
 
 async function mapWithConcurrency(items,limit,worker){
@@ -977,7 +1025,7 @@ async function buildMembershipIndex(){
         if(ci>=0) for(let i=1;i<values.length;i++){ const r=values[i]||[]; const t=normalizeSpotifyText(r[ti]); const u=String(r[ci]??""); if(t&&u.startsWith("http")) for(const a of spotifyArtistNamesFromMaster(r[ai])) coverByKey.set(t+"|"+a,u); }
         if(ti<0||ai<0) throw new Error("Missing Track Name or Artist Name(s) header");
         if(ui>=0) for(let i=1;i<values.length;i++){ const r=values[i]||[]; const t=normalizeSpotifyText(r[ti]); const u=String(r[ui]??""); if(t&&u.startsWith("spotify:track:")) for(const a of spotifyArtistNamesFromMaster(r[ai])) spotifyUriByKey.set(t+"|"+a,u); }
-        d.ok=true; d.error=""; d.rows=Math.max(0,values.length-1);
+        d.ok=true; d.error=""; d.uris=new Set(ui>=0?values.slice(1).map(r=>String((r||[])[ui]??"")).filter(Boolean):[]); d.rows=Math.max(0,values.length-1);
         if(link.name){
           for(let i=1;i<values.length;i++){
             const r=values[i]||[]; const title=normalizeSpotifyText(r[ti]); if(!title) continue;
@@ -1214,10 +1262,10 @@ function renderSongResults(matches){
   updateSelectionToolbar();
 }
 
-function openCreatePlaylist(){
+async function openCreatePlaylist(){
   const selected=selectedResultIndexes();
   if(!selected.length){alert("Select at least one song first.");return;}
-  if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt){alert("Connect Spotify first, then select the songs you want.");return;}
+  if(!(await spotifyReady())){alert("Connect Spotify first, then select the songs you want.");return;}
   $("createPlaylistSelected").textContent=`${selected.length} selected`;
   $("newSpotifyPlaylistName").value="";
   $("createPlaylistMsg").textContent="";
@@ -1282,7 +1330,7 @@ function selectSong(i){
   const ni=headers.indexOf("Notes"); $("songNotes").value=ni>=0?String(r[ni]??""):"";
   lightState={};
   playlistHeaders.forEach(name=>{const idx=headers.indexOf(name);lightState[name]=idx>=0?colorFromCell(r[idx]):"";});
-  $("saveMsg").textContent="";
+  $("saveMsg").textContent=""; $("saveSpotify").innerHTML="";
   const inCleanup=cleanupReturn&&!$("cleanupPanel").classList.contains("hidden"); $("cleanupBar").classList.toggle("hidden",!inCleanup); $("saveNextBtn").classList.toggle("hidden",!inCleanup);
   if(inCleanup){ const m=missingFields(r); $("cleanupBarInfo").textContent=m.length?`Missing: ${m.join(", ")}`:"Nothing missing"; }
   $("songNotes").style.height="auto"; $("songNotes").style.height=Math.min(160,$("songNotes").scrollHeight+2)+"px";
@@ -1388,7 +1436,7 @@ async function save(){
     if(!changedCols.length){ msg($("saveMsg"),"Nothing changed.","ok"); return; }
     addChangeHistory(beforeRow,rows[selectedIndex]);
     queuePendingPlaylistUpdate(rows[selectedIndex]);
-    msg($("saveMsg"),`✓ Master saved (${changedCols.length} field${changedCols.length>1?"s":""}). Playlist-sheet update added to Pending Sync.`,"ok");
+    msg($("saveMsg"),"✓ Saved to Excel.","ok"); afterSaveSpotify(beforeRow,rows[selectedIndex]);
     if(cleanupReturn&&!$("cleanupPanel").classList.contains("hidden")) openCleanup();
     if(nowAutoSkip&&nowTrack&&masterMatchForSpotifyTrack(nowTrack)?.index===selectedIndex){ spotifyNext(); msg($("saveMsg"),"✓ Saved. Skipping to the next song...","ok"); }
   }catch(e){console.error(e);msg($("saveMsg"),"Save failed: "+e.message,"err")}
@@ -1484,17 +1532,15 @@ async function spotifyHandleCallback(){
     const body=new URLSearchParams({client_id:clientId,grant_type:"authorization_code",code,redirect_uri:SPOTIFY.redirectUri,code_verifier:verifier});
     const r=await fetch(SPOTIFY.tokenUrl,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body});
     const data=await r.json(); if(!r.ok) throw new Error(data.error_description||data.error||"Spotify token exchange failed.");
-    spotifyAccessToken=data.access_token; spotifyExpiresAt=Date.now()+((data.expires_in||3600)-60)*1000;
-    try{localStorage.setItem("musicOrganizerSpotifyScopes",String(data.scope||""));}catch{}
-    localStorage.setItem("musicOrganizerSpotifyToken",spotifyAccessToken); localStorage.setItem("musicOrganizerSpotifyExpiresAt",String(spotifyExpiresAt));
+    spotifyStoreTokens(data);
     localStorage.removeItem("musicOrganizerSpotifyVerifier"); localStorage.removeItem("musicOrganizerSpotifyAuthStarted");
     window.history.replaceState({},document.title,SPOTIFY.redirectUri);
     spotifySetStatus("Connected",true); msg($("spotifyMsg"),"✓ Spotify connected.","ok"); await spotifyLoadPlaylists(); return true;
   }catch(e){window.history.replaceState({},document.title,SPOTIFY.redirectUri); msg($("spotifyMsg"),e.message,"err"); return true;}
 }
-function spotifyRestoreToken(){ const t=localStorage.getItem("musicOrganizerSpotifyToken"); const exp=Number(localStorage.getItem("musicOrganizerSpotifyExpiresAt")||0); if(t&&Date.now()<exp){spotifyAccessToken=t;spotifyExpiresAt=exp;spotifySetStatus("Connected",true);return true;} return false; }
+function spotifyRestoreToken(){ const t=localStorage.getItem("musicOrganizerSpotifyToken"); const exp=Number(localStorage.getItem("musicOrganizerSpotifyExpiresAt")||0); if(t&&Date.now()<exp){spotifyAccessToken=t;spotifyExpiresAt=exp;spotifySetStatus("Connected",true);spotifyScheduleRefresh();return true;} return false; }
 async function spotifyApi(path,options={}){
-  if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt) throw new Error("Spotify session expired. Click Connect Spotify again.");
+  if(!(await spotifyReady())) throw new Error("Spotify session expired. Click Connect Spotify again.");
   let lastErr=null;
   for(let attempt=0;attempt<4;attempt++){
     const headers={Authorization:"Bearer "+spotifyAccessToken,...(options.headers||{})};
@@ -1518,7 +1564,7 @@ async function spotifyApi(path,options={}){
 }
 async function spotifyLoadPlaylists(){
   try{
-    if(!spotifyAccessToken) throw new Error("Connect Spotify first.");
+    if(!(await spotifyReady())) throw new Error("Connect Spotify first.");
     $("spotifyPlaylistsWrap").classList.remove("hidden"); $("spotifyPlaylists").innerHTML="<div class='status'>Loading playlists...</div>";
     const me=await spotifyApi("/me");
     const all=[]; let url="/me/playlists?limit=50";
@@ -1531,7 +1577,7 @@ async function spotifyLoadPlaylists(){
     const box=$("spotifyPlaylists"); box.innerHTML="";
     if(!owned.length){box.innerHTML="<div class='status'>No playlists owned by this Spotify account were found.</div>";return;}
     owned.forEach(pl=>{ const d=document.createElement("div"); d.className="result"; d.style.cursor="default"; const left=document.createElement("div"); left.style.flex="1"; left.innerHTML=`<div class='song'>${escapeHtml(pl.name||"Untitled")}</div><div class='artist'>${pl.items?.total??pl.tracks?.total??0} items · Owned by you</div>`; const actions=document.createElement("div"); actions.style.display="flex"; actions.style.gap="6px"; const openBtn=document.createElement("button"); openBtn.className="secondary"; openBtn.textContent="Open"; openBtn.onclick=()=>spotifyPreviewPlaylist(pl); const syncBtn=document.createElement("button"); syncBtn.className="secondary"; syncBtn.textContent="Sync Sheet"; syncBtn.onclick=async()=>{syncBtn.disabled=true;try{await syncOnePlaylistSheet(pl)}catch(e){msg($("spotifyMsg"),"Could not sync playlist sheet: "+e.message,"err")}finally{syncBtn.disabled=false}}; const badge=document.createElement("span");badge.className="badge new";badge.textContent=pl.public===false?"Private":"Public";const delBtn=document.createElement("button");delBtn.className="secondary";delBtn.textContent="🗑";delBtn.title="Delete this playlist from Spotify";delBtn.onclick=()=>deleteSpotifyPlaylist(pl);actions.append(openBtn,syncBtn,badge,delBtn); d.append(left,actions); box.appendChild(d); });
-    const orph=findOrphans(); msg($("spotifyMsg"),`✓ Loaded ${owned.length} playlists owned by you.`+(orph.gone.length?` ⚠ ${orph.gone.length} playlist(s) in the app were deleted on Spotify. Open ☰ → 🧹 Clean Up Playlists.`:""),orph.gone.length?"err":"ok");
+    const orph=findOrphans(); msg($("spotifyMsg"),`✓ Loaded ${owned.length} playlists owned by you.`+(orph.gone.length?` ⚠ ${orph.gone.length} playlist(s) in the app were deleted on Spotify. Open Sync to clean up.`:""),orph.gone.length?"err":"ok");
   }catch(e){msg($("spotifyMsg"),e.message,"err"); throw e;}
 }
 async function spotifyPreviewPlaylist(pl){
@@ -1820,7 +1866,7 @@ async function deleteSelectedDuplicateRows(){
   finally{btn.disabled=false;}
 }
 
-function spotifyDisconnect(){spotifyAccessToken=null;spotifyExpiresAt=0;["musicOrganizerSpotifyToken","musicOrganizerSpotifyExpiresAt","musicOrganizerSpotifyVerifier","musicOrganizerSpotifyAuthStarted"].forEach(k=>localStorage.removeItem(k));spotifySetStatus("Not connected");$("spotifyPlaylistsWrap").classList.add("hidden");msg($("spotifyMsg"),"Spotify disconnected.","ok");}
+function spotifyDisconnect(){spotifyAccessToken=null;spotifyExpiresAt=0;clearTimeout(spRefreshTimer);["musicOrganizerSpotifyRefresh","musicOrganizerSpotifyToken","musicOrganizerSpotifyExpiresAt","musicOrganizerSpotifyVerifier","musicOrganizerSpotifyAuthStarted"].forEach(k=>localStorage.removeItem(k));spotifySetStatus("Not connected");$("spotifyPlaylistsWrap").classList.add("hidden");msg($("spotifyMsg"),"Spotify disconnected.","ok");renderSyncStatus();}
 function escapeHtml(v){return String(v??"").replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 
 async function addColumn(name){
@@ -2012,11 +2058,13 @@ function playlistSheetName(pl){
   playlistSheetMap[pl.id]=name;
   return name;
 }
+let _mmRows=null,_mmLen=0,_mmIdx=new Map();
+function masterTitleIndex(){ if(_mmRows!==rows||_mmLen!==rows.length){ _mmRows=rows;_mmLen=rows.length;_mmIdx=new Map(); const ti=headers.indexOf("Track Name"); for(let i=1;i<rows.length;i++){const k=normalizeSpotifyText((rows[i]||[])[ti]); if(!_mmIdx.has(k))_mmIdx.set(k,[]); _mmIdx.get(k).push(i);} } return _mmIdx; }
 function masterMatchForSpotifyTrack(t){
   const ti=headers.indexOf("Track Name"), ai=headers.indexOf("Artist Name(s)"), li=headers.indexOf("Album Name");
   const title=normalizeSpotifyText(t.name), artists=(t.artists||[]).map(a=>normalizeSpotifyText(a.name));
   let best=null;
-  for(let i=1;i<rows.length;i++){
+  for(const i of masterTitleIndex().get(title)||[]){
     const r=rows[i]||[];
     if(normalizeSpotifyText(r[ti])!==title) continue;
     const ma=String(r[ai]??"").split(/[;,]|\s+&\s+|\s+feat\.?\s+|\s+ft\.?\s+/i).map(normalizeSpotifyText).filter(Boolean);
@@ -2041,7 +2089,8 @@ async function ensurePlaylistSheet(pl,sheets){
   playlistSheetMap[pl.id]=created.name||desired;
   return created;
 }
-async function writePlaylistSheet(pl,tracks,sheet){
+function writePlaylistSheet(pl,tracks,sheet){ return withTabLock(()=>writePlaylistSheetNow(pl,tracks,sheet)); }
+async function writePlaylistSheetNow(pl,tracks,sheet){
   const name=sheet.name;
   const cols=["Track Name","Artist Name(s)","Album Name","Genres","Energy","Mood","Setting","Sleep",...playlistHeaders,"Spotify URI","In Master","Cover","Duration ms","Year","Explicit"];
   const values=[cols];
@@ -2095,7 +2144,7 @@ function makeLiveIndex(tracks){
   return {size:tracks.length, find, has:row=>!!find(row)};
 }
 async function syncOnePlaylistSheet(pl){
-  if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt) throw new Error("Connect Spotify first, then sync playlist sheets.");
+  if(!(await spotifyReady())) throw new Error("Connect Spotify first, then sync playlist sheets.");
   const status=$("playlistSheetsStatus");
   status.textContent=`Syncing: ${pl.name}`;
   const tracks=await fetchSpotifyPlaylistTracks(pl);
@@ -2113,7 +2162,7 @@ async function syncOnePlaylistSheet(pl){
 }
 
 async function syncPlaylistSheets(){
-  if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt){msg($("spotifyMsg"),"Connect Spotify first, then sync playlist sheets.","err");return;}
+  if(!(await spotifyReady())){msg($("spotifyMsg"),"Connect Spotify first, then sync playlist sheets.","err");return;}
   const btn=$("syncPlaylistSheetsBtn"); btn.disabled=true;
   const status=$("playlistSheetsStatus"); status.textContent="Loading your Spotify playlists...";
   try{
@@ -2252,7 +2301,7 @@ function updateUpdateCount(){const n=document.querySelectorAll(".updCheck:checke
 async function spotifyUpdateFind(){
   const st=$("spotifyUpdateStatus"), list=$("spotifyUpdateList"); list.innerHTML=""; msg($("spotifyUpdateMsg"),""); updatePlan=[];
   try{
-    if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt) throw new Error("Connect Spotify first (☰ → Spotify → Connect Spotify).");
+    if(!(await spotifyReady())) throw new Error("Connect Spotify first (Sync button at the top).");
     if(!playlistSpotifyCache.length){ st.textContent="Loading your Spotify playlists..."; await spotifyLoadPlaylists(); }
     const ti=headers.indexOf("Track Name"), ai=headers.indexOf("Artist Name(s)");
     let total=0; const noSpotify=[], stale=[];
@@ -2345,7 +2394,7 @@ async function reviewStart(){
   if($("reviewBestFirst")?.checked){ const sc=suggestionScorer(col); if(sc){ queue.sort((a,b)=>sc(rows[selectionIndexOfKey(b)]).score-sc(rows[selectionIndexOfKey(a)]).score); } }
   if($("reviewSpotifyToggle").checked){
     try{
-      if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt) throw new Error("Spotify not connected, so only Excel will change. Connect Spotify first to also update the playlist.");
+      if(!(await spotifyReady())) throw new Error("Spotify not connected, so only Excel will change. Connect Spotify first to also update the playlist.");
       $("reviewStatus").textContent="Reading the Spotify playlist...";
       if(!playlistSpotifyCache.length) await spotifyLoadPlaylists();
       const pl=spotifyPlaylistForColumn(col);
@@ -2421,7 +2470,7 @@ let importCandidates=[];
 async function importPlLoad(){
   const sel=$("importPlSelect"); msg($("importPlMsg"),"");
   try{
-    if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt) throw new Error("Connect Spotify first (button at the top of this panel).");
+    if(!(await spotifyReady())) throw new Error("Connect Spotify first (button at the top of this panel).");
     $("importPlStatus").textContent="Loading your Spotify playlists...";
     await spotifyLoadPlaylists();
     importCandidates=[...playlistSpotifyCache.map(p=>({...p,_mine:true})),...spotifyFollowedCache.map(p=>({...p,_mine:false}))];
@@ -2439,7 +2488,7 @@ async function importPlFromLink(){
   const raw=$("importPlLink").value.trim(); const id=(raw.match(/playlist[/:]([A-Za-z0-9]{10,})/)||raw.match(/^([A-Za-z0-9]{15,})$/)||[])[1];
   if(!id){ msg($("importPlMsg"),"Paste a Spotify playlist link (open.spotify.com/playlist/...).","err"); return; }
   try{
-    if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt) throw new Error("Connect Spotify first.");
+    if(!(await spotifyReady())) throw new Error("Connect Spotify first.");
     const pl=await spotifyApi(`/playlists/${encodeURIComponent(id)}?fields=id,name,owner,images`);
     if(!pl?.id) throw new Error("Spotify couldn't find that playlist.");
     importCandidates=importCandidates.filter(x=>x.id!==pl.id); importCandidates.unshift(pl);
@@ -2594,7 +2643,7 @@ async function showCover(img,r){
   const set=u=>{img.src=u||"";img.style.display=u?"block":"none";};
   const token=rowIdentity(r); img.dataset.for=token;
   const known=knownCover(r); set(known); if(known) return;
-  if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt) return;
+  if(!(await spotifyReady())) return;
   const keys=spotifyMembershipKeysFromMaster(r); if(!keys.length||keys.some(k=>coverCache[k]==="none")) return;
   try{
     let url="";
@@ -2656,7 +2705,7 @@ async function mismatchMakeGreen(){
 }
 async function mismatchRemoveFromSpotify(){
   const picked=mismatchPicked(); if(!picked.length){msg($("mismatchMsg"),"Tick at least one song.","err");return;}
-  if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt){msg($("mismatchMsg"),"Connect Spotify first (☰ → Spotify).","err");return;}
+  if(!(await spotifyReady())){msg($("mismatchMsg"),"Connect Spotify first (Sync button at the top).","err");return;}
   if(!confirm(`Remove ${picked.length} song(s) from their Spotify playlists?`)) return;
   const st=$("mismatchStatus"), report=[];
   try{
@@ -2683,26 +2732,26 @@ async function undoHistoryEntry(x,btn,silent=false){
   const ask=m=>silent||confirm(m);
   try{
     if(x.type==="spotify-delete"){
-      if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt) throw new Error("Connect Spotify first.");
+      if(!(await spotifyReady())) throw new Error("Connect Spotify first.");
       if(!ask(`Bring back the Spotify playlist "${x.playlistName}"?`)){if(btn)btn.disabled=false;return;}
-      await spotifyApi(`/playlists/${encodeURIComponent(x.playlistId)}/followers`,{method:"PUT",body:"{}"});
+      await spotifyFollowPlaylist(x.playlistId);
       x.undone=true; saveChangeHistory(); renderChangeHistory(); if(!silent) alert(`✓ "${x.playlistName}" is back in your Spotify.`); return;
     }
     if(x.type==="spotify-create"){
-      if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt) throw new Error("Connect Spotify first.");
+      if(!(await spotifyReady())) throw new Error("Connect Spotify first.");
       if(!ask(`Delete the Spotify playlist "${x.playlistName}" that was created here?`)){if(btn)btn.disabled=false;return;}
-      await spotifyApi(`/playlists/${encodeURIComponent(x.playlistId)}/followers`,{method:"DELETE"});
+      await spotifyUnfollowPlaylist(x.playlistId);
       smartPlaylists.forEach(sp=>{if(sp.spotifyId===x.playlistId){sp.spotifyId="";sp.lastSync="";}}); try{await saveRoleConfig();}catch{}
       x.undone=true; saveChangeHistory(); renderChangeHistory(); if($("smartList")) renderSmartList(); if(!silent) alert(`✓ Deleted "${x.playlistName}" from Spotify. The smart playlist rules are kept.`); return;
     }
     if(x.type==="spotify-order"){
-      if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt) throw new Error("Connect Spotify first.");
+      if(!(await spotifyReady())) throw new Error("Connect Spotify first.");
       if(!ask(`Put "${x.playlistName}" back in its old order?`)){if(btn)btn.disabled=false;return;}
       await replaceSpotifyPlaylistOrder(x.playlistId,x.before);
       x.undone=true; saveChangeHistory(); renderChangeHistory(); if(!silent) alert(`✓ "${x.playlistName}" is back in its old order.`); return;
     }
     if(x.type==="spotify"){
-      if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt) throw new Error("Connect Spotify first.");
+      if(!(await spotifyReady())) throw new Error("Connect Spotify first.");
       if(!ask(`Undo this Spotify change on "${x.playlistName}"?\n\n${x.added.length?"Remove "+x.added.length+" song(s) that were added\n":""}${x.removed.length?"Add back "+x.removed.length+" song(s) that were removed":""}`)){if(btn)btn.disabled=false;return;}
       const path=`/playlists/${encodeURIComponent(x.playlistId)}/items`;
       for(let i=0;i<x.added.length;i+=100) await spotifyApi(path,{method:"DELETE",body:JSON.stringify({items:x.added.slice(i,i+100).map(a=>({uri:a.uri}))})});
@@ -2769,7 +2818,7 @@ function renderStats(){
   body.innerHTML=html;
 }
 // ===== V9.5 Layout: newest panel on top, Stats/Settings at the bottom, ▲▼ to move =====
-const LAYOUT_PANELS=["editor","sessionPanel","achPanel","quickMixPanel","stalePanel","helpPanel","backupPanel","discoverPanel","autofillPanel","orphanPanel","recapPanel","overlapPanel","smartPanel","activityPanel","healthPanel","albumPanel","artistPanel","filterPanel","cleanupPanel","createPlaylistPanel","bulkPanel","reviewPanel","spotifyUpdatePanel","mismatchPanel","suggestPanel","orderPanel","latestChangesPanel","pendingSyncPanel","duplicatesPanel","membershipCheckPanel","addSongPanel","spotifyPanel","statsPanel","settingsPanel"];
+const LAYOUT_PANELS=["editor","syncPanel","versusPanel","sessionPanel","achPanel","quickMixPanel","stalePanel","helpPanel","backupPanel","discoverPanel","autofillPanel","orphanPanel","recapPanel","overlapPanel","smartPanel","activityPanel","healthPanel","albumPanel","artistPanel","filterPanel","cleanupPanel","createPlaylistPanel","bulkPanel","reviewPanel","spotifyUpdatePanel","mismatchPanel","suggestPanel","orderPanel","latestChangesPanel","pendingSyncPanel","duplicatesPanel","membershipCheckPanel","addSongPanel","spotifyPanel","statsPanel","settingsPanel"];
 const LAYOUT_BOTTOM=new Set(["statsPanel","settingsPanel"]);
 function layoutAnchor(){return $("searchInput").closest(".card");}
 function placeOpenedPanel(p){
@@ -2878,6 +2927,7 @@ async function replaceSpotifyPlaylistOrder(playlistId,uris){
 function shuffleArr(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function orderTracks(items,mode){
   if(mode==="random") return shuffleArr(items);
+  if(mode==="rank") return items.map((x,i)=>[x,i]).sort((a,b)=>(b[0].rank??-1e9)-(a[0].rank??-1e9)||a[1]-b[1]).map(x=>x[0]);
   const E=x=>x.energy===null?0.5:x.energy;
   if(mode==="up") return items.slice().sort((a,b)=>E(a)-E(b)||Math.random()-0.5);
   if(mode==="down") return items.slice().sort((a,b)=>E(b)-E(a)||Math.random()-0.5);
@@ -2900,13 +2950,14 @@ function orderTracks(items,mode){
 async function orderPreview(){
   const col=$("orderPlaylist").value, mode=$("orderMode").value, list=$("orderList"), st=$("orderStatus"); list.innerHTML=""; msg($("orderMsg"),""); orderPlan=null; $("orderApplyBtn").disabled=true;
   try{
-    if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt) throw new Error("Connect Spotify first (☰ → Spotify).");
+    if(!(await spotifyReady())) throw new Error("Connect Spotify first (Sync button at the top).");
     if(!playlistSpotifyCache.length) await spotifyLoadPlaylists();
     const pl=spotifyPlaylistForColumn(col); if(!pl) throw new Error(`No Spotify playlist linked to "${col}".`);
     st.textContent="Reading the playlist from Spotify...";
     const tracks=await fetchSpotifyPlaylistTracks(pl);
     if(tracks.some(t=>!String(t.uri||"").startsWith("spotify:track:"))) throw new Error("This playlist has local files or episodes. Reordering would drop them, so it is blocked.");
     const items=tracks.map(t=>{const m=masterMatchForSpotifyTrack(t);const r=m?.row;return {uri:t.uri,name:t.name,artist:(t.artists||[]).map(a=>a.name).join(", "),artists:spotifyMembershipKeysFromTrack(t).map(k=>k.split("|")[1]),energy:r?energyRank(r[headers.indexOf("Energy")]):null,energyLabel:r?String(r[headers.indexOf("Energy")]??""):"",mood:r?String(r[headers.indexOf("Mood")]??""):""};});
+    if(mode==="rank"){ await vsLoad(); const R=new Map(vsRanking(col).map(x=>[x.k,x.s])); if(!R.size) throw new Error(`No Versus picks for "${col}" yet. Play Versus first.`); tracks.forEach((t,k)=>{const m=masterMatchForSpotifyTrack(t); const v=m?R.get(rowIdentity(m.row)):undefined; if(v!==undefined) items[k].rank=v;}); }
     let ordered;
     if(mode==="ai"){ if(items.length>400) throw new Error("AI order is limited to 400 songs."); st.textContent="✨ Asking the AI for an order..."; ordered=await aiOrderTracks(items,$("orderAiText").value.trim()); }
     else ordered=orderTracks(items,mode);
@@ -2914,7 +2965,7 @@ async function orderPreview(){
     ordered.forEach((x,i)=>{const d=document.createElement("div");d.className="result";d.style.cursor="default";const w=x.energy===null?0:Math.round(x.energy*100);
       d.innerHTML=`<div style="width:28px" class="sub">${i+1}</div><div style="flex:1"><div class="song">${escapeHtml(x.name)}</div><div class="artist">${escapeHtml(x.artist)}${x.mood?" · "+escapeHtml(x.mood):""}</div></div><div style="width:90px"><div class="sub" style="font-size:11px;text-align:right">${escapeHtml(x.energyLabel||"no energy")}</div><div style="background:var(--line);height:6px;border-radius:4px"><div style="width:${w}%;height:100%;background:var(--accent);border-radius:4px"></div></div></div>`;list.appendChild(d);});
     const noE=items.filter(x=>x.energy===null).length;
-    st.textContent=`${ordered.length} songs. Preview only, nothing changed yet.`+(noE?` ${noE} have no Energy in Master and are placed in the middle.`:"")+" Press Preview again for a different shuffle.";
+    st.textContent=`${ordered.length} songs. Preview only, nothing changed yet.`+(noE?` ${noE} have no Energy in Master and are placed in the middle.`:"")+(mode==="rank"?` ${items.filter(x=>x.rank===undefined).length} without Versus picks go last.`:" Press Preview again for a different shuffle.");
     $("orderApplyBtn").disabled=false;
   }catch(e){ st.textContent=""; msg($("orderMsg"),e.message,"err"); }
 }
@@ -3270,7 +3321,7 @@ function openSmartEditor(sp){
   draw(); box.scrollIntoView({block:"nearest",behavior:"smooth"});
 }
 async function syncSmart(sp,btn,silent=false){
-  if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt){msg($("smartMsg"),"Connect Spotify first.","err");return;}
+  if(!(await spotifyReady())){msg($("smartMsg"),"Connect Spotify first.","err");return;}
   const matches=smartMatches(sp); const st=$("smartStatus");
   const needSearch=matches.filter(i=>!spotifyMembershipKeysFromMaster(rows[i]).some(k=>spotifyUriByKey.get(k)));
   if(!silent&&!confirm(`Sync "${sp.name}" to Spotify with ${matches.length} song(s)?`+(needSearch.length?`\n\n${needSearch.length} need a Spotify search first (slower).`:"")+(sp.spotifyId?"\n\nThe Spotify playlist will be replaced with exactly these songs. Undo is in Latest Changes.":"\n\nA new Spotify playlist will be created."))) return;
@@ -3308,7 +3359,7 @@ async function deleteSmart(sp){
   let alsoSpotify=false;
   if(sp.spotifyId&&spotifyAccessToken&&Date.now()<spotifyExpiresAt) alsoSpotify=confirm(`Also delete "${sp.name}" from Spotify?\n\nOK = delete it on Spotify too\nCancel = keep the Spotify playlist`);
   try{
-    if(alsoSpotify) await spotifyApi(`/playlists/${encodeURIComponent(sp.spotifyId)}/followers`,{method:"DELETE"});
+    if(alsoSpotify) await spotifyUnfollowPlaylist(sp.spotifyId);
     smartPlaylists=smartPlaylists.filter(x=>x.id!==sp.id); await saveRoleConfig(); $("smartEditor").classList.add("hidden"); renderSmartList();
     msg($("smartMsg"),`✓ Deleted "${sp.name}"`+(alsoSpotify?" here and on Spotify.":". Its Spotify playlist was kept."),"ok");
   }catch(e){ msg($("smartMsg"),"Could not delete: "+e.message,"err"); }
@@ -3375,7 +3426,7 @@ async function deleteSpotifyPlaylist(pl){
   if(!confirm(`Delete "${pl.name}" from your Spotify?\n\nYou can undo this from Latest Changes.`)) return;
   const col=columnForSpotifyPlaylist(pl), sheetName=playlistSheetMap[pl.id];
   try{
-    await spotifyApi(`/playlists/${encodeURIComponent(pl.id)}/followers`,{method:"DELETE"});
+    await spotifyUnfollowPlaylist(pl.id);
     changeHistory.push({type:"spotify-delete",playlistId:pl.id,playlistName:pl.name,savedAt:new Date().toISOString()}); changeHistory=changeHistory.slice(-100); saveChangeHistory(); renderChangeHistory();
     smartPlaylists.forEach(sp=>{if(sp.spotifyId===pl.id){sp.spotifyId="";sp.lastSync="";}});
     if(sheetName&&confirm(`Also delete its Excel tab "${sheetName}"?`)){ try{ await graph("/me/drive/root:/"+escapePath(CONFIG.workbookPath)+":/workbook/worksheets/"+encodeURIComponent(sheetName),{method:"DELETE"}); delete playlistSheetMap[pl.id]; invalidateMembershipIndex(); }catch(e){ console.warn(e); } }
@@ -3389,7 +3440,7 @@ async function deleteSpotifyPlaylist(pl){
 async function rebuildSheetFromSpotify(d,btn){
   const out=$("membershipCheckMsg");
   try{
-    if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt) throw new Error("Connect Spotify first (☰ → Spotify & Playlists → Connect & Sync).");
+    if(!(await spotifyReady())) throw new Error("Connect Spotify first (Sync button at the top).");
     if(!d.playlist) throw new Error("Link this sheet to a Master playlist first (dropdown on the right).");
     if(!playlistSpotifyCache.length) await spotifyLoadPlaylists();
     const pl=spotifyPlaylistForColumn(d.playlist); if(!pl) throw new Error(`No Spotify playlist found for "${d.playlist}". Link it in Spotify Update first.`);
@@ -3540,7 +3591,7 @@ function spotifyUrlFor(r){const uri=spotifyMembershipKeysFromMaster(r).map(k=>sp
 function playlistImage(col){const pl=playlistSpotifyCache.find(p=>p.id===spotifyLinks[col])||spotifyPlaylistForColumn?.(col); return pl?.images?.[0]?.url||"";}
 
 // ===== V11.1 remember last playlist picked per panel =====
-const REMEMBER_PICKS=["reviewPlaylistSelect","suggestPlaylist","orderPlaylist","mmPlaylist","pushPlaylistSelect","importPlSelect"];
+const REMEMBER_PICKS=["vsPlaylist","reviewPlaylistSelect","suggestPlaylist","orderPlaylist","mmPlaylist","pushPlaylistSelect","importPlSelect"];
 function restorePick(id){const el=$(id); if(!el) return; let v=""; try{v=localStorage.getItem("musicOrganizerPick_"+id)||"";}catch{} if(v&&[...el.options].some(o=>o.value===v&&!o.disabled)) el.value=v;}
 function setupRememberPicks(){REMEMBER_PICKS.forEach(id=>{const el=$(id); if(el) el.addEventListener("change",()=>{try{localStorage.setItem("musicOrganizerPick_"+id,el.value);}catch{}});});}
 
@@ -3563,7 +3614,7 @@ function findOrphans(){
 }
 async function renderOrphans(){
   const box=$("orphanBody"); box.innerHTML='<div class="sub">Checking Spotify...</div>';
-  try{ if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt) throw new Error("Connect Spotify first."); await spotifyLoadPlaylists(); }catch(e){ box.innerHTML=`<div class="message err">${escapeHtml(e.message)}</div>`; return; }
+  try{ if(!(await spotifyReady())) throw new Error("Connect Spotify first."); await spotifyLoadPlaylists(); }catch(e){ box.innerHTML=`<div class="message err">${escapeHtml(e.message)}</div>`; return; }
   const {gone,never,tabs}=findOrphans();
   const row=(title,sub,btns)=>`<div class="result" style="cursor:default;align-items:center"><div style="flex:1"><div class="song">${escapeHtml(title)}</div><div class="artist">${escapeHtml(sub)}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap">${btns}</div></div>`;
   let html="";
@@ -3596,6 +3647,9 @@ async function aiRateCurrent(){
   }catch(e){ out.innerHTML=`<div class="message err">${escapeHtml(e.message)}</div>`; }
   finally{ btn.disabled=false; }
 }
+// V12.3 filters shared by both Autofill modes
+function afillMatch(r){ const a=searchNorm($("afillArtist").value).trim(), e=$("afillEnergy").value; if(a&&!searchNorm(r[headers.indexOf("Artist Name(s)")]).includes(a)) return false; if(e&&!(e==="__blank"?!String(r[headers.indexOf("Energy")]??"").trim():cellHasVal(r[headers.indexOf("Energy")],e))) return false; if($("afillNew").checked&&playlistHeaders.some(h=>colorFromCell(r[headers.indexOf(h)]))) return false; return true; }
+function afillSetup(){ const s=$("afillEnergy"), cur=s.value; s.innerHTML='<option value="">any energy</option><option value="__blank">no energy yet</option>'; settingsOptions("Energy").filter(Boolean).forEach(v=>s.appendChild(new Option(v+" energy",v))); s.value=cur; const names=new Set(); rows.slice(1).forEach(r=>String(r[headers.indexOf("Artist Name(s)")]??"").split(/[,;]/).forEach(x=>{if(x.trim())names.add(x.trim());})); $("afillArtists").innerHTML=[...names].sort().slice(0,3000).map(n=>`<option value="${escapeHtml(n)}">`).join(""); }
 // Auto-fill Energy / Mood / Setting / Genres for songs missing them
 let autofillPlan=[];
 async function aiAutofillFind(){
@@ -3604,8 +3658,8 @@ async function aiAutofillFind(){
   if(!fields.length){st.textContent="Pick at least one field.";return;}
   const fitCol=$("afFitPl").value;
   if(fitCol) return aiFitFind(fitCol,n);
-  const idxs=[]; for(let i=1;i<rows.length&&idxs.length<n;i++){ if(fields.some(f=>!String(rows[i][headers.indexOf(f)]??"").trim())) idxs.push(i); }
-  if(!idxs.length){st.textContent="✓ Nothing missing for those fields.";return;}
+  const idxs=[]; for(let i=1;i<rows.length&&idxs.length<n;i++){ if(afillMatch(rows[i])&&fields.some(f=>!String(rows[i][headers.indexOf(f)]??"").trim())) idxs.push(i); }
+  if(!idxs.length){st.textContent="✓ Nothing missing for those fields and filters.";return;}
   st.textContent=`✨ Asking AI about ${idxs.length} song(s)...`; $("afillFindBtn").disabled=true;
   try{
     const allowed=Object.fromEntries(fields.filter(f=>f!=="Genres").map(f=>[f,settingsOptions(f).filter(Boolean)]));
@@ -3645,9 +3699,9 @@ async function aiFitFind(col,n){
   const greens=pick("Green"), reds=pick("Red");
   if(!greens.length){ st.textContent=`"${col}" needs some Green songs first.`; return; }
   const sc=suggestionScorer(col);
-  const idxs=[]; for(let i=1;i<rows.length;i++) if(!colorFromCell(rows[i][c])) idxs.push(i);
+  const idxs=[]; for(let i=1;i<rows.length;i++) if(!colorFromCell(rows[i][c])&&afillMatch(rows[i])) idxs.push(i);
   if(sc) idxs.sort((a,b)=>sc(rows[b]).score-sc(rows[a]).score);
-  const batch=idxs.slice(0,n); if(!batch.length){ st.textContent="✓ Every song is already rated for this playlist."; return; }
+  const batch=idxs.slice(0,n); if(!batch.length){ st.textContent="✓ No unrated songs left for this playlist with those filters."; return; }
   st.textContent=`✨ Asking AI about ${batch.length} song(s) for "${col}"...`; $("afillFindBtn").disabled=true;
   try{
     const sys=`You decide if songs fit a personal playlist called "${col}". Songs the person put IN it (Green):\n${greens.join("\n")}\n${reds.length?`Songs they kept OUT (Red):\n${reds.join("\n")}\n`:""}Rate each new song Green (fits), Orange (maybe) or Red (doesn't fit). Reply ONLY JSON: [{"i":index,"rating":"Green"|"Orange"|"Red","why":"max 8 words"}]`;
@@ -3701,11 +3755,11 @@ function renderNowBar(t,playing,progress){
   $("npAuto").onchange=()=>{nowAutoSkip=$("npAuto").checked;try{localStorage.setItem("musicOrganizerNowSkip",nowAutoSkip?"1":"0");}catch{}};
   $("npOff").onclick=()=>setNowOn(false);
 }
-async function spotifyNext(){ try{ await spotifyApi("/me/player/next",{method:"POST"}); setTimeout(pollNowPlaying,900); }catch(e){ alert(/403|PREMIUM|scope/i.test(e.message)?"Spotify didn't allow skipping. Reconnect Spotify (☰ → Connect & Sync) to give the app permission. Skipping also needs Spotify Premium.":"Skip failed: "+e.message); } }
+async function spotifyNext(){ try{ await spotifyApi("/me/player/next",{method:"POST"}); setTimeout(pollNowPlaying,900); }catch(e){ alert(/403|PREMIUM|scope/i.test(e.message)?"Spotify didn't allow skipping. Reconnect Spotify (Sync button at the top) to give the app permission. Skipping also needs Spotify Premium.":"Skip failed: "+e.message); } }
 async function pollNowPlaying(){
   clearTimeout(nowTimer);
   if(!nowOn){hideNowBar();return;}
-  if(document.hidden||!spotifyAccessToken||Date.now()>=spotifyExpiresAt){ if(!spotifyAccessToken) hideNowBar(); nowTimer=setTimeout(pollNowPlaying,15000); return; }
+  if(document.hidden||!(await spotifyReady())){ if(!spotifyAccessToken) hideNowBar(); nowTimer=setTimeout(pollNowPlaying,15000); return; }
   if(!hasScope("user-read-currently-playing")){ const el=nowBarEl(); el.innerHTML=`<div style="font-size:22px">🎧</div><div style="flex:1"><div class="song">Now Playing is new</div><div class="sub" style="margin:0">Reconnect Spotify once to allow it.</div></div><button id="npReconnect" style="font-size:13px">Reconnect Spotify</button><button class="secondary" id="npOff" style="font-size:12px;padding:6px 9px">×</button>`; $("npReconnect").onclick=()=>$("spotifyConnectBtn")?.click(); $("npOff").onclick=()=>setNowOn(false); return; }
   try{
     const d=await spotifyApi("/me/player/currently-playing");
@@ -3728,7 +3782,7 @@ async function discoverFind(more=false){
   if(!more||!discState||discState.sig!==sig){ discState={sig,round:0,shown:new Set(),perArtist:new Map(),usedArtists:new Set(),aiAsked:new Set()}; list.innerHTML=""; } else discState.round++;
   const R=discState.round; $("discMoreBtn").style.display="none";
   try{
-    if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt) throw new Error("Connect Spotify first (☰ → Spotify & Playlists → Connect & Sync).");
+    if(!(await spotifyReady())) throw new Error("Connect Spotify first (Sync button at the top).");
     const known=new Set(artistGroups().map(g=>g.key));
     const buckets=new Map(); // source -> [{t,why}]
     const seen=new Set();
@@ -3797,8 +3851,8 @@ async function discoverFind(more=false){
 // ===== V11.3 Listening stats (rated or not) =====
 async function renderListening(){
   const box=$("listenBody"); if(!box) return;
-  if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt){ box.innerHTML='<div class="sub">Connect Spotify to see what you actually listen to.</div>'; return; }
-  if(!hasScope("user-top-read")){ box.innerHTML='<div class="sub">Reconnect Spotify once (☰ → Connect & Sync) to allow listening stats.</div>'; return; }
+  if(!(await spotifyReady())){ box.innerHTML='<div class="sub">Connect Spotify to see what you actually listen to.</div>'; return; }
+  if(!hasScope("user-top-read")){ box.innerHTML='<div class="sub">Reconnect Spotify once (Sync button at the top) to allow listening stats.</div>'; return; }
   const range=$("listenRange").value; box.innerHTML='<div class="sub">Loading from Spotify...</div>';
   try{
     const [tt,ta,rp]=await Promise.all([spotifyApi(`/me/top/tracks?limit=50&time_range=${range}`),spotifyApi(`/me/top/artists?limit=20&time_range=${range}`),spotifyApi("/me/player/recently-played?limit=50").catch(()=>null)]);
@@ -3924,13 +3978,16 @@ let discState=null;
 // ===== V11.6 How it works =====
 function renderHelp(){
   $("helpBody").innerHTML=`
-  <div class="help-flow">${["📗 Master (Excel)","⏳ Pending Sync","📑 Playlist tabs","🟢 Spotify"].map((x,i)=>`<div class="help-node">${x}</div>${i<3?'<div class="help-arrow">→</div>':""}`).join("")}</div>
-  <p class="sub" style="margin:8px 0 16px">Master is the source of truth. Your ratings live there. Spotify only changes when you push or sync something to it.</p>
-  <h3>What each action changes</h3>
+  <ol class="help-list"><li><b>Rate songs here.</b> Green = belongs, Orange = maybe, Red = no. Every save goes straight to your Excel file.</li>
+  <li><b>Press Sync when you want Spotify to match.</b> It shows the differences, you choose, you press Apply. Or turn on "Update Spotify as I rate" and it happens by itself.</li>
+  <li><b>Made a mistake?</b> ↩ Latest Changes undoes recent edits. 🛟 Backups brings back a whole earlier version.</li></ol>
+  <h3>I want to...</h3>
+  <table class="help-table"><tr><th>Goal</th><th>Use</th></tr>${[["Rate what I'm hearing","Now Playing bar, or Listening Session"],["Finish half-rated songs","Quick Fill"],["Get my Greens onto Spotify","Sync"],["Bring in songs I added on Spotify","Sync, then \"Add to library\""],["Add a whole new playlist to the app","Sync, then \"Import one\""],["Know my best songs in a playlist","Versus"],["Change the playlist order","Order & Shuffle"],["Find new music","Discover"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>
+  <details class="hub-adv" style="margin-top:16px"><summary>Full details: what each action changes</summary>
   <table class="help-table">
   <tr><th>You do</th><th>Changes</th><th>Doesn't change</th><th>Undo?</th></tr>
-  ${[["Save a song / rate a light","Master right away. Adds to Pending Sync.","Spotify, playlist tabs (until Pending Sync)","Latest Changes"],
-     ["Pending Sync → Sync","Playlist tabs get your new ratings","Spotify, Master","No need"],
+  ${[["Save a song / rate a light","Master right away, playlist tabs a few seconds later","Spotify (unless you turned on Update Spotify as I rate)","Latest Changes"],["Sync → Apply","Only what you picked: Spotify, Master, or both","Everything set to Leave for now","Latest Changes"],["Versus","Your ranking (hidden Excel tab)","Spotify, your ratings","Undo pick"],
+     
      ["Sync Playlist Sheets (Spotify panel)","Rebuilds every playlist tab from Spotify. Updates the ✓ marks.","Master, your ratings. Does NOT add new playlists to the app.","No need"],
      ["Import a Spotify playlist","New Master column + light + tab. Optional: adds its songs, rates them Green.","Spotify","Backups"],
      ["Spotify Update / Push","Adds Green songs to Spotify playlists","Master","Latest Changes"],
@@ -3946,19 +4003,19 @@ function renderHelp(){
   </table>
   <h3 style="margin-top:18px">Good to know</h3>
   <ul class="help-list">
-   <li><b>Green ≠ on Spotify.</b> Green is your opinion. The ✓ means it's really in the Spotify playlist. Spotify Update closes the gap.</li>
-   <li><b>New playlist on Spotify?</b> Sync won't show it as a light. Use <b>Import a Spotify Playlist</b>.</li>
+   <li><b>Green ≠ on Spotify.</b> Green is your opinion. The ✓ means it's really in the Spotify playlist. Sync closes the gap.</li>
+   <li><b>New playlist on Spotify?</b> Open Sync and press <b>Import one</b>.</li>
    <li><b>Master vs your Spotify playlists:</b> Master is the app's full library, not a Spotify playlist. A big playlist like Queee can be imported as a normal playlist next to the others.</li>
-   <li><b>Deleted a playlist on Spotify?</b> Use <b>🧹 Clean Up Playlists</b> to remove its light and tab.</li>
+   <li><b>Deleted a playlist on Spotify?</b> Sync tells you, and <b>Clean up</b> removes its light and tab.</li>
    <li><b>Something went wrong?</b> Latest Changes undoes recent edits. 🛟 Backups restores all of Master to an earlier moment.</li>
-   <li><b>Order of operations that never loses work:</b> rate → save → (Pending Sync whenever) → Spotify Update when you want Spotify to match.</li>
-  </ul>`;
+   <li><b>Order of operations that never loses work:</b> rate → save → Sync when you want Spotify to match.</li>
+  </ul></details>`;
 }
 // ===== V11.7 Quick Mix (to your Spotify queue) =====
 async function quickMix(){
   const col=$("qmPlaylist").value, n=Number($("qmCount").value)||15, f=$("qmField").value, v=$("qmValue").value, st=$("qmStatus");
   try{
-    if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt) throw new Error("Connect Spotify first.");
+    if(!(await spotifyReady())) throw new Error("Connect Spotify first.");
     const c=headers.indexOf(col); let pool=[]; for(let i=1;i<rows.length;i++){ const r=rows[i]; if(colorFromCell(r[c])!=="Green") continue; if(f&&v&&!cellHasVal(r[headers.indexOf(f)],v)) continue; pool.push(i); }
     if(!pool.length) throw new Error("No Green songs match that.");
     pool=orderTracks(shuffleArr(pool).slice(0,n).map(i=>({i,artists:spotifyArtistNamesFromMaster(rows[i][headers.indexOf("Artist Name(s)")]),energy:energyRank(rows[i][headers.indexOf("Energy")]),mood:String(rows[i][headers.indexOf("Mood")]??"")})),"smart").map(x=>x.i);
@@ -3983,7 +4040,7 @@ async function staleFind(){
   const opt=k=>document.querySelector(`.staleOpt[data-o="${k}"]`)?.checked;
   try{ localStorage.setItem("musicOrganizerStaleOpts",JSON.stringify({o:[...document.querySelectorAll(".staleOpt")].map(x=>x.checked),log:$("staleLogDays").value,nw:$("staleNewDays").value})); }catch{}
   try{
-    if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt) throw new Error("Connect Spotify first.");
+    if(!(await spotifyReady())) throw new Error("Connect Spotify first.");
     const played=new Map(); // key -> label
     const grab=(list,label)=>list.filter(Boolean).forEach(t=>spotifyMembershipKeysFromTrack(t).forEach(k=>{if(!played.has(k))played.set(k,label);}));
     const ranges=[["short","short_term","top 4 weeks"],["medium","medium_term","top 6 months"],["long","long_term","top all time"]].filter(r=>opt(r[0]));
@@ -4053,7 +4110,7 @@ async function savePlayLog(){
   }finally{ playLogSaving=false; }
 }
 async function recordRecentPlays(){
-  if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt||!hasScope("user-read-recently-played")||!rows.length) return;
+  if(!rows.length||!(await spotifyReady())||!hasScope("user-read-recently-played")) return;
   await loadPlayLog();
   const rp=await spotifyApi("/me/player/recently-played?limit=50"); let changed=0;
   (rp?.items||[]).forEach(x=>{ const t=x.track, at=Date.parse(x.played_at); if(!t||!at||at<=playLogNewest) return; const k=spotifyMembershipKeysFromTrack(t)[0]; if(!k) return;
@@ -4077,7 +4134,7 @@ function sessionSetup(){
 async function sessionStart(){
   const src=$("sessSource").value, n=Number($("sessCount").value)||25, best=$("sessBest").checked, st=$("sessStatus"); msg($("sessMsg"),"");
   try{
-    if(!spotifyAccessToken||Date.now()>=spotifyExpiresAt) throw new Error("Connect Spotify first.");
+    if(!(await spotifyReady())) throw new Error("Connect Spotify first.");
     const [kind,col]=src.includes(":")?[src.split(":")[0],src.slice(src.indexOf(":")+1)]:[src,""], c=col?headers.indexOf(col):-1;
     let idx=[]; for(let i=1;i<rows.length;i++){ const r=rows[i]; if(kind==="unrated"&&!isClassified(r)) idx.push(i); else if(kind==="orange"&&colorFromCell(r[c])==="Orange") idx.push(i); else if(kind==="blank"&&!colorFromCell(r[c])) idx.push(i); }
     if(!idx.length) throw new Error("Nothing to rate there. 🎉");
@@ -4171,6 +4228,370 @@ function renderAchievements(){
     <div style="height:6px;border-radius:4px;background:var(--line);overflow:hidden"><div style="width:${pct}%;height:100%;background:${a.tier===2?"var(--green)":"linear-gradient(90deg,var(--accent),var(--accent-2))"}"></div></div>
     <div class="sub" style="font-size:11px;margin-top:4px">${a.next?`${a.v} / ${a.next} for ${MEDALS[a.tier+1]}`:`✓ Maxed out (${a.v})`}${when?` · since ${when}`:""}</div></div></div>`;}).join("")}</div>`;
 }
+// ===== V12.3 shared preferences (saved in the Excel config, all devices) =====
+let prefs={autoPush:false,oneTool:true,lastSync:""};
+function savePrefs(){ return saveRoleConfig().catch(e=>console.warn("prefs save",e)); }
+function agoText(iso){ const t=Date.parse(iso||""); if(!t) return "never"; const m=Math.round((Date.now()-t)/60000); if(m<1) return "just now"; if(m<60) return `${m} min ago`; const h=Math.round(m/60); if(h<24) return `${h} h ago`; const d=Math.round(h/24); return `${d} day${d===1?"":"s"} ago`; }
+
+// ===== V12.3 Spotify stays connected (refresh token) =====
+let spRefreshing=null, spRefreshRetryAt=0, spRefreshTimer=null;
+function spotifyStoreTokens(data){
+  spotifyAccessToken=data.access_token; spotifyExpiresAt=Date.now()+((data.expires_in||3600)-60)*1000;
+  try{ localStorage.setItem("musicOrganizerSpotifyToken",spotifyAccessToken); localStorage.setItem("musicOrganizerSpotifyExpiresAt",String(spotifyExpiresAt));
+    if(data.refresh_token) localStorage.setItem("musicOrganizerSpotifyRefresh",data.refresh_token);
+    if(data.scope) localStorage.setItem("musicOrganizerSpotifyScopes",String(data.scope)); }catch{}
+  spotifyScheduleRefresh();
+}
+function spotifyScheduleRefresh(){ clearTimeout(spRefreshTimer); if(!localStorage.getItem("musicOrganizerSpotifyRefresh")) return; spRefreshTimer=setTimeout(()=>{spotifyRefreshNow().catch(()=>{});},Math.max(5000,spotifyExpiresAt-Date.now()-4*60000)); }
+function spotifyAdoptStoredToken(){ const t=localStorage.getItem("musicOrganizerSpotifyToken"), exp=Number(localStorage.getItem("musicOrganizerSpotifyExpiresAt")||0); if(t&&t!==spotifyAccessToken&&exp>Date.now()+60000){ spotifyAccessToken=t; spotifyExpiresAt=exp; spotifyScheduleRefresh(); return true; } return false; }
+async function spotifyRefreshNow(){
+  if(spRefreshing) return spRefreshing;
+  spRefreshing=(async()=>{
+    if(spotifyAdoptStoredToken()) return true;   // another tab already renewed it
+    const rt=localStorage.getItem("musicOrganizerSpotifyRefresh"), id=spotifyClientId();
+    if(!rt||!id||Date.now()<spRefreshRetryAt) return false;
+    try{
+      const r=await fetch(SPOTIFY.tokenUrl,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({grant_type:"refresh_token",refresh_token:rt,client_id:id})});
+      const data=await r.json().catch(()=>({}));
+      if(r.ok&&data.access_token){ spotifyStoreTokens(data); spotifySetStatus("Connected",true); return true; }
+      if(data.error==="invalid_grant"){ if(spotifyAdoptStoredToken()) return true; if(localStorage.getItem("musicOrganizerSpotifyRefresh")===rt) localStorage.removeItem("musicOrganizerSpotifyRefresh"); return false; }
+      spRefreshRetryAt=Date.now()+30000; return false;
+    }catch(e){ console.warn("Spotify refresh failed",e); spRefreshRetryAt=Date.now()+15000; return false; }
+  })().finally(()=>{spRefreshing=null; setTimeout(()=>{try{renderSyncStatus();}catch{}},0);});
+  return spRefreshing;
+}
+async function spotifyReady(){ if(spotifyAccessToken&&Date.now()<spotifyExpiresAt) return true; return spotifyRefreshNow(); }
+// Spotify moved follow/unfollow of playlists to /me/library
+function spotifyUnfollowPlaylist(id){ return spotifyApi("/me/library?uris="+encodeURIComponent("spotify:playlist:"+id),{method:"DELETE"}); }
+function spotifyFollowPlaylist(id){ return spotifyApi("/me/library?uris="+encodeURIComponent("spotify:playlist:"+id),{method:"PUT"}); }
+
+// ===== V12.3 playlist tabs keep themselves up to date =====
+let tabChain=Promise.resolve(), tabTimer=null, tabFlushing=null; const dirtyTabs=new Set();
+function withTabLock(fn){ const p=tabChain.then(fn,fn); tabChain=p.catch(()=>{}); return p; }
+function scheduleTabFlush(ms=12000){ clearTimeout(tabTimer); tabTimer=setTimeout(()=>{flushPendingTabs().catch(e=>console.warn("tab update",e));},ms); }
+function flushPendingTabs(status){ if(!tabFlushing) tabFlushing=flushPendingTabsRun(status).finally(()=>{tabFlushing=null;}); return tabFlushing; }
+// Copies new ratings into the playlist tabs. Every tab is read once, however many songs are waiting.
+async function flushPendingTabsRun(status){
+  const say=t=>{ if(status) status(t); };
+  for(const col of [...dirtyTabs]){ try{ if(await spotifyReady()){ const pl=spotifyPlaylistForColumn(col); if(pl){ say(`Updating the "${col}" tab...`); const tracks=await fetchSpotifyPlaylistTracks(pl); await refreshTabFor(col,pl,tracks); setMembershipFromTracks(col,tracks); } dirtyTabs.delete(col); } }catch(e){ console.warn("tab refresh "+col,e); } }
+  const items=pendingPlaylistUpdates.slice(); if(!items.length||!rows.length) return {songs:0,failed:0};
+  const byKey=new Map(), identity=new Map(); rows.forEach((r,i)=>{if(i>0){const k=rowIdentity(r); if(!identity.has(k)) identity.set(k,r);}});
+  items.forEach(x=>{ const r=identity.get(x.key); if(r) spotifyMembershipKeysFromMaster(r).forEach(k=>byKey.set(k,r)); });
+  const book="/me/drive/root:/"+escapePath(CONFIG.workbookPath)+":/workbook/worksheets/";
+  const sheets=(await workbookSheets()).filter(s=>String(s.name||"").startsWith("SP - ")); let failed=0, n=0;
+  for(const sheet of sheets){
+    say(`Updating playlist tabs ${++n}/${sheets.length}...`);
+    try{ await withTabLock(async()=>{
+      const base=book+encodeURIComponent(sheet.id||sheet.name), vals=(await graphRead(base+"/usedRange(valuesOnly=true)"))?.values||[]; if(!vals.length) return;
+      const sh=vals[0].map(v=>String(v??"")), st=sh.indexOf("Track Name"), sa=sh.indexOf("Artist Name(s)"); if(st<0||sa<0) return;
+      const cols=["Genres","Energy","Mood","Setting","Sleep",...playlistHeaders].map(h=>[sh.indexOf(h),headers.indexOf(h)]).filter(([a,b])=>a>=0&&b>=0);
+      const jobs=[];
+      for(let i=1;i<vals.length;i++){ const r=vals[i]||[], t=normalizeSpotifyText(r[st]); if(!t) continue; const m=spotifyArtistNamesFromMaster(r[sa]).map(a=>byKey.get(t+"|"+a)).find(Boolean); if(!m) continue;
+        const ch=cols.filter(([a,b])=>String(r[a]??"")!==String(m[b]??"")); if(!ch.length) continue;
+        const next=r.slice(); while(next.length<sh.length) next.push(""); ch.forEach(([a,b])=>{next[a]=m[b]??"";}); const lo=Math.min(...ch.map(x=>x[0])), hi=Math.max(...ch.map(x=>x[0]));
+        jobs.push([cellAddress(i,lo)+":"+cellAddress(i,hi),next.slice(lo,hi+1).map(excelSafe)]); }
+      await mapWithConcurrency(jobs,3,([addr,v])=>graphWithRetry(base+"/range(address='"+addr+"')",{method:"PATCH",body:JSON.stringify({values:[v]})}));
+    }); }catch(e){ failed++; console.warn("Could not update tab "+sheet.name,e); }
+  }
+  if(!failed){ const done=new Map(items.map(x=>[x.key,x.savedAt])); pendingPlaylistUpdates=pendingPlaylistUpdates.filter(x=>done.get(x.key)!==x.savedAt); savePendingPlaylistUpdates(); }
+  renderPendingChanges(); try{renderSyncStatus();}catch{}
+  return {songs:items.length,failed};
+}
+// Rebuild one playlist tab from Spotify, using the tab that is already linked to it when there is one
+async function refreshTabFor(col,pl,tracks){
+  const sheets=await workbookSheets(), mine=membershipDiagnostics.filter(d=>d.playlist===col&&sheets.some(s=>s.name===d.sheet)).map(d=>d.sheet);
+  const mapped=playlistSheetMap[pl.id]; const name=mine.includes(mapped)?mapped:mine[0];
+  const sheet=name?sheets.find(s=>s.name===name):await ensurePlaylistSheet(pl,sheets);
+  await writePlaylistSheet(pl,tracks,sheet); const changed=playlistSheetMap[pl.id]!==sheet.name||mapped!==sheet.name; playlistSheetMap[pl.id]=sheet.name; return changed;
+}
+// Update the ✓ marks in memory from what Spotify just told us (no Excel re-read needed)
+function setMembershipFromTracks(col,tracks){
+  playlistMembershipIndex.forEach(s=>s.delete(col));
+  tracks.forEach(t=>{ spotifyMembershipKeysFromTrack(t).forEach(k=>{ if(!playlistMembershipIndex.has(k)) playlistMembershipIndex.set(k,new Set()); playlistMembershipIndex.get(k).add(col); if(String(t.uri||"").startsWith("spotify:track:")) spotifyUriByKey.set(k,t.uri); }); });
+  const d=membershipDiagnostics.find(x=>x.playlist===col); if(d) d.uris=new Set(tracks.map(t=>t.uri));
+  if(selectedIndex!==null) refreshMembershipForCurrentSong();
+}
+async function freshMaster(){
+  const key=selectedIndex!==null&&rows[selectedIndex]?rowIdentity(rows[selectedIndex]):null;
+  const f=await findCurrentRowIndex(rows[1]||[]); rows=f.rows; headers=f.headers;
+  if(key!==null){ const i=selectionIndexOfKey(key); if(i>0) selectedIndex=i; }
+}
+
+// ===== V12.3 Sync: one place for Excel, the app and Spotify =====
+let hub={live:null,plan:null,busy:false,tabs:null,act:{},notes:null}; const spTodo=new Map();
+const HUB_GROUPS=[
+  {id:"add",icon:"🟢",title:"Green here, missing on Spotify",acts:[["add","Add them to Spotify"],["leave","Leave for now"]]},
+  {id:"del",icon:"🔴",title:"Red here, still on Spotify",acts:[["leave","Leave for now"],["remove","Remove them from Spotify"],["green","I changed my mind: make them Green"]]},
+  {id:"neu",icon:"✨",title:"On Spotify, not in your library",acts:[["leave","Leave for now"],["green","Add to library as Green"],["blank","Add to library, rate later"]]},
+  {id:"und",icon:"❔",title:"On Spotify, but not decided here",acts:[["leave","Leave for now"],["green","Make them Green"],["red","Make them Red and remove from Spotify"]]}
+];
+function hubLive(pl,tracks){
+  const strict=new Map(), loose=new Set(), uris=new Set();
+  tracks.forEach(t=>{ uris.add(t.uri); spotifyMembershipKeysFromTrack(t).forEach(k=>{if(!strict.has(k))strict.set(k,t.uri);}); const lt=looseTitle(t.name); if(lt)(t.artists||[]).forEach(a=>loose.add(lt+"|"+normalizeSpotifyText(a.name))); });
+  return {pl,tracks,strict,loose,uris};
+}
+function hubCompute(){
+  if(!hub.live) return; const plan={add:[],del:[],und:[],neu:[]}, ti=headers.indexOf("Track Name"), ai=headers.indexOf("Artist Name(s)");
+  const info=rows.map((r,i)=>{ if(!i) return null; const lt=looseTitle(r[ti]); return {keys:spotifyMembershipKeysFromMaster(r),loose:lt?spotifyArtistNamesFromMaster(r[ai]).map(a=>lt+"|"+a):[]}; });
+  const libKeys=new Set(), libLoose=new Set(); info.forEach(x=>{if(x){x.keys.forEach(k=>libKeys.add(k));x.loose.forEach(k=>libLoose.add(k));}});
+  const neu=new Map();
+  hub.live.forEach((L,col)=>{
+    const c=headers.indexOf(col); if(c<0) return; const hits=[], greenUris=new Set();
+    for(let i=1;i<rows.length;i++){ const x=info[i]; let u=""; for(const k of x.keys){ if(L.strict.has(k)){u=L.strict.get(k);break;} const s=spotifyUriByKey.get(k); if(s&&L.uris.has(s)){u=s;break;} } hits[i]=u; if(u&&colorFromCell(rows[i][c])==="Green") greenUris.add(u); }
+    for(let i=1;i<rows.length;i++){ const x=info[i]; if(!x.keys.length) continue; const color=colorFromCell(rows[i][c]), u=hits[i], it={key:rowIdentity(rows[i]),col,t:String(rows[i][ti]??""),a:String(rows[i][ai]??""),color,uri:u,on:true};
+      if(color==="Green"){ if(!u&&!x.loose.some(k=>L.loose.has(k))) plan.add.push(it); }
+      else if(u&&!greenUris.has(u)) (color==="Red"?plan.del:plan.und).push(it); }
+    L.tracks.forEach(t=>{ if(!String(t.uri||"").startsWith("spotify:track:")) return; const ks=spotifyMembershipKeysFromTrack(t); if(!ks.length||ks.some(k=>libKeys.has(k))) return; const lt=looseTitle(t.name); if((t.artists||[]).some(a=>libLoose.has(lt+"|"+normalizeSpotifyText(a.name)))) return;
+      const id=ks[0]; if(!neu.has(id)) neu.set(id,{id,track:t,cols:[],t:t.name||"",a:(t.artists||[]).map(a=>a.name).join(", ")}); const e=neu.get(id); if(!e.cols.includes(col)){ e.cols.push(col); plan.neu.push({id,col,t:e.t,a:e.a,track:t,on:true}); } });
+  });
+  if(hub.plan) HUB_GROUPS.forEach(g=>{ const off=new Set(hub.plan[g.id].filter(x=>!x.on).map(x=>(x.key||x.id)+"\n"+x.col)); plan[g.id].forEach(x=>{if(off.has((x.key||x.id)+"\n"+x.col)) x.on=false;}); });
+  hub.plan=plan; spTodo.clear();
+}
+function hubSay(t,cls=""){ const el=$("hubStatus"); if(el){ el.textContent=t; el.className="status"+(cls?" "+cls:""); } }
+async function syncCheck(){
+  if(hub.busy) return; hub.busy=true; msg($("hubMsg"),""); $("hubCheckBtn").disabled=true;
+  try{
+    if(!rows.length) throw new Error("Your library is still loading. Try again in a moment.");
+    if(!(await spotifyReady())) throw new Error("Connect Spotify first (button above).");
+    hubSay("Reading your latest ratings from Excel..."); await freshMaster();
+    hubSay("Reading your Spotify playlists..."); await spotifyLoadPlaylists();
+    if(!playlistMembershipIndexLoaded) await buildMembershipIndex();
+    const live=new Map(), followed=[], gone=[], unlinked=[], failed=[], jobs=[], ownIds=new Set(playlistSpotifyCache.map(p=>p.id)), folIds=new Set(spotifyFollowedCache.map(p=>p.id));
+    playlistHeaders.forEach(col=>{ const id=linkedSpotifyId(col); const pl=spotifyPlaylistForColumn(col); if(pl) jobs.push([col,pl]); else if(id&&folIds.has(id)) followed.push(col); else if(id&&!ownIds.has(id)) gone.push(col); else unlinked.push(col); });
+    let done=0; const bar=()=>hubSay(`Comparing playlists ${done}/${jobs.length}...`); bar();
+    await mapWithConcurrency(jobs,3,async([col,pl])=>{ try{ live.set(col,hubLive(pl,await fetchSpotifyPlaylistTracks(pl))); }catch(e){ failed.push(`${col} (${e.message})`); } done++; bar(); });
+    if(jobs.length&&!live.size) throw new Error("Spotify could not be read: "+failed.join(", "));
+    hub.live=new Map(playlistHeaders.filter(h=>live.has(h)).map(h=>[h,live.get(h)]));
+    const used=new Set([...hub.live.values()].map(L=>L.pl.id)); smartPlaylists.forEach(s=>used.add(s.spotifyId)); createdPlaylistIds.forEach(x=>used.add(x));
+    hub.notes={followed,gone,unlinked,failed,extra:playlistSpotifyCache.filter(p=>!used.has(p.id)&&!columnForSpotifyPlaylist(p))};
+    // tabs that no longer look like Spotify are rebuilt quietly
+    const stale=[...hub.live].filter(([col,L])=>{ const d=membershipDiagnostics.filter(x=>x.playlist===col&&x.ok); return !d.some(x=>x.uris&&x.uris.size===L.uris.size&&[...L.uris].every(u=>x.uris.has(u))); }).map(x=>x[0]);
+    hub.live.forEach((L,col)=>setMembershipFromTracks(col,L.tracks));
+    hubCompute(); prefs.lastSync=new Date().toISOString();
+    const n=hubTotal(); hubSay(n?`Checked ${hub.live.size} playlists. Pick what to do below.`:`✓ All ${hub.live.size} playlists match. Nothing to do.`,n?"":"ok");
+    hub.tabs=hubRefreshTabs(stale).catch(e=>console.warn("tab refresh",e));
+  }catch(e){ hubSay(""); msg($("hubMsg"),e.message,"err"); }
+  finally{ hub.busy=false; $("hubCheckBtn").disabled=false; renderHub(); renderSyncStatus(); }
+}
+async function hubRefreshTabs(cols){
+  const el=$("hubTabs"), fails=[]; let k=0;
+  for(const col of cols){ const L=hub.live?.get(col); if(!L) continue; el.textContent=`Updating Excel tabs in the background ${++k}/${cols.length}...`; try{ await refreshTabFor(col,L.pl,L.tracks); dirtyTabs.delete(col); }catch(e){ console.warn(e); fails.push(col); dirtyTabs.add(col); } }
+  await saveRoleConfig().catch(e=>console.warn(e)); await flushPendingTabs().catch(()=>{});
+  el.textContent=fails.length?`Could not update these Excel tabs: ${fails.join(", ")}. They will be tried again at the next check.`:"";
+}
+function hubAct(id){ return hub.act[id]||HUB_GROUPS.find(g=>g.id===id).acts[0][0]; }
+function hubCount(id){ if(!hub.plan) return 0; return id==="neu"?new Set(hub.plan.neu.map(x=>x.id)).size:hub.plan[id].length; }
+function hubTotal(){ return hub.plan?HUB_GROUPS.reduce((n,g)=>n+hubCount(g.id),0):0; }
+function hubPicked(id){ return hub.plan&&hubAct(id)!=="leave"?hub.plan[id].filter(x=>x.on):[]; }
+function hubSummary(){
+  const out=[], add=hubPicked("add"), del=hubPicked("del"), und=hubPicked("und"), neu=hubPicked("neu"), s=n=>`${n} song${n===1?"":"s"}`;
+  if(add.length) out.push(`add ${s(add.length)} to Spotify`);
+  const rem=(hubAct("del")==="remove"?del.length:0)+(hubAct("und")==="red"?und.length:0); if(rem) out.push(`remove ${s(rem)} from Spotify`);
+  const gr=(hubAct("del")==="green"?del.length:0)+(hubAct("und")==="green"?und.length:0); if(gr) out.push(`make ${s(gr)} Green in Excel`);
+  if(hubAct("und")==="red"&&und.length) out.push(`mark ${s(und.length)} Red in Excel`);
+  if(neu.length) out.push(`add ${s(new Set(neu.map(x=>x.id)).size)} to your library`);
+  return out;
+}
+function renderHubApply(){ const s=hubSummary(), b=$("hubApplyBtn"); b.disabled=!s.length||hub.busy; b.textContent="Apply"; $("hubSummary").textContent=!hub.plan?"":s.length?"This will "+s.join(", ")+".":hubTotal()?"Nothing selected. Pick an action above.":""; $("hubApplyRow").classList.toggle("hidden",!hub.plan||!hubTotal()); }
+function renderHub(){
+  const box=$("hubGroups"); box.innerHTML=""; $("hubAutoPush").checked=!!prefs.autoPush;
+  if(hub.plan) HUB_GROUPS.forEach(g=>{
+    const n=hubCount(g.id); if(!n) return; const card=document.createElement("div"); card.className="hub-group";
+    const byCol=new Map(); hub.plan[g.id].forEach(x=>{if(!byCol.has(x.col))byCol.set(x.col,[]);byCol.get(x.col).push(x);});
+    const head=document.createElement("div"); head.className="hub-head"; head.innerHTML=`<div class="hub-icon">${g.icon}</div><div class="hub-title"><div class="song">${n} · ${g.title}</div><div class="artist">${escapeHtml([...byCol].slice(0,4).map(([c,l])=>`${c} ${l.length}`).join(" · "))}${byCol.size>4?` · +${byCol.size-4} more`:""}</div></div>`;
+    const sel=document.createElement("select"); sel.className="chip-select hub-act"; sel.setAttribute("aria-label",g.title); g.acts.forEach(([v,l])=>sel.appendChild(new Option(l,v))); sel.value=hubAct(g.id); const mark=()=>card.classList.toggle("on",hubAct(g.id)!=="leave"); sel.onchange=()=>{hub.act[g.id]=sel.value;mark();renderHubApply();}; head.appendChild(sel); card.appendChild(head); mark();
+    const det=document.createElement("details"); det.innerHTML=`<summary class="sub">See the songs</summary>`; const inner=document.createElement("div"); det.appendChild(inner);
+    det.ontoggle=()=>{ if(!det.open||inner.childElementCount) return; byCol.forEach((items,col)=>inner.appendChild(hubPlaylistBlock(items,col,byCol.size===1))); };
+    card.appendChild(det); box.appendChild(card);
+  });
+  renderHubNotes(); renderHubApply();
+}
+function hubPlaylistBlock(items,col,open){
+  const d=document.createElement("details"); d.className="hub-pl"; const s=document.createElement("summary"), all=document.createElement("input"); all.type="checkbox"; const lab=document.createElement("span"); s.append(all,lab); d.appendChild(s);
+  const upd=()=>{ const k=items.filter(x=>x.on).length; all.checked=k===items.length; all.indeterminate=k>0&&k<items.length; lab.textContent=` ${col} (${k===items.length?k:k+" of "+items.length})`; renderHubApply(); }; const list=document.createElement("div"); d.appendChild(list); let shown=0;
+  all.onclick=e=>e.stopPropagation(); all.onchange=()=>{items.forEach(x=>x.on=all.checked); list.querySelectorAll("input").forEach(c=>c.checked=all.checked); upd();};
+  const more=()=>{ list.querySelector(".hub-more")?.remove(); items.slice(shown,shown+100).forEach(x=>{ const l=document.createElement("label"); l.className="hub-song"; const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=x.on; cb.onchange=()=>{x.on=cb.checked;upd();}; const t=document.createElement("span"); t.innerHTML=`<b>${escapeHtml(x.t)}</b> <span class="sub">${escapeHtml(x.a)}${x.color==="Orange"?" · Orange":x.color===""?" · not rated":""}</span>`; l.append(cb,t); list.appendChild(l); }); shown+=100;
+    if(shown<items.length){ const b=document.createElement("button"); b.type="button"; b.className="secondary hub-more"; b.textContent=`Show ${Math.min(100,items.length-shown)} more`; b.onclick=more; list.appendChild(b); } };
+  d.ontoggle=()=>{ if(d.open&&!shown) more(); }; upd(); if(open){ d.open=true; more(); } return d;
+}
+function renderHubNotes(){
+  const box=$("hubNotes"), N=hub.notes; box.innerHTML=""; if(!N) return;
+  const note=(text,label,fn)=>{ const d=document.createElement("div"); d.className="hub-note"; const t=document.createElement("span"); t.textContent=text; d.appendChild(t); if(label){ const b=document.createElement("button"); b.type="button"; b.className="secondary"; b.textContent=label; b.onclick=fn; d.appendChild(b); } box.appendChild(d); return d; };
+  if(N.failed.length) note(`Could not read: ${N.failed.join(", ")}. Press Check again.`);
+  N.unlinked.filter(c=>rows.some((r,i)=>i&&colorFromCell(r[headers.indexOf(c)])==="Green")).forEach(col=>{ const d=note(`"${col}" isn't connected to a Spotify playlist. Which one is it?`); const sel=document.createElement("select"); sel.className="chip-select"; sel.setAttribute("aria-label","Spotify playlist for "+col); sel.appendChild(new Option("Choose...","")); playlistSpotifyCache.forEach(p=>sel.appendChild(new Option(p.name||"Untitled",p.id))); sel.onchange=async()=>{ if(!sel.value) return; spotifyLinks[col]=sel.value; await savePrefs(); syncCheck(); }; d.appendChild(sel); });
+  if(N.gone.length) note(`No longer found in your Spotify: ${N.gone.join(", ")}.`,"Clean up",()=>openTool("orphanBtn"));
+  if(N.extra.length) note(`${N.extra.length} Spotify playlist${N.extra.length===1?" isn't":"s aren't"} in the app: ${N.extra.slice(0,4).map(p=>p.name).join(", ")}${N.extra.length>4?"...":""}`,"Import one",openImport);
+  if(N.followed.length) note(`Not yours, so the app can't change them on Spotify: ${N.followed.join(", ")}.`);
+}
+function openImport(){ if($("spotifyPanel").classList.contains("hidden")) $("spotifyBtn").click(); setTimeout(()=>$("importPlPanel").scrollIntoView({behavior:"smooth",block:"start"}),350); importPlLoad(); }
+// Write ratings for one column: neighbouring rows with the same colour go in one request
+async function writeRatings(c,changes){
+  const base="/me/drive/root:/"+escapePath(CONFIG.workbookPath)+":/workbook/worksheets/"+encodeURIComponent(sheetName)+"/range(address='";
+  const byColor=new Map(); changes.forEach((color,i)=>{if(!byColor.has(color))byColor.set(color,[]);byColor.get(color).push(i);});
+  for(const [color,list] of byColor){ const runs=[]; list.sort((a,b)=>a-b).forEach(r=>{const l=runs[runs.length-1]; if(l&&r===l[1]+1)l[1]=r; else runs.push([r,r]);});
+    await mapWithConcurrency(runs,4,([a,b])=>graphWithRetry(base+cellAddress(a,c)+":"+cellAddress(b,c)+"')",{method:"PATCH",body:JSON.stringify({values:Array.from({length:b-a+1},()=>[color])})}));
+    await fillColumnRuns(c,list,color); }
+  changes.forEach((color,i)=>{rows[i][c]=color;});
+}
+async function syncApply(){
+  const sum=hubSummary(); if(!sum.length||hub.busy) return;
+  const remN=(hubAct("del")==="remove"?hubPicked("del").length:0)+(hubAct("und")==="red"?hubPicked("und").length:0);
+  if(!confirm(`Go ahead and:\n\n${sum.map(x=>"• "+x).join("\n")}${remN?"\n\nRemoved songs can be put back from Latest Changes.":""}`)) return;
+  hub.busy=true; renderHubApply(); $("hubCheckBtn").disabled=true; msg($("hubMsg"),""); const notes=[], report={add:0,rem:0,rate:0,neu:0}, changedCols=new Set(); let skipSpotify=new Set();
+  const ratings=[], adds=hubPicked("add"), rems=[]; hubPicked("del").forEach(x=>{ if(hubAct("del")==="green") ratings.push([x,"Green"]); else rems.push(x); }); hubPicked("und").forEach(x=>{ ratings.push([x,hubAct("und")==="green"?"Green":"Red"]); if(hubAct("und")==="red") rems.push(x); });
+  const neu=new Map(); hubPicked("neu").forEach(x=>{ if(!neu.has(x.id)) neu.set(x.id,{track:x.track,cols:[]}); neu.get(x.id).cols.push(x.col); });
+  try{
+    if(!(await spotifyReady())) throw new Error("Spotify got disconnected. Connect it again and press Apply.");
+    if(hub.tabs){ hubSay("Finishing the Excel tabs first..."); await hub.tabs; }
+    if(ratings.length||neu.size){
+      const rowCount=new Set(ratings.map(x=>x[0].key)).size, big=rowCount>90; await autoBackup("sync",big);
+      hubSay("Reading your latest ratings from Excel..."); await freshMaster();
+      if(neu.size){ // new songs, appended in blocks
+        const vals=[], tracks=[], known=new Set(); rows.forEach((r,i)=>{if(i)spotifyMembershipKeysFromMaster(r).forEach(k=>known.add(k));}); const green=hubAct("neu")==="green";
+        neu.forEach(({track:t,cols})=>{ const keys=spotifyMembershipKeysFromTrack(t); if(keys.some(k=>known.has(k))) return; keys.forEach(k=>{known.add(k); if(t.uri) spotifyUriByKey.set(k,t.uri);}); tracks.push(t);
+          vals.push(headers.map(h=>h==="Track Name"?(t.name||""):h==="Artist Name(s)"?(t.artists||[]).map(a=>a.name).join(", "):h==="Album Name"?(t.album?.name||""):green&&cols.includes(h)?"Green":"")); });
+        const first=rows.length;
+        for(let i=0;i<vals.length;i+=200){ const ch=vals.slice(i,i+200), r0=rows.length; hubSay(`Adding ${vals.length} songs to your library...`); await graphWithRetry("/me/drive/root:/"+escapePath(CONFIG.workbookPath)+":/workbook/worksheets/"+encodeURIComponent(sheetName)+"/range(address='"+cellAddress(r0,0)+":"+cellAddress(r0+ch.length-1,headers.length-1)+"')",{method:"PATCH",body:JSON.stringify({values:ch.map(v=>v.map(excelSafe))})}); ch.forEach(v=>rows.push(v)); report.neu+=ch.length; }
+        if(green) for(const col of new Set([...neu.values()].flatMap(x=>x.cols))){ const c=headers.indexOf(col), list=[]; for(let i=first;i<rows.length;i++) if(rows[i][c]==="Green") list.push(i); if(list.length) await fillColumnRuns(c,list,"Green"); }
+        tracks.forEach((t,k)=>{const u=trackCoverUrl(t); if(u) spotifyMembershipKeysFromTrack(t).forEach(x=>{coverCache[x]=u;}); rememberTrackDetails(vals[k],t);}); saveCoverCache(); neu.forEach(x=>x.cols.forEach(c=>changedCols.add(c)));
+      }
+      if(ratings.length){
+        const before=new Map(), byCol=new Map(); ratings.forEach(([x,color])=>{ const i=selectionIndexOfKey(x.key), c=headers.indexOf(x.col); if(i<0||c<0){skipSpotify.add(x);return;}
+          if(colorFromCell(rows[i][c])!==x.color){ skipSpotify.add(x); notes.push(`${x.t}: rating changed since the check, skipped`); return; } if(!before.has(i)) before.set(i,[...rows[i]]); if(!byCol.has(x.col)) byCol.set(x.col,new Map()); byCol.get(x.col).set(i,color); });
+        let k=0; for(const [col,ch] of byCol){ hubSay(`Saving ratings in Excel ${++k}/${byCol.size}: ${col}...`); await writeRatings(headers.indexOf(col),ch); report.rate+=ch.size; changedCols.add(col); }
+        startBatch("Sync"); try{ before.forEach((b,i)=>{ if(!big) addChangeHistory(b,rows[i]); queuePendingPlaylistUpdate(rows[i]); }); }finally{ endBatch(); }
+        if(big) notes.push("That was a lot of ratings at once, so undo it from Backups instead of Latest Changes");
+      }
+    }
+    // Spotify, one playlist at a time
+    const cols=[...new Set([...adds,...rems].map(x=>x.col))]; let k=0;
+    for(const col of cols){
+      const pl=hub.live.get(col)?.pl; if(!pl) continue; k++;
+      try{
+        hubSay(`Updating Spotify ${k}/${cols.length}: ${col}...`); const now=hubLive(pl,await fetchSpotifyPlaylistTracks(pl)); const addList=new Map(), remList=new Map(), missing=[];
+        for(const x of adds.filter(x=>x.col===col)){ const i=selectionIndexOfKey(x.key); if(i<0||colorFromCell(rows[i][headers.indexOf(col)])!=="Green") continue; const r=rows[i], keys=spotifyMembershipKeysFromMaster(r); if(keys.some(q=>now.strict.has(q))) continue;
+          let uri=keys.map(q=>spotifyUriByKey.get(q)).find(Boolean); if(!uri){ hubSay(`${col}: finding "${x.t}" on Spotify...`); uri=(await findSpotifyTrackForRow(r))?.uri; if(uri) keys.forEach(q=>spotifyUriByKey.set(q,uri)); }
+          if(!uri){ missing.push(x.t); continue; } if(!now.uris.has(uri)) addList.set(uri,x.t); }
+        rems.filter(x=>x.col===col&&!skipSpotify.has(x)).forEach(x=>{ if(now.uris.has(x.uri)) remList.set(x.uri,x.t); });
+        const path=`/playlists/${encodeURIComponent(pl.id)}/items`, A=[...addList], R=[...remList], doneA=[], doneR=[];
+        try{
+          for(let i=0;i<A.length;i+=100){ const ch=A.slice(i,i+100); await spotifyApi(path,{method:"POST",body:JSON.stringify({uris:ch.map(x=>x[0])})}); doneA.push(...ch); }
+          for(let i=0;i<R.length;i+=100){ const ch=R.slice(i,i+100); await spotifyApi(path,{method:"DELETE",body:JSON.stringify({items:ch.map(x=>({uri:x[0]}))})}); doneR.push(...ch); }
+        }finally{ recordSpotifyChange(pl,doneA.map(([uri,track])=>({uri,track})),doneR.map(([uri,track])=>({uri,track}))); report.add+=doneA.length; report.rem+=doneR.length; if(doneA.length||doneR.length) changedCols.add(col); }
+        if(doneA.length){ const C=activityLog.counters||(activityLog.counters={}); C.pushed=(C.pushed||0)+doneA.length; }
+        if(missing.length) notes.push(`${col}: not found on Spotify: ${missing.slice(0,6).join(", ")}${missing.length>6?"...":""}`);
+        if(doneA.length||doneR.length){ const L=hubLive(pl,await fetchSpotifyPlaylistTracks(pl)); hub.live.set(col,L); setMembershipFromTracks(col,L.tracks); }
+      }catch(e){ notes.push(`${col}: ${e.message}`); }
+    }
+    hubCompute(); const parts=[]; if(report.add) parts.push(`${report.add} added to Spotify`); if(report.rem) parts.push(`${report.rem} removed from Spotify`); if(report.rate) parts.push(`${report.rate} rated in Excel`); if(report.neu) parts.push(`${report.neu} added to your library`);
+    hubSay(hubTotal()?"Done. What's left is below.":"✓ Everything matches now.",hubTotal()?"":"ok"); msg($("hubMsg"),(parts.length?"✓ "+parts.join(", ")+". ":"Nothing changed. ")+(notes.length?"Note: "+notes.join(" | "):""),notes.length?"err":"ok");
+    hub.tabs=hubRefreshTabs([...changedCols]).catch(e=>console.warn(e)); checkAchievements();
+  }catch(e){ hubCompute(); hubSay(""); msg($("hubMsg"),"Stopped: "+e.message+" Press Check to see what is left.","err"); }
+  finally{ hub.busy=false; $("hubCheckBtn").disabled=false; renderHub(); renderSyncStatus(); renderHomeSoon(); }
+}
+function openSyncHub(){ renderHub(); renderSyncStatus(); if(spotifyAccessToken&&(!hub.plan||Date.now()-Date.parse(prefs.lastSync||0)>10*60000)) syncCheck(); else if(!spotifyAccessToken) spotifyReady().then(ok=>{renderSyncStatus(); if(ok&&!hub.plan) syncCheck();}); }
+function syncCount(){ return hub.plan?hubCount("add")+hubCount("del")+hubCount("neu")+spTodo.size:spTodo.size; }
+function renderSyncStatus(){
+  const ok=!!spotifyAccessToken&&Date.now()<spotifyExpiresAt, n=syncCount(), pill=$("syncPill"); if(!pill) return;
+  pill.innerHTML=`<i class="dot" style="background:var(--${!ok?"red":n?"orange":"green"})"></i>Sync${n?` <span class="pill-n">${n}</span>`:""}`; pill.title=ok?(n?`${n} difference(s) between Excel and Spotify`:"Spotify is connected"):"Spotify is not connected";
+  $("hubExcel").textContent=rows.length?`${(rows.length-1).toLocaleString()} songs · saves by itself`:"Loading...";
+  $("hubSpotify").textContent=ok?`Connected · checked ${agoText(prefs.lastSync)}`:"Not connected"; $("hubConnectBtn").classList.toggle("hidden",ok); $("hubCheckBtn").classList.toggle("hidden",!ok);
+  renderHomeSoon();
+}
+// ---- after saving a song: one button (or automatic) to make Spotify match ----
+function spotifyDiffFor(before,row){ if(!playlistMembershipIndexLoaded) return []; const out=[]; playlistHeaders.forEach(h=>{ const c=headers.indexOf(h), a=colorFromCell(before?.[c]), b=colorFromCell(row[c]); if(a===b) return; const id=rowIdentity(row)+"\n"+h; spTodo.delete(id); if(!linkedSpotifyId(h)&&!spotifyPlaylistForColumn(h)) return; const inPl=songInPlaylist(row,h); if(b==="Green"&&!inPl) out.push({col:h,act:"add",id}); else if(b==="Red"&&inPl) out.push({col:h,act:"remove",id}); }); return out; }
+function afterSaveSpotify(before,row){
+  const box=$("saveSpotify"); box.innerHTML=""; const diffs=spotifyDiffFor(before,row); if(!diffs.length){ renderSyncStatus(); return; } diffs.forEach(d=>spTodo.set(d.id,d)); renderSyncStatus();
+  const names=a=>diffs.filter(d=>d.act===a).map(d=>d.col), txt=[names("add").length?"add to "+names("add").join(", "):"",names("remove").length?"remove from "+names("remove").join(", "):""].filter(Boolean).join(" · ");
+  const run=async()=>{ box.innerHTML='<span class="sub">Updating Spotify...</span>'; try{ const r=await pushSongToSpotify(row,diffs); box.innerHTML=`<span class="${r.bad.length?"err":"ok"}">${escapeHtml(r.ok.length?"✓ Spotify updated: "+r.ok.join(", "):"")}${r.bad.length?" "+escapeHtml(r.bad.join(" | ")):""}</span>`; }catch(e){ box.innerHTML=`<span class="err">${escapeHtml("Saved in Excel. Spotify not updated: "+e.message)}</span>`; } };
+  if(prefs.autoPush) return run();
+  const b=document.createElement("button"); b.type="button"; b.className="secondary"; b.textContent="🟢 Update Spotify too: "+txt; b.onclick=run; box.appendChild(b);
+}
+async function pushSongToSpotify(row,diffs){
+  if(!(await spotifyReady())) throw new Error("Spotify is not connected. Open Sync to connect."); if(!playlistSpotifyCache.length) await spotifyLoadPlaylists();
+  const keys=spotifyMembershipKeysFromMaster(row), title=String(row[headers.indexOf("Track Name")]??""), ok=[], bad=[];
+  for(const d of diffs){ try{ const pl=spotifyPlaylistForColumn(d.col); if(!pl) throw new Error("not one of your Spotify playlists");
+    let tracks=await fetchSpotifyPlaylistTracks(pl); const L=hubLive(pl,tracks), path=`/playlists/${encodeURIComponent(pl.id)}/items`, hit=keys.map(k=>L.strict.get(k)).find(Boolean); let changed=false;
+    if(d.act==="add"&&!hit){ let uri=keys.map(k=>spotifyUriByKey.get(k)).find(Boolean); if(!uri) uri=(await findSpotifyTrackForRow(row))?.uri; if(!uri) throw new Error("song not found on Spotify"); if(!L.uris.has(uri)){ await spotifyApi(path,{method:"POST",body:JSON.stringify({uris:[uri]})}); recordSpotifyChange(pl,[{uri,track:title}],[]); changed=true; } }
+    if(d.act==="remove"&&hit){ await spotifyApi(path,{method:"DELETE",body:JSON.stringify({items:[{uri:hit}]})}); recordSpotifyChange(pl,[],[{uri:hit,track:title}]); changed=true; }
+    if(changed) tracks=await fetchSpotifyPlaylistTracks(pl); setMembershipFromTracks(d.col,tracks); if(hub.live?.has(d.col)) hub.live.set(d.col,hubLive(pl,tracks)); spTodo.delete(d.id); if(changed){ dirtyTabs.add(d.col); scheduleTabFlush(); } ok.push((d.act==="add"?"+ ":"− ")+d.col);
+  }catch(e){ bad.push(`${d.col}: ${e.message}`); } }
+  if(hub.plan){ const keep=new Map(spTodo); hubCompute(); keep.forEach((v,k)=>spTodo.set(k,v)); if(!$("syncPanel").classList.contains("hidden")) renderHub(); }
+  renderSyncStatus(); return {ok,bad};
+}
+
+// ===== V12.3 Home: what needs you today =====
+let homeTimer=null;
+function renderHomeSoon(){ clearTimeout(homeTimer); homeTimer=setTimeout(()=>{try{renderHome();}catch(e){console.warn(e);}},250); }
+function renderHome(){
+  if(!rows.length||!$("homeCard")) return; let todo=0, oranges=0; const cs=visiblePlaylistHeaders().map(h=>headers.indexOf(h)); for(let i=1;i<rows.length;i++){ if(!isClassified(rows[i])) todo++; cs.forEach(c=>{if(colorFromCell(rows[i][c])==="Orange")oranges++;}); }
+  const ok=!!spotifyAccessToken&&Date.now()<spotifyExpiresAt, n=syncCount();
+  $("homeRateN").textContent=todo?todo.toLocaleString():"✓"; $("homeRateT").textContent=todo?"songs still have something to fill in":"Every song is fully rated";
+  $("homeOrangeN").textContent=oranges?oranges.toLocaleString():"✓"; $("homeOrangeT").textContent=oranges?"maybes waiting for a yes or no":"No maybes left";
+  $("homeSyncN").textContent=!ok?"!":n?n.toLocaleString():hub.plan?"✓":"↻"; $("homeSyncT").textContent=!ok?"Spotify is not connected":n?`difference${n===1?"":"s"} with Spotify`:prefs.lastSync?`Spotify checked ${agoText(prefs.lastSync)}`:"Not checked yet";
+}
+function closeMenu(){ $("topMenuPanel").classList.add("hidden"); $("mainMenuBtn").classList.remove("active"); $("mainMenuBtn").setAttribute("aria-expanded","false"); }
+function openTool(btnId){ const b=$(btnId); if(!b) return; const m={syncHubBtn:"syncPanel",orphanBtn:"orphanPanel",reviewBtn:"reviewPanel",sessionBtn:"sessionPanel",cleanupBtn:"cleanupPanel",discoverBtn:"discoverPanel",suggestBtn:"suggestPanel",orderBtn:"orderPanel"}[btnId]; if(m&&!$(m).classList.contains("hidden")){ $(m).scrollIntoView({behavior:"smooth",block:"start"}); return; } b.click(); }
+const KEEP_OPEN=new Set(["editor","filterPanel","bulkPanel","createPlaylistPanel"]);
+function panelInUse(id){ return KEEP_OPEN.has(id)||(id==="reviewPanel"&&!!review)||(id==="cleanupPanel"&&!!cf)||(id==="syncPanel"&&hub.busy); }
+function closeOtherTools(keep){ if(prefs.oneTool===false||KEEP_OPEN.has(keep)) return; LAYOUT_PANELS.forEach(id=>{ if(id!==keep&&!panelInUse(id)) $(id)?.classList.add("hidden"); }); syncAllToggleButtons(); }
+function setupToolFinder(){
+  const q=$("toolFind"), apply=()=>{ const s=searchNorm(q.value).trim(); document.querySelectorAll("#topMenuPanel .menu-group").forEach(g=>{ let any=false; g.querySelectorAll(".menu-items button").forEach(b=>{const hit=!s||searchNorm(b.textContent+" "+(b.dataset.find||"")).includes(s); b.style.display=hit?"":"none"; if(b.classList.contains("ai-only")&&!aiEnabled()) b.style.display="none"; else if(hit) any=true;}); g.style.display=any?"":"none"; g.classList.toggle("finding",!!s); }); };
+  q.addEventListener("input",apply); q.addEventListener("keydown",e=>{ if(e.key==="Enter"){ const b=[...document.querySelectorAll("#topMenuPanel .menu-items button")].find(x=>x.style.display!=="none"&&x.closest(".menu-group").style.display!=="none"); if(b&&q.value.trim()){ q.value=""; apply(); b.click(); } } });
+  document.querySelectorAll("#topMenuPanel .menu-items button").forEach(b=>b.addEventListener("click",()=>{closeMenu(); if(q.value){q.value="";apply();}}));
+}
+
+// ===== V12.3 Versus (pick the better of two Greens) =====
+const VS_SHEET="_MusicOrganizerVersus"; let vs=new Map(), vsLoaded=false, vsDirty=false, vsTimer=null, vsSaving=null, vsPair=null, vsLast=[], vsUndo=null;
+function vsCol(col){ if(!vs.has(col)) vs.set(col,new Map()); return vs.get(col); }
+function vsGet(col,key){ return vs.get(col)?.get(key)||{s:1000,n:0}; }
+async function vsLoad(force=false){
+  if(vsLoaded&&(!force||vsDirty||vsSaving)) return; const sh=(await workbookSheets()).find(x=>x.name===VS_SHEET), m=new Map();
+  if(sh){ const v=(await graphRead("/me/drive/root:/"+escapePath(CONFIG.workbookPath)+":/workbook/worksheets/"+encodeURIComponent(sh.id||VS_SHEET)+"/usedRange(valuesOnly=true)"))?.values||[]; v.slice(1).forEach(r=>{ if(!r[0]||!r[1]) return; const p=String(r[0]); if(!m.has(p)) m.set(p,new Map()); m.get(p).set(String(r[1]),{s:Number(r[2])||1000,n:Number(r[3])||0}); }); }
+  vs=m; vsLoaded=true;
+}
+async function vsSave(){
+  clearTimeout(vsTimer); if(vsSaving) return vsSaving.then(()=>vsDirty?vsSave():null); if(!vsDirty||!vsLoaded) return; vsDirty=false;
+  vsSaving=(async()=>{ const book="/me/drive/root:/"+escapePath(CONFIG.workbookPath)+":/workbook/worksheets"; let sh=(await workbookSheets()).find(x=>x.name===VS_SHEET);
+    if(!sh){ sh=await graph(book+"/add",{method:"POST",body:JSON.stringify({name:VS_SHEET})}); try{await graph(book+"/"+encodeURIComponent(sh.id||VS_SHEET),{method:"PATCH",body:JSON.stringify({visibility:"Hidden"})});}catch{} }
+    const vals=[["Playlist","Song key","Score","Duels"]]; vs.forEach((m,p)=>m.forEach((x,k)=>{if(x.n)vals.push(["'"+p,"'"+k,Math.round(x.s*10)/10,x.n]);})); vals.push(["","","",""]);
+    for(let i=0;i<vals.length;i+=400){ const ch=vals.slice(i,i+400); await graphWithRetry(book+"/"+encodeURIComponent(sh.id||VS_SHEET)+"/range(address='A"+(i+1)+":D"+(i+ch.length)+"')",{method:"PATCH",body:JSON.stringify({values:ch})}); }
+  })().catch(e=>{ vsDirty=true; vsTimer=setTimeout(()=>vsSave().catch(()=>{}),20000); msg($("vsMsg"),"Picks not saved yet: "+e.message+" Trying again soon.","err"); }).finally(()=>{vsSaving=null;}); return vsSaving;
+}
+function vsSongs(col){ const c=headers.indexOf(col), out=[], seen=new Set(); if(c<0) return out; for(let i=1;i<rows.length;i++){ if(colorFromCell(rows[i][c])!=="Green") continue; const k=rowIdentity(rows[i]); if(seen.has(k)||!String(rows[i][headers.indexOf("Track Name")]??"").trim()) continue; seen.add(k); out.push({i,k,...vsGet(col,k)}); } return out; }
+function vsRanking(col){ return vsSongs(col).filter(x=>x.n).sort((a,b)=>b.s-a.s); }
+function vsNext(){
+  const col=$("vsPlaylist").value, L=vsSongs(col), recent=new Set(vsLast.slice(-Math.min(8,Math.floor(L.length/2)))); vsPair=null; if(L.length<2) return vsRender();
+  const min=[...L].sort((a,b)=>a.n-b.n||Math.random()-.5), pool=min.filter(x=>!recent.has(x.k)), a=(pool.length?pool:min)[Math.floor(Math.random()*Math.min(4,pool.length||min.length))];
+  const near=L.filter(x=>x.k!==a.k&&!recent.has(x.k)).sort((x,y)=>Math.abs(x.s-a.s)-Math.abs(y.s-a.s)).slice(0,8), b=near.length?near[Math.floor(Math.random()*near.length)]:L.find(x=>x.k!==a.k);
+  vsPair=Math.random()<.5?[a,b]:[b,a]; vsLast.push(a.k,b.k); vsLast=vsLast.slice(-12); vsRender();
+}
+function vsPick(w){
+  if(!vsPair) return; const col=$("vsPlaylist").value, m=vsCol(col), [A,B]=[vsPair[w],vsPair[1-w]], a={...vsGet(col,A.k)}, b={...vsGet(col,B.k)}; vsUndo={col,pair:vsPair,a:[A.k,{...a}],b:[B.k,{...b}]};
+  const e=1/(1+Math.pow(10,(b.s-a.s)/400)), K=x=>x.n<4?56:28; a.s+=K(a)*(1-e); b.s-=K(b)*(1-e); a.n++; b.n++; m.set(A.k,a); m.set(B.k,b); vsDirty=true; clearTimeout(vsTimer); vsTimer=setTimeout(()=>vsSave().catch(()=>{}),6000); msg($("vsMsg"),""); vsNext();
+}
+function vsUndoPick(){ if(!vsUndo) return; const u=vsUndo, m=vsCol(u.col); m.set(...u.a); m.set(...u.b); vsUndo=null; vsDirty=true; clearTimeout(vsTimer); vsTimer=setTimeout(()=>vsSave().catch(()=>{}),6000); if($("vsPlaylist").value!==u.col) $("vsPlaylist").value=u.col; vsPair=u.pair; vsRender(); }
+function vsRender(){
+  const col=$("vsPlaylist").value, L=vsSongs(col), box=$("vsDuel"); box.innerHTML=""; $("vsUndoBtn").disabled=!vsUndo; const solid=L.filter(x=>x.n>=3).length;
+  $("vsStatus").textContent=L.length<2?`"${col}" needs at least 2 Green songs.`:`${solid} of ${L.length} Green songs have been compared 3 or more times.`; $("vsBar").style.width=(L.length?Math.round(solid/L.length*100):0)+"%"; $("vsActions").classList.toggle("hidden",!vsPair);
+  if(vsPair) vsPair.forEach((x,w)=>{ const r=rows[selectionIndexOfKey(x.k)]; if(!r) return; const d=document.createElement("div"); d.className="vs-card"; const pick=document.createElement("button"); pick.type="button"; pick.className="vs-pick"; const img=document.createElement("img"); img.alt=""; img.style.display="none"; img.onerror=()=>{img.style.display="none";}; pick.appendChild(img); const t=document.createElement("span"); t.innerHTML=`<span class="vs-title">${escapeHtml(r[headers.indexOf("Track Name")])}</span><span class="vs-artist">${escapeHtml(r[headers.indexOf("Artist Name(s)")])}</span>`; pick.appendChild(t); pick.onclick=()=>vsPick(w); const play=document.createElement("button"); play.type="button"; play.className="secondary vs-play"; play.textContent="▶ Play"; play.onclick=()=>vsPlay(r); d.append(pick,play); box.appendChild(d); showCover(img,r); });
+  const R=vsRanking(col); $("vsRankTitle").textContent=`Your ranking (${R.length})`; $("vsOrderBtn").disabled=R.length<2; $("vsRank").innerHTML=R.slice(0,100).map((x,k)=>`<div class="vs-row"><b>${k+1}</b><span><b>${escapeHtml(rows[x.i][headers.indexOf("Track Name")])}</b> <span class="sub">${escapeHtml(rows[x.i][headers.indexOf("Artist Name(s)")])}</span></span><span class="sub">${x.n} pick${x.n===1?"":"s"}</span></div>`).join("")||'<div class="sub">Pick a few winners and your ranking shows up here.</div>';
+}
+async function vsPlay(r){ try{ if(!(await spotifyReady())) throw new Error("Connect Spotify first (Sync button at the top)."); let uri=spotifyMembershipKeysFromMaster(r).map(k=>spotifyUriByKey.get(k)).find(Boolean); if(!uri) uri=(await findSpotifyTrackForRow(r))?.uri; if(!uri) throw new Error("Not found on Spotify."); await spotifyApi("/me/player/play",{method:"PUT",body:JSON.stringify({uris:[uri]})}); msg($("vsMsg"),""); }catch(e){ msg($("vsMsg"),/404|NO_ACTIVE_DEVICE/i.test(e.message)?"Open Spotify on any device and play something for a second, then try again.":/403|PREMIUM/i.test(e.message)?"Spotify didn't allow playback (needs Premium).":e.message,"err"); } }
+async function vsOpen(){ const s=$("vsPlaylist"), cur=s.value; s.innerHTML=""; playlistHeaders.forEach(h=>s.appendChild(new Option(h,h))); if(cur) s.value=cur; else restorePick("vsPlaylist"); $("vsStatus").textContent="Loading your picks..."; try{ await vsLoad(true); vsNext(); }catch(e){ vsPair=null; $("vsDuel").innerHTML=""; $("vsStatus").textContent=""; msg($("vsMsg"),"Could not load your picks: "+e.message,"err"); } }
+
+function setupV123(){
+  $("syncHubBtn").onclick=()=>toggleSection("syncHubBtn","syncPanel",openSyncHub); $("syncPill").onclick=()=>$("syncHubBtn").click(); $("homeSync").onclick=()=>openTool("syncHubBtn"); $("closeSyncBtn").onclick=()=>{$("syncPanel").classList.add("hidden");syncAllToggleButtons();};
+  $("hubConnectBtn").onclick=()=>{ try{sessionStorage.setItem("musicOrganizerOpenSync","1");}catch{} spotifyConnect(); }; $("hubCheckBtn").onclick=syncCheck; $("hubApplyBtn").onclick=syncApply; $("hubUndoBtn").onclick=()=>$("latestChangesBtn").click();
+  $("hubAutoPush").onchange=()=>{prefs.autoPush=$("hubAutoPush").checked; savePrefs();}; $("prefOneTool").onchange=()=>{prefs.oneTool=$("prefOneTool").checked; savePrefs();};
+  $("homeRandom").onclick=()=>randomUnclassified(); $("homeFill").onclick=()=>openTool("cleanupBtn"); $("homeListen").onclick=()=>openTool("sessionBtn"); $("homeReview").onclick=()=>openTool("reviewBtn"); $("homeDiscover").onclick=()=>openTool("discoverBtn"); $("homeSuggest").onclick=()=>openTool("suggestBtn");
+  $("versusBtn").onclick=()=>toggleSection("versusBtn","versusPanel",vsOpen); $("closeVersusBtn").onclick=()=>{$("versusPanel").classList.add("hidden");syncAllToggleButtons();vsSave().catch(()=>{});}; $("vsPlaylist").onchange=()=>{vsUndo=null;vsNext();}; $("vsSkipBtn").onclick=vsNext; $("vsUndoBtn").onclick=vsUndoPick;
+  $("vsOrderBtn").onclick=()=>{ const col=$("vsPlaylist").value; openTool("orderBtn"); $("orderPlaylist").value=col; applyOrderPreset(); $("orderMode").value="rank"; orderPreview(); };
+  document.addEventListener("keydown",e=>{ if($("versusPanel").classList.contains("hidden")||!vsPair||typingInField()||e.ctrlKey||e.metaKey||e.altKey||!$("reviewCard").classList.contains("hidden")&&!$("reviewPanel").classList.contains("hidden")) return; if(e.key==="ArrowLeft"){e.preventDefault();vsPick(0);} else if(e.key==="ArrowRight"){e.preventDefault();vsPick(1);} else if(e.key==="ArrowDown"){e.preventDefault();vsNext();} });
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden) vsSave().catch(()=>{}); else spotifyReady().then(()=>renderSyncStatus()); });
+  setupToolFinder(); renderSyncStatus();
+}
+
 function syncToggleButton(buttonId,panelId){
   const b=$(buttonId),p=$(panelId);
   if(!b||!p)return;
@@ -4184,10 +4605,10 @@ function toggleSection(buttonId,panelId,openFn){
   const willOpen=p.classList.contains("hidden");
   p.classList.toggle("hidden",!willOpen);
   syncToggleButton(buttonId,panelId);
-  if(willOpen&&openFn)openFn();
+  if(willOpen){ closeOtherTools(panelId); if(openFn)openFn(); if(!KEEP_OPEN.has(panelId)) setTimeout(()=>p.scrollIntoView({behavior:"smooth",block:"start"}),30); }
 }
 function syncAllToggleButtons(){
-  [["sessionBtn","sessionPanel"],["achBtn","achPanel"],["quickMixBtn","quickMixPanel"],["staleBtn","stalePanel"],["helpBtn","helpPanel"],["backupBtn","backupPanel"],["discoverBtn","discoverPanel"],["autofillBtn","autofillPanel"],["orphanBtn","orphanPanel"],["recapBtn","recapPanel"],["overlapBtn","overlapPanel"],["activityBtn","activityPanel"],["smartBtn","smartPanel"],["healthBtn","healthPanel"],["albumBtn","albumPanel"],["artistBtn","artistPanel"],["suggestBtn","suggestPanel"],["orderBtn","orderPanel"],["statsBtn","statsPanel"],["mismatchBtn","mismatchPanel"],["bulkEditBtn","bulkPanel"],["reviewBtn","reviewPanel"],["spotifyUpdateBtn","spotifyUpdatePanel"],["membershipCheckBtn","membershipCheckPanel"],["addSongOpenBtn","addSongPanel"],["spotifyBtn","spotifyPanel"],["settingsBtn","settingsPanel"],["latestChangesBtn","latestChangesPanel"],["pendingSyncBtn","pendingSyncPanel"],["duplicatesBtn","duplicatesPanel"],["filterBtn","filterPanel"],["cleanupBtn","cleanupPanel"],["createPlaylistBtn","createPlaylistPanel"]].forEach(x=>syncToggleButton(x[0],x[1]));
+  [["syncHubBtn","syncPanel"],["versusBtn","versusPanel"],["sessionBtn","sessionPanel"],["achBtn","achPanel"],["quickMixBtn","quickMixPanel"],["staleBtn","stalePanel"],["helpBtn","helpPanel"],["backupBtn","backupPanel"],["discoverBtn","discoverPanel"],["autofillBtn","autofillPanel"],["orphanBtn","orphanPanel"],["recapBtn","recapPanel"],["overlapBtn","overlapPanel"],["activityBtn","activityPanel"],["smartBtn","smartPanel"],["healthBtn","healthPanel"],["albumBtn","albumPanel"],["artistBtn","artistPanel"],["suggestBtn","suggestPanel"],["orderBtn","orderPanel"],["statsBtn","statsPanel"],["mismatchBtn","mismatchPanel"],["bulkEditBtn","bulkPanel"],["reviewBtn","reviewPanel"],["spotifyUpdateBtn","spotifyUpdatePanel"],["membershipCheckBtn","membershipCheckPanel"],["addSongOpenBtn","addSongPanel"],["spotifyBtn","spotifyPanel"],["settingsBtn","settingsPanel"],["latestChangesBtn","latestChangesPanel"],["pendingSyncBtn","pendingSyncPanel"],["duplicatesBtn","duplicatesPanel"],["filterBtn","filterPanel"],["cleanupBtn","cleanupPanel"],["createPlaylistBtn","createPlaylistPanel"]].forEach(x=>syncToggleButton(x[0],x[1]));
 }
 $("mainMenuBtn").onclick=()=>{const panel=$("topMenuPanel"),open=panel.classList.contains("hidden");panel.classList.toggle("hidden",!open);$("mainMenuBtn").classList.toggle("active",open);$("mainMenuBtn").setAttribute("aria-expanded",open?"true":"false");};
 document.addEventListener("click",e=>{const menu=$("topMenuPanel"),btn=$("mainMenuBtn");if(menu&&!menu.classList.contains("hidden")&&!menu.contains(e.target)&&e.target!==btn){menu.classList.add("hidden");btn.classList.remove("active");btn.setAttribute("aria-expanded","false");}});
@@ -4246,7 +4667,7 @@ $("nowToggleBtn").onclick=()=>{setNowOn(!$("nowBar")||!nowOn);};
 $("listenRange").onchange=renderListening;
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&nowOn)pollNowPlaying();});
 setTimeout(pollNowPlaying,1500);
-$("autofillBtn").onclick=()=>toggleSection("autofillBtn","autofillPanel",()=>{const sel=$("afFitPl"),cur=sel.value;sel.innerHTML='<option value="">Fill the fields above</option>';playlistHeaders.forEach(h=>sel.appendChild(new Option("Rate for: "+h,h)));sel.value=cur;}); $("afillFindBtn").onclick=aiAutofillFind; $("afillApplyBtn").onclick=aiAutofillApply;
+$("autofillBtn").onclick=()=>toggleSection("autofillBtn","autofillPanel",()=>{const sel=$("afFitPl"),cur=sel.value;sel.innerHTML='<option value="">Fill the fields above</option>';playlistHeaders.forEach(h=>sel.appendChild(new Option("Rate for: "+h,h)));sel.value=cur;afillSetup();}); $("afillFindBtn").onclick=aiAutofillFind; $("afillApplyBtn").onclick=aiAutofillApply;
 $("closeAutofillBtn").onclick=()=>{$("autofillPanel").classList.add("hidden");syncToggleButton("autofillBtn","autofillPanel")};
 $("orphanBtn").onclick=()=>toggleSection("orphanBtn","orphanPanel",renderOrphans); $("orphanRefreshBtn").onclick=renderOrphans;
 $("closeOrphanBtn").onclick=()=>{$("orphanPanel").classList.add("hidden");syncToggleButton("orphanBtn","orphanPanel")};
@@ -4341,12 +4762,13 @@ $("searchMode").addEventListener("change",()=>{try{localStorage.setItem("musicOr
 $("saveBtn").onclick=save;$("deleteSongBtn").onclick=deleteSong;$("cancelBtn").onclick=cancel;
 $("reloadBtn").onclick=async()=>{try{invalidateMembershipIndex();await loadWorkbook();msg($("saveMsg"),"Reloaded workbook.","ok")}catch(e){msg($("saveMsg"),e.message,"err")}};
 renderPendingChanges();
+setupV123();
 syncAllToggleButtons();
 $("logoutBtn").onclick=async()=>{await msalApp.logoutRedirect({account,postLogoutRedirectUri:"https://nicolas-barrera.github.io/music-organizer/"});};
-function applyDarkMode(){const on=localStorage.getItem("musicOrganizerDarkMode")==="1";document.body.classList.toggle("dark",on);const b=$("darkModeBtn");if(b)b.textContent=on?"☀ Light Mode":"☾ Dark Mode";}
+function applyDarkMode(){const on=localStorage.getItem("musicOrganizerDarkMode")==="1";document.body.classList.toggle("dark",on);const b=$("darkModeBtn");if(b)(b.querySelector("b")||b).textContent=on?"☀ Light Mode":"☾ Dark Mode";}
 $("darkModeBtn").onclick=()=>{const on=!document.body.classList.contains("dark");localStorage.setItem("musicOrganizerDarkMode",on?"1":"0");applyDarkMode();};
 applyDarkMode();
-(async()=>{ const handled=await spotifyHandleCallback(); if(!handled) spotifyRestoreToken(); initAuth(); })();
+(async()=>{ const handled=await spotifyHandleCallback(); if(!handled&&!spotifyRestoreToken()) spotifyRefreshNow().then(ok=>{if(ok)pollNowPlaying();}); initAuth(); })();
 </script>
 </body>
 </html>
