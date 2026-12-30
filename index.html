@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Music Organizer V12.3</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Music Organizer V12.4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f6f8;--card:#fff;--text:#17181c;--muted:#737780;--line:#e3e5e9;--accent:#111827;--red:#ef4444;--orange:#f59e0b;--green:#22c55e}
 *{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--text)}
@@ -45,7 +45,7 @@ button{border-radius:11px;background:var(--accent);transition:transform .08s,fil
 button:hover:not(:disabled){filter:brightness(1.07)}button:active:not(:disabled){transform:translateY(1px)}button:disabled{opacity:.55;cursor:default}
 button.secondary{background:var(--soft);color:var(--text);border:1px solid var(--line)}
 body.dark button.secondary{background:#232737;color:var(--text)}
-.toggleBtn.active,.menu-toggle.active{background:var(--accent)!important;color:#fff!important;box-shadow:none!important;border-color:transparent!important}
+.toggleBtn.active,.menu-toggle.active{background:var(--accent)!important;color:var(--on-accent)!important;box-shadow:none!important;border-color:transparent!important}
 input,select{border-radius:11px!important;transition:border-color .15s,box-shadow .15s}
 input:focus,select:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
 .search input{font-size:16px}
@@ -93,7 +93,7 @@ body.dark .result:hover{background:#20243a}
 .help-table{width:100%;border-collapse:collapse;font-size:13px}.help-table th{text-align:left;padding:6px;border-bottom:2px solid var(--line)}.help-table td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}.help-table td:first-child{font-weight:600;white-space:nowrap}
 .help-list{padding-left:18px;font-size:14px;line-height:1.55}
 @media (max-width:640px){.help-table td:first-child{white-space:normal}.help-table{font-size:12px}}
-.chip-pick{display:flex;flex-wrap:wrap;gap:6px}.chip{padding:6px 11px;font-size:13px;border-radius:999px;background:var(--soft);color:var(--text);border:1px solid var(--line);font-weight:600}.chip.on{background:var(--accent);color:#fff;border-color:transparent}
+.chip-pick{display:flex;flex-wrap:wrap;gap:6px}.chip{padding:6px 11px;font-size:13px;border-radius:999px;background:var(--soft);color:var(--text);border:1px solid var(--line);font-weight:600}.chip.on{background:var(--accent);color:var(--on-accent);border-color:transparent}
 .ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
 .ach-card{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
 .ach-card.locked{opacity:.6}.ach-card.locked .ach-icon{filter:grayscale(1)}
@@ -151,6 +151,60 @@ body.dark .result:hover{background:#20243a}
 .vs-row{display:flex;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.vs-row>b{min-width:26px}.vs-row>span:nth-child(2){flex:1;min-width:0}.vs-row .sub{margin:0;font-size:13px}
 @media(max-width:900px){.home-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.hub-head{flex-wrap:wrap}.hub-act{max-width:none;width:100%}.home-tile{padding:12px}.home-n{font-size:22px}.vs-duel{gap:8px}.vs-pick{padding:12px}.vs-title{font-size:15px}.menu-items{grid-template-columns:1fr 1fr!important}}
+/* ===== V12.4 look ===== */
+:root{--bg:#f4f4f6;--card:#fff;--text:#17161c;--muted:#65636f;--line:#e4e3e9;--accent:#5140d9;--accent-2:#5140d9;--on-accent:#fff;--soft:#f1f0f5;--red:#e5484d;--orange:#f59e0b;--green:#22b35e;--shadow:0 1px 2px rgba(23,22,28,.05);--head:"Bricolage Grotesque",Inter,system-ui,sans-serif}
+body.dark{--bg:#111014;--card:#1a191f;--text:#f1f0f5;--muted:#a3a0ae;--line:#2d2b35;--accent:#a99dff;--accent-2:#a99dff;--on-accent:#17112f;--soft:#24222b;--shadow:none;color-scheme:dark}
+button,input,select,textarea{font-family:inherit}
+h1,h2,h3,.home-n,.brand,.vs-title{font-family:var(--head)}
+h1{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--text);font-size:30px;font-weight:700}
+h2,.selected h2{font-size:24px;font-weight:700}
+button{color:var(--on-accent);border-radius:10px}button.secondary{background:var(--soft);border-color:transparent;color:var(--text)}
+body.dark button.secondary{background:var(--soft);color:var(--text)}body.dark input,body.dark select,body.dark textarea{background:var(--soft);border-color:var(--line)}body.dark .result:hover{background:var(--soft)}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
+.danger{color:var(--red)!important}
+.card{border-radius:16px;padding:20px}.badge{background:color-mix(in srgb,var(--green) 16%,var(--card));color:var(--text)}.badge.new{background:color-mix(in srgb,var(--orange) 20%,var(--card));color:var(--text)}.message.ok,.status.ok,.ok{color:color-mix(in srgb,var(--green) 62%,var(--text))}.message.err,.err{color:color-mix(in srgb,var(--red) 80%,var(--text))}body.dark .message.ok,body.dark .message.err{background:none}
+.field select,.search input,.search select{background:var(--card);color:var(--text)}.field label{color:var(--muted)}.clear{background:var(--soft);color:var(--muted)}.light{background:transparent}
+.empty{padding:26px 10px;text-align:center;color:var(--muted)}
+/* shell */
+.top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}.greet .sub{margin-top:2px;font-size:14px}
+.brand{display:none;background:none;color:var(--text);font-size:20px;font-weight:700;padding:6px 10px 12px;text-align:left;letter-spacing:-.02em}
+.nav-top{display:grid;gap:4px;margin:2px 0 8px}.nav-top button,.menu-items button{background:transparent!important;border:0;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 11px;font-size:14px;font-weight:500}.nav-top button b,.menu-items button b{font-weight:600}.nav-top button:hover,.menu-items button:hover{background:var(--soft)!important;filter:none}.nav-top button>span{font-weight:400;font-size:12px;color:var(--muted)}
+.nav-top button.active,.menu-items button.active{background:color-mix(in srgb,var(--accent) 14%,var(--card))!important;color:var(--text)!important}.nav-top button.active::before{content:none!important}
+.menu-group summary{font-size:13px;color:var(--muted);font-weight:600;padding:9px 11px}
+.top-menu-panel{position:fixed;top:78px;right:12px;left:auto;z-index:45;background:var(--card);border-radius:16px!important;min-width:min(520px,calc(100vw - 24px));width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 96px)}
+body.one-tool .panel-move{display:none}body.tool-open .home{display:none}
+/* home */
+.home-grid{grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}.home-tile{border-radius:16px;padding:16px;gap:2px;box-shadow:none}.home-t b{font-size:14px;color:var(--muted);font-weight:600}.home-n{font-size:40px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}.home-s{font-size:13px;color:var(--muted);min-height:20px}.home-b{padding-top:12px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.quick button{background:var(--card)!important;border:1px solid var(--line);font-size:14px;padding:10px 14px}.quick button:hover{border-color:var(--accent)}
+.home-two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:14px;align-items:stretch}.home-two:has(#sotdSlot:empty){grid-template-columns:minmax(0,1fr)}#sotdSlot:empty{display:none}
+.home-cal h2{font-size:18px;margin:0 0 10px}
+#sotd{position:relative;height:100%;margin:0;background:var(--card);border-radius:16px;padding:16px;flex-wrap:wrap;align-content:center}#sotd .song{font-family:var(--head);font-size:20px;font-weight:700;white-space:normal!important}#sotd .sub{text-transform:none!important;letter-spacing:0!important;font-size:13px!important}#sotdHide{position:absolute;top:10px;right:10px}#sotd{padding-right:54px}#sotdOpen{margin-left:0}#sotd>div:nth-child(2){min-width:170px!important}
+.mc-scroll{overflow-x:auto;padding:2px}.mc-grid{display:grid;grid-template-rows:16px;gap:3px;min-width:420px}#actMood .mc-grid{min-width:760px}.mc-m{grid-row:1;font-size:11px;color:var(--muted)}.mc{aspect-ratio:1;min-height:0!important;padding:0;border-radius:3px;background:color-mix(in srgb,var(--c) calc(var(--o)*100%),var(--card))}.mc.z{background:var(--soft);cursor:default}.mc:hover,.mc:focus-visible{outline:2px solid var(--text);outline-offset:1px}
+.mc-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:10px}.mc-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.mc-say{min-height:20px;font-size:13px}
+/* results + editor */
+.result .artist{font-size:14px}.r-dots{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}.r-dots i{width:8px;height:8px;border-radius:50%}.r-dots .red{background:var(--red)}.r-dots .orange{background:var(--orange)}.r-dots .green{background:var(--green)}
+#results .thumb{width:46px;height:46px}#results .result{align-items:center}
+.pl{background:var(--card)}.pl:has(.light.selected.green){background:color-mix(in srgb,var(--green) 11%,var(--card));border-color:color-mix(in srgb,var(--green) 40%,var(--line))}.pl:has(.light.selected.orange){background:color-mix(in srgb,var(--orange) 11%,var(--card));border-color:color-mix(in srgb,var(--orange) 40%,var(--line))}.pl:has(.light.selected.red){background:color-mix(in srgb,var(--red) 8%,var(--card));border-color:color-mix(in srgb,var(--red) 32%,var(--line))}
+.ed-cover{width:128px;height:128px}.ed-titles h2{font-size:28px}.ed-section-title,.cf-label{text-transform:none;letter-spacing:0;font-size:14px}
+#editor .playlists{grid-template-columns:repeat(auto-fill,minmax(262px,1fr))}#editor .pl-name{min-width:0;overflow-wrap:anywhere}#editor .lights{flex:0 0 auto}#selectedChips:empty,#activeFilterSummary:empty,#results:empty{display:none!important}.home-cal{margin:0}
+/* playlists page */
+.pl-topb{display:flex;gap:8px;flex-wrap:wrap}.pl-bar{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:14px}.pl-bar input{padding:9px 12px;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--text)}.pl-filters{display:flex;gap:6px;flex-wrap:wrap}.pl-filter{background:transparent;color:var(--text);border:1px solid var(--line);font-size:14px;padding:8px 12px}.pl-filter span{color:var(--muted);margin-left:3px;font-variant-numeric:tabular-nums}.pl-filter.on{background:var(--text);color:var(--card);border-color:var(--text)}.pl-filter.on span{color:inherit}
+.pl-group{font-size:16px;margin:22px 0 4px}
+.plx{display:grid;grid-template-columns:minmax(0,1fr) 168px 138px 208px;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}.pl-group+.plx{border-top:0}.plx.off .plx-main{opacity:.6}
+.plx-main{display:flex;gap:12px;align-items:center;min-width:0}.plx-main>img,.plx-ph{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:0 0 auto}.plx-ph{display:grid;place-items:center;background:var(--soft);color:var(--muted);font-size:20px}.plx-name{min-width:0;overflow-wrap:anywhere}.plx-name .sub{font-size:12px;margin:2px 0 0}.tag{display:inline-block;font-size:12px;color:var(--muted);background:var(--soft);border-radius:6px;padding:2px 7px;margin-left:7px}
+.plx-side{font-size:13px}.plx-side i{display:block;font-style:normal;font-weight:600}.plx-side i::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;border:2px solid var(--muted)}.plx-side.yes i::before{background:var(--green);border-color:var(--green)}.plx-side span{color:var(--muted)}.plx-side.no i{color:var(--muted)}
+.plx-act{display:flex;gap:6px;justify-content:flex-end}.plx-act button{font-size:13px;padding:8px 12px;white-space:nowrap}
+.plx-form,.plx-more{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px}.plx-form{margin-top:4px}.plx-form label{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.plx-form input:not([type=checkbox]){padding:8px 11px;border:1px solid var(--line);background:var(--card);color:var(--text)}.plx-form .sub{margin:0;flex:1;min-width:200px}.plx-more button,.plx-more select{background:var(--card)!important;font-size:13px;padding:8px 12px}
+.nr-row{cursor:default;align-items:center}.nr-t{flex:1;min-width:0}.nr-t .sub{font-size:12px;margin:2px 0 0}.nr-b{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}.nr-b button,.nr-b a{font-size:13px;padding:8px 11px;color:var(--text);text-decoration:none}.nr-b button:not(.secondary){color:var(--on-accent)}.nr-row.done{opacity:.6}.nr-row .thumb{width:52px;height:52px}
+@media(min-width:1120px){
+  body:has(#app:not(.hidden)){padding-left:248px}.app{max-width:1120px}
+  #topMenuPanel,#topMenuPanel.hidden{display:block!important}.top-menu-panel{top:0;left:0;right:auto;bottom:0;width:248px!important;min-width:0!important;max-height:none;border-radius:0!important;border:0;border-right:1px solid var(--line);box-shadow:none!important;padding:18px 12px!important;z-index:35}
+  .brand{display:block}#mainMenuBtn{display:none}
+  .menu-items{grid-template-columns:1fr;gap:1px;padding:0 0 8px}#topMenuPanel .menu-items button>span,#topMenuPanel .nav-top button>span{display:none}
+}
+@media(max-width:900px){.plx{grid-template-columns:1fr 1fr;gap:8px 12px}.plx-main{grid-column:1/-1}.plx-act{grid-column:1/-1;justify-content:flex-start}.home-grid{grid-template-columns:1fr 1fr}.home-two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){h1{font-size:25px}.home-grid{gap:10px}.home-tile{padding:13px}.home-n{font-size:32px}.quick{flex-wrap:nowrap;overflow-x:auto;margin-right:-12px;padding-bottom:4px}.quick button{white-space:nowrap}.search{flex-direction:row;flex-wrap:wrap}.search>div{flex:1 1 60%!important;order:-1}.search>div input{width:100%}.nr-row{flex-wrap:wrap}.nr-b{width:100%;justify-content:flex-start}.ed-cover{width:84px;height:84px}.ed-titles h2{font-size:22px}.selected>*+*{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -163,18 +217,20 @@ body.dark .result:hover{background:#20243a}
 
 <div id="app" class="app hidden">
   <button id="backToTop" title="Back to top">↑</button>
-  <div class="top">
-    <div><h1>Music Organizer</h1><div class="sub" id="accountText"></div></div>
-    <div class="top-actions top-menu" style="flex-direction:row;align-items:center">
-      <button class="secondary sync-pill" id="syncPill">Sync</button><button class="secondary menu-toggle" id="mainMenuBtn" aria-expanded="false" aria-label="Open menu">☰</button>
       <div id="topMenuPanel" class="top-menu-panel hidden">
-        <input id="toolFind" type="search" placeholder="Find a tool... (e.g. shuffle, undo, stats)" aria-label="Find a tool" autocomplete="off">
-        <details class="menu-group" data-group="rate" open><summary>🎧 Rate songs</summary><div class="menu-items"><button class="secondary " id="randomBtn"><b>🎲 Random song</b><span>One that still needs ratings</span></button><button class="secondary toggleBtn" id="sessionBtn"><b>🎶 Listening Session</b><span>Spotify plays, you rate</span></button><button class="secondary toggleBtn" id="cleanupBtn" data-find="needs cleanup missing" ><b>🧹 Quick Fill</b><span>Only what is missing, song by song</span></button><button class="secondary toggleBtn" id="reviewBtn"><b>🟠 Review Orange</b><span>Turn maybes into yes or no</span></button><button class="secondary toggleBtn" id="suggestBtn"><b>💡 Suggestions</b><span>Unrated songs that fit a playlist</span></button><button class="secondary toggleBtn ai-only" id="autofillBtn"><b>✨ AI Autofill</b><span>AI guesses, you approve</span></button><button class="secondary " id="nowToggleBtn"><b>🎧 Now Playing bar</b><span>Show or hide it</span></button></div></details>
-        <details class="menu-group" data-group="spotify"><summary>🎵 My playlists</summary><div class="menu-items"><button class="secondary toggleBtn" id="syncHubBtn" data-find="spotify connect update push mismatches pending import clean up" ><b>🔄 Sync</b><span>Make Excel and Spotify match</span></button><button class="secondary toggleBtn" id="versusBtn" data-find="ranking duel best" ><b>⚔️ Versus</b><span>Pick the better song, build a ranking</span></button><button class="secondary toggleBtn" id="orderBtn"><b>🔀 Order &amp; Shuffle</b><span>Change the order on Spotify</span></button><button class="secondary toggleBtn" id="smartBtn"><b>🧠 Smart Playlists</b><span>Fill themselves from rules</span></button><button class="secondary toggleBtn" id="quickMixBtn"><b>⚡ Quick Mix</b><span>Send Greens to your queue</span></button><button class="secondary toggleBtn" id="healthBtn"><b>🩺 Playlist Health</b><span>A score for each playlist</span></button><button class="secondary toggleBtn" id="staleBtn"><b>💤 Stale Check</b><span>Greens you never play</span></button><button class="secondary toggleBtn" id="overlapBtn"><b>🧬 Overlap Finder</b><span>Songs in several playlists</span></button></div></details>
-        <details class="menu-group" data-group="library"><summary>📚 Library</summary><div class="menu-items"><button class="secondary toggleBtn" id="discoverBtn"><b>🔭 Discover</b><span>New songs for a playlist</span></button><button class="secondary toggleBtn" id="artistBtn"><b>🎤 Artists</b><span>Browse by artist</span></button><button class="secondary toggleBtn" id="albumBtn"><b>💿 Albums</b><span>Browse by album</span></button><button class="secondary toggleBtn" id="addSongOpenBtn"><b>+ Add Song</b><span>Type one in yourself</span></button><button class="secondary toggleBtn" id="duplicatesBtn"><b>🔎 Duplicates</b><span>Find repeated songs</span></button><button class="secondary " id="sotdBtn"><b>🎵 Song of the Day</b><span>Bring back today's pick</span></button></div></details>
+        <button type="button" id="brandHome" class="brand">Music Organizer</button>
+        <input id="toolFind" type="search" placeholder="Find a tool..." aria-label="Find a tool" autocomplete="off">
+        <div class="nav-top"><button type="button" class="secondary" id="navHome"><b>🏠 Home</b></button><button type="button" class="secondary toggleBtn" id="syncHubBtn" data-find="spotify connect update push mismatches pending import clean up"><b>🔄 Sync</b><span>Make Excel and Spotify match</span></button><button type="button" class="secondary toggleBtn" id="plBtn" data-find="app spotify compare import create add missing"><b>🎵 Playlists</b><span>What is in the app, on Spotify, or both</span></button></div>
+        <details class="menu-group" data-group="rate" open><summary>🎧 Rate songs</summary><div class="menu-items"><button class="secondary " id="randomBtn"><b>🎲 Random song</b><span>One that still needs ratings</span></button><button class="secondary toggleBtn" id="sessionBtn"><b>🎶 Listening Session</b><span>Spotify plays, you rate</span></button><button class="secondary toggleBtn" id="cleanupBtn" data-find="needs cleanup missing" ><b>🧹 Quick Fill</b><span>Only what is missing, song by song</span></button><button class="secondary toggleBtn" id="reviewBtn"><b>🟠 Review Orange</b><span>Turn maybes into yes or no</span></button><button class="secondary toggleBtn" id="suggestBtn"><b>💡 Suggestions</b><span>Unrated songs that fit a playlist</span></button><button class="secondary toggleBtn" id="autofillBtn" data-find="ai guess fill"><b>✨ AI Autofill</b><span>AI guesses, you approve</span></button><button class="secondary " id="nowToggleBtn"><b>🎧 Now Playing bar</b><span>Show or hide it</span></button></div></details>
+        <details class="menu-group" data-group="spotify"><summary>🎛 Playlist tools</summary><div class="menu-items"><button class="secondary toggleBtn" id="versusBtn" data-find="ranking duel best" ><b>⚔️ Versus</b><span>Pick the better song, build a ranking</span></button><button class="secondary toggleBtn" id="orderBtn"><b>🔀 Order &amp; Shuffle</b><span>Change the order on Spotify</span></button><button class="secondary toggleBtn" id="smartBtn"><b>🧠 Smart Playlists</b><span>Fill themselves from rules</span></button><button class="secondary toggleBtn" id="quickMixBtn"><b>⚡ Quick Mix</b><span>Send Greens to your queue</span></button><button class="secondary toggleBtn" id="healthBtn"><b>🩺 Playlist Health</b><span>A score for each playlist</span></button><button class="secondary toggleBtn" id="staleBtn"><b>💤 Stale Check</b><span>Greens you never play</span></button><button class="secondary toggleBtn" id="overlapBtn"><b>🧬 Overlap Finder</b><span>Songs in several playlists</span></button></div></details>
+        <details class="menu-group" data-group="library"><summary>📚 Library</summary><div class="menu-items"><button class="secondary toggleBtn" id="nrBtn" data-find="releases artists latest"><b>🆕 New from your artists</b><span>Recent songs you don't have</span></button><button class="secondary toggleBtn" id="discoverBtn"><b>🔭 Discover</b><span>New songs for a playlist</span></button><button class="secondary toggleBtn" id="artistBtn"><b>🎤 Artists</b><span>Browse by artist</span></button><button class="secondary toggleBtn" id="albumBtn"><b>💿 Albums</b><span>Browse by album</span></button><button class="secondary toggleBtn" id="addSongOpenBtn"><b>+ Add Song</b><span>Type one in yourself</span></button><button class="secondary toggleBtn" id="duplicatesBtn"><b>🔎 Duplicates</b><span>Find repeated songs</span></button><button class="secondary " id="sotdBtn"><b>🎵 Song of the Day</b><span>Bring back today's pick</span></button></div></details>
         <details class="menu-group" data-group="insights"><summary>📊 Stats &amp; history</summary><div class="menu-items"><button class="secondary toggleBtn" id="statsBtn"><b>📊 Stats</b><span>Library and Spotify listening</span></button><button class="secondary toggleBtn" id="activityBtn"><b>📈 Your Activity</b><span>Streaks and weekly chart</span></button><button class="secondary toggleBtn" id="recapBtn"><b>🎁 Recap</b><span>Week, month or year</span></button><button class="secondary toggleBtn" id="achBtn"><b>🏆 Achievements</b><span>Your medals</span></button><button class="secondary toggleBtn" id="latestChangesBtn" data-find="undo history" ><b>↩ Latest Changes</b><span>See and undo what you did</span></button></div></details>
         <details class="menu-group" data-group="system"><summary>⚙ Settings &amp; help</summary><div class="menu-items"><button class="secondary toggleBtn" id="settingsBtn"><b>⚙ Settings</b><span>Options, playlists, AI key</span></button><button class="secondary toggleBtn" id="backupBtn" data-find="restore" ><b>🛟 Backups</b><span>Go back to an earlier moment</span></button><button class="secondary toggleBtn" id="helpBtn"><b>❓ How it works</b><span>The 1-minute version</span></button><button class="secondary " id="shortcutsBtn"><b>⌨ Shortcuts</b><span>Keyboard keys</span></button><button class="secondary " id="darkModeBtn"><b>☾ Dark Mode</b><span>Switch the look</span></button><button class="secondary " id="reloadBtn"><b>↻ Reload Excel</b><span>If you edited the file yourself</span></button><button class="secondary " id="logoutBtn"><b>Sign out</b><span>Leave Microsoft</span></button></div></details>
       </div>
+  <div class="top">
+    <div class="greet"><h1 id="greetTitle">Music Organizer</h1><div class="sub" id="greetSub"></div></div>
+    <div class="top-actions top-menu" style="flex-direction:row;align-items:center">
+      <button class="secondary sync-pill" id="syncPill">Sync</button><button class="secondary menu-toggle" id="mainMenuBtn" aria-expanded="false" aria-label="Open menu">☰</button>
     </div>
   </div>
 
@@ -185,7 +241,7 @@ body.dark .result:hover{background:#20243a}
       <button id="searchBtn">Search</button>
       <button class="secondary toggleBtn" id="filterBtn">Filter</button>
     </div>
-    <div class="status" id="dataStatus">Loading workbook...</div>
+    <div class="status" id="dataStatus">Loading your library...</div>
     <div id="selectionToolbar" class="hidden" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0">
       <span id="selectedCount" class="sub">0 selected</span>
       <button class="secondary" id="selectAllBtn">Select All Results</button>
@@ -199,11 +255,33 @@ body.dark .result:hover{background:#20243a}
     <div class="results" id="results"></div>
   </div>
 
+  <div id="homeWrap" class="home">
   <div id="homeCard" class="home-grid" aria-label="What needs you today">
-    <div class="home-tile"><div class="home-n" id="homeRateN">…</div><div class="home-t"><b>Rate</b><span id="homeRateT"></span></div><div class="home-b"><button id="homeRandom">Random song</button><button class="secondary" id="homeFill">Quick Fill</button><button class="secondary" id="homeListen">While listening</button></div></div>
-    <div class="home-tile"><div class="home-n" id="homeOrangeN">…</div><div class="home-t"><b>Decide</b><span id="homeOrangeT"></span></div><div class="home-b"><button id="homeReview">Review Orange</button></div></div>
-    <div class="home-tile"><div class="home-n" id="homeSyncN">…</div><div class="home-t"><b>Sync</b><span id="homeSyncT"></span></div><div class="home-b"><button id="homeSync">Open Sync</button></div></div>
-    <div class="home-tile"><div class="home-n">🔭</div><div class="home-t"><b>Find music</b><span>New songs, or hidden fits you already have</span></div><div class="home-b"><button id="homeDiscover">Discover</button><button class="secondary" id="homeSuggest">Suggestions</button></div></div>
+    <div class="home-tile"><div class="home-t"><b>Rate</b></div><div class="home-n" id="homeRateN">…</div><span class="home-s" id="homeRateT"></span><div class="home-b"><button id="homeRandom">Random song</button><button class="secondary" id="homeFill">Quick Fill</button></div></div>
+    <div class="home-tile"><div class="home-t"><b>Decide</b></div><div class="home-n" id="homeOrangeN">…</div><span class="home-s" id="homeOrangeT"></span><div class="home-b"><button id="homeReview">Review Orange</button></div></div>
+    <div class="home-tile"><div class="home-t"><b>Sync</b></div><div class="home-n" id="homeSyncN">…</div><span class="home-s" id="homeSyncT"></span><div class="home-b"><button id="homeSync">Open Sync</button></div></div>
+    <div class="home-tile"><div class="home-t"><b>Playlists</b></div><div class="home-n" id="homePlN">…</div><span class="home-s" id="homePlT"></span><div class="home-b"><button id="homePl">See them all</button></div></div>
+  </div>
+  <div class="quick" aria-label="Shortcuts"><button class="secondary" id="qVersus">⚔️ Versus</button><button class="secondary" id="qAutofill">✨ AI Autofill</button><button class="secondary" id="qNew">🆕 New from your artists</button><button class="secondary" id="homeDiscover">🔭 Discover</button><button class="secondary" id="homeSuggest">💡 Suggestions</button><button class="secondary" id="homeListen">🎶 Rate while listening</button></div>
+  <div class="home-two"><div id="sotdSlot"></div><section class="card home-cal"><h2>Your rating days</h2><div id="homeMood"></div></section></div>
+  </div>
+
+  <div id="plPanel" class="card hidden">
+    <div class="selected"><div><h2>Playlists</h2><p>Every playlist and where it lives. Add it to the other side with one button.</p></div><div class="pl-topb"><button class="hidden" id="plConnect">Connect Spotify</button><button class="secondary" id="plSync">🔄 Sync songs</button><button class="secondary" id="plNewToggle">+ New playlist</button></div></div>
+    <form id="plNewForm" class="plx-form hidden"><label>Name <input id="plNewName" autocomplete="off"></label><label class="ck"><input type="checkbox" id="plNewSpotify" checked> Create it on Spotify too</label><button>Create</button></form>
+    <div class="pl-bar"><div id="plFilters" class="pl-filters"></div><input id="plSearch" type="search" placeholder="Find a playlist..." aria-label="Find a playlist"></div>
+    <div id="plStatus" class="status"></div><div id="plMsg" class="message" aria-live="polite"></div>
+    <div id="plList"></div>
+    <div class="actions"><button class="secondary" id="closePlBtn">Close</button></div>
+  </div>
+
+  <div id="nrPanel" class="card hidden">
+    <div class="selected"><div><h2>New from your artists</h2><p>Recent songs by the artists you rate Green, minus what you already have.</p></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="nrPlaylist" class="chip-select" aria-label="Playlist"></select><select id="nrPeriod" class="chip-select" aria-label="Period"><option value="30">Last 30 days</option><option value="90" selected>Last 3 months</option><option value="180">Last 6 months</option><option value="365">Last 12 months</option></select><button id="nrFindBtn">Look again</button></div>
+    <div id="nrStatus" class="status"></div><div id="nrMsg" class="message"></div>
+    <div id="nrList" class="results" style="max-height:none"></div>
+    <div class="actions" style="justify-content:center"><button class="secondary hidden" id="nrMoreBtn">Check 20 more artists</button></div>
+    <div class="actions"><button class="secondary" id="closeNrBtn">Close</button></div>
   </div>
 
   <div id="syncPanel" class="card hidden">
@@ -225,7 +303,7 @@ body.dark .result:hover{background:#20243a}
     <div id="vsDuel" class="vs-duel"></div>
     <div id="vsActions" class="actions hidden" style="justify-content:center"><button class="secondary" id="vsUndoBtn">↩ Undo pick</button><button class="secondary" id="vsSkipBtn">Can't decide</button></div>
     <div class="cf-progress"><div id="vsBar" style="width:0"></div></div>
-    <div id="vsStatus" class="status"></div><div id="vsMsg" class="message"></div>
+    <div id="vsStatus" class="status"></div><div id="vsSaved" class="sub" aria-live="polite">Every pick saves by itself, even if you only do a few. Songs you haven't compared go last.</div><div id="vsMsg" class="message"></div>
     <details class="hub-adv"><summary id="vsRankTitle">Your ranking</summary><div id="vsRank" style="margin-top:8px"></div></details>
     <div class="actions"><button class="secondary" id="closeVersusBtn">Close</button><button id="vsOrderBtn" disabled>Order the Spotify playlist this way</button></div>
   </div>
@@ -386,6 +464,7 @@ body.dark .result:hover{background:#20243a}
       <label><input type="checkbox" class="afField" value="Energy" checked> Energy</label><label><input type="checkbox" class="afField" value="Mood" checked> Mood</label><label><input type="checkbox" class="afField" value="Setting" checked> Setting</label><label><input type="checkbox" class="afField" value="Genres"> Genres</label>
       <select id="afFitPl" class="chip-select" title="Or rate songs for one playlist"><option value="">Fields above</option></select><select id="afCountSel" class="chip-select"><option value="10">10 songs</option><option value="20" selected>20 songs</option><option value="40">40 songs</option></select><button id="afillFindBtn">✨ Guess</button></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:13px"><span class="sub" style="margin:0">Only songs</span><input id="afillArtist" placeholder="by artist (any)" aria-label="Only songs by this artist" list="afillArtists" style="padding:7px 10px;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--text);width:170px"><datalist id="afillArtists"></datalist><select id="afillEnergy" class="chip-select" aria-label="Only songs with this energy"></select><label style="display:flex;gap:5px;align-items:center"><input type="checkbox" id="afillNew"> not rated in any playlist yet</label></div>
+    <div id="afNeedKey" class="hub-note hidden"><span>This needs an AI key in this browser. Gemini has a free one.</span><button type="button" class="secondary" id="afNeedKeyBtn">Add my key</button></div>
     <div id="afillStatus" class="status"></div>
     <div id="afillList" class="results" style="max-height:460px"></div>
     <div class="actions"><button class="secondary" id="closeAutofillBtn">Close</button><button id="afillApplyBtn" disabled>Save checked</button></div>
@@ -640,6 +719,7 @@ body.dark .result:hover{background:#20243a}
     <h3>New Dropdown Category</h3>
     <div class="sub">Adds a new dropdown column to Excel. Existing songs will be blank until you classify them.</div>
     <div style="display:flex;gap:8px;margin-top:12px"><input id="newCategoryName" placeholder="Category name" style="flex:1;padding:11px;border:1px solid var(--line);border-radius:10px"><button id="addCategoryBtn">Add Category</button></div>
+    <div class="sub" style="margin-top:18px">Signed in to Microsoft as <span id="accountText"></span></div>
     <div class="actions"><button class="secondary" id="closeSettingsBtn">Close Settings</button></div>
     <div class="message" id="settingsMsg"></div>
   </div>
@@ -710,7 +790,7 @@ function addChangeHistory(before,after){
   const changes=[];
   tracked.forEach(h=>{const i=headers.indexOf(h);if(i<0)return;const a=String(before?.[i]??"");const b=String(after?.[i]??"");if(a!==b)changes.push({field:h,before:a,after:b})});
   if(!changes.length)return;
-  if(historyNote!=="undo"){ trackActivity(before,after); try{recapTrack(before,after);}catch(e){console.warn(e);} }
+  if(historyNote!=="undo"){ trackActivity(before,after); try{moodTrack(after);}catch(e){console.warn(e);} try{recapTrack(before,after);}catch(e){console.warn(e);} }
   changeHistory.push({type:"excel",key:rowIdentity(after),track:String(after?.[headers.indexOf("Track Name")]??""),artist:String(after?.[headers.indexOf("Artist Name(s)")]??""),savedAt:new Date().toISOString(),changes,note:historyNote||"",batchId:historyBatch?.id||"",batchLabel:historyBatch?.label||""});
   changeHistory=changeHistory.slice(-100);saveChangeHistory();renderChangeHistory();renderHomeSoon();
 }
@@ -820,6 +900,7 @@ async function loadRoleConfig(){
     const data=range.values||[];
     const saved=JSON.parse(String(data[0]?.[0]||"{}"));
     try{ recapLog=JSON.parse(String(data[1]?.[0]||"{}"))||{}; }catch{ recapLog={}; }
+    try{ const m=JSON.parse(String(data[2]?.[0]||"{}"))||{}; moodLog={b:m.b||0,d:m.d&&typeof m.d==="object"?m.d:{}}; }catch{ moodLog={d:{}}; }
     playlistHeaders=Array.isArray(saved.playlists)?saved.playlists.filter(x=>typeof x==="string"):[];
     categoryRoleHeaders=Array.isArray(saved.categories)?saved.categories.filter(x=>typeof x==="string"):[];
     playlistTrafficLights=(saved.trafficLights&&typeof saved.trafficLights==="object")?saved.trafficLights:{};
@@ -832,7 +913,7 @@ async function loadRoleConfig(){
     smartPlaylists=Array.isArray(saved.smartPlaylists)?saved.smartPlaylists:[];
     createdPlaylistIds=Array.isArray(saved.createdPlaylists)?saved.createdPlaylists:[];
     multiCats=(saved.multiCats&&typeof saved.multiCats==="object")?saved.multiCats:{};
-    prefs={autoPush:false,oneTool:true,lastSync:"",...((saved.prefs&&typeof saved.prefs==="object")?saved.prefs:{})}; $("prefOneTool").checked=prefs.oneTool!==false;
+    prefs={autoPush:false,oneTool:true,lastSync:"",...((saved.prefs&&typeof saved.prefs==="object")?saved.prefs:{})}; $("prefOneTool").checked=prefs.oneTool!==false; updatePage();
     // V9.2: dropdown options live in Excel now. Move this device's old options up once.
     try{if(localStorage.getItem("musicOrganizerOptionsMigrated")!=="1"){localStorage.setItem("musicOrganizerOptionsMigrated","1");const local=JSON.parse(localStorage.getItem("musicOrganizerOptions")||"{}");for(const [k,v] of Object.entries(local)){const merged=[...new Set([...(sharedOptions[k]||[]),...(v||[])])];if(merged.length!==(sharedOptions[k]||[]).length){sharedOptions[k]=merged;optionsNeedUpload=true;}}}}catch{}
     playlistHeaders.forEach(h=>{if(typeof playlistTrafficLights[h]!=="boolean") playlistTrafficLights[h]=true;});
@@ -856,11 +937,11 @@ async function saveRoleConfig(){
   const main=JSON.stringify({playlists:playlistHeaders,categories:categoryRoleHeaders,trafficLights:playlistTrafficLights,playlistSheets:playlistSheetMap,sheetLinks,spotifyLinks,options:sharedOptions,activity:activityLog,orderPresets,smartPlaylists,createdPlaylists:createdPlaylistIds,multiCats,prefs});
   let recap=JSON.stringify(recapLog||{}); if(recap.length>30000){ const ks=Object.keys(recapLog.w||{}).sort(); ks.slice(0,Math.ceil(ks.length/2)).forEach(k=>delete recapLog.w[k]); recap=JSON.stringify(recapLog); }
   if(main.length>32000) console.warn("Config is getting large: "+main.length+" characters");
-  await graph(base+"/range(address='A1:A2')",{method:"PATCH",body:JSON.stringify({values:[[main],[recap]]})});
+  await graph(base+"/range(address='A1:A3')",{method:"PATCH",body:JSON.stringify({values:[[main],[recap],[moodPacked()]]})});
   try{await graph(base,{method:"PATCH",body:JSON.stringify({visibility:"VeryHidden"})})}catch(e){console.warn("Could not hide config sheet",e)}
 }
 async function loadWorkbook(){
-  $("dataStatus").textContent="Loading workbook...";
+  $("dataStatus").textContent="Loading your library...";
   const base="/me/drive/root:/"+escapePath(CONFIG.workbookPath)+":/workbook";
   const sheets=await graph(base+"/worksheets");
   if(!sheets.value?.length) throw new Error("No worksheet found.");
@@ -876,7 +957,8 @@ async function loadWorkbook(){
   buildOptions();
   buildExtraCategories();
   renderPlaylistControls();
-  $("dataStatus").textContent=`Loaded ${Math.max(0,rows.length-1).toLocaleString()} songs from ${sheetName}.`;
+  $("dataStatus").textContent=`${Math.max(0,rows.length-1).toLocaleString()} songs in your library.`;
+  try{moodBackfill();}catch(e){console.warn(e);}
   hub.live=null; hub.plan=null; hub.notes=null; spTodo.clear(); renderHub(); renderSyncStatus();
   loadExcelPlaylistMembership();
   if(pendingPlaylistUpdates.length) scheduleTabFlush(20000);
@@ -1006,7 +1088,7 @@ async function buildMembershipIndex(){
     const statusEl=$("dataStatus");
     const sheets=(await workbookSheets()).filter(s=>String(s.name||"").startsWith("SP - "));
     const index=new Map(), diag=[]; let done=0;
-    const setStatus=()=>{ if(statusEl) statusEl.textContent=`Checking playlist sheets ${done}/${sheets.length}...`; };
+    const setStatus=()=>{ if(statusEl) statusEl.textContent=`Checking playlists ${done}/${sheets.length}...`; };
     setStatus();
     await mapWithConcurrency(sheets,2,async sheet=>{
       const name=String(sheet.name||""), id=String(sheet.id||"");
@@ -1040,9 +1122,9 @@ async function buildMembershipIndex(){
       diag.push(d); done++; setStatus();
     });
     diag.sort((x,y)=>x.sheet.localeCompare(y.sheet));
-    playlistMembershipIndex=index; membershipDiagnostics=diag; playlistMembershipIndexLoaded=true;
+    playlistMembershipIndex=index; membershipDiagnostics=diag; playlistMembershipIndexLoaded=true; setTimeout(()=>{try{renderSongOfTheDay();}catch{}},0);
     const failed=diag.filter(x=>!x.ok).length, unlinked=diag.filter(x=>x.ok&&!x.playlist).length;
-    if(statusEl) statusEl.textContent=`Loaded ${Math.max(0,rows.length-1).toLocaleString()} songs. Playlist sheets: ${diag.length} checked`+(failed?`, ${failed} failed`:"")+(unlinked?`, ${unlinked} not linked`:"")+(failed||unlinked?" (see Playlist Check)":"")+".";
+    if(statusEl) statusEl.textContent=`${Math.max(0,rows.length-1).toLocaleString()} songs in your library.`+(failed?` ${failed} playlist tab(s) could not be read, see Playlist Check in Sync.`:"");
     renderMembershipCheck();
   })().finally(()=>{membershipScanPromise=null;});
   return membershipScanPromise;
@@ -1254,8 +1336,8 @@ function renderSongResults(matches){
     const info=document.createElement("div");info.innerHTML=`<div class="song"></div><div class="artist"></div>`;
     info.querySelector(".song").textContent=r[headers.indexOf("Track Name")]||"(No title)";
     info.querySelector(".artist").textContent=(r[headers.indexOf("Artist Name(s)")]||"")+(r[headers.indexOf("Album Name")]?" • "+r[headers.indexOf("Album Name")]:"");
-    left.append(check,info);
-    const badge=document.createElement("span");badge.className="badge "+(isClassified(r)?"":"new");badge.textContent=isClassified(r)?"✓ Classified":"○ Not classified";
+    const kc=knownCover(r), cv=/^http/.test(kc||"")?kc:"", th=document.createElement(cv?"img":"div"); th.className="thumb"; if(cv){th.src=cv;th.alt="";th.loading="lazy";} const dots=document.createElement("div"); dots.className="r-dots"; visiblePlaylistHeaders().forEach(h=>{const c=colorFromCell(r[headers.indexOf(h)]); if(c){const x=document.createElement("i"); x.className=c.toLowerCase(); x.title=h+": "+c; dots.appendChild(x);}}); info.appendChild(dots); left.append(check,th,info);
+    const badge=document.createElement("span");badge.className="badge "+(isClassified(r)?"":"new");badge.textContent=isClassified(r)?"✓ Rated":"Needs info";
     d.append(left,badge);d.addEventListener("click",()=>selectSong(i));results.appendChild(d);
   });
   if(!matches.length)results.innerHTML="<div class='status'>No songs match these filters.</div>";
@@ -2512,7 +2594,7 @@ async function importPlaylist(opts){
   if(!pl){ msg($("importPlMsg"),"Press Load Playlists and pick one first.","err"); return; }
   if(!name){ msg($("importPlMsg"),"Give the column a name.","err"); return; }
   if(headers.includes(name)){ msg($("importPlMsg"),`A column called "${name}" already exists. Pick another name.`,"err"); return; }
-  const addSongs=auto?false:$("importPlAddSongs").checked, green=auto?true:$("importPlGreen").checked, others=auto?"":$("importPlOthers").value;
+  const addSongs=auto?!!opts.addSongs:$("importPlAddSongs").checked, green=auto?true:$("importPlGreen").checked, others=auto?(opts.others||""):$("importPlOthers").value;
   const already=!auto&&columnForSpotifyPlaylist(pl);
   if(!auto&&!confirm(already?`"${pl.name}" is already in the app as "${already}".\n\nImport it again as a separate column "${name}"?`:`Import "${pl.name}" as the new playlist column "${name}"?`)) return;
   try{ await autoBackup("importing "+pl.name); }catch(e){ return; }
@@ -2741,8 +2823,8 @@ async function undoHistoryEntry(x,btn,silent=false){
       if(!(await spotifyReady())) throw new Error("Connect Spotify first.");
       if(!ask(`Delete the Spotify playlist "${x.playlistName}" that was created here?`)){if(btn)btn.disabled=false;return;}
       await spotifyUnfollowPlaylist(x.playlistId);
-      smartPlaylists.forEach(sp=>{if(sp.spotifyId===x.playlistId){sp.spotifyId="";sp.lastSync="";}}); try{await saveRoleConfig();}catch{}
-      x.undone=true; saveChangeHistory(); renderChangeHistory(); if($("smartList")) renderSmartList(); if(!silent) alert(`✓ Deleted "${x.playlistName}" from Spotify. The smart playlist rules are kept.`); return;
+      smartPlaylists.forEach(sp=>{if(sp.spotifyId===x.playlistId){sp.spotifyId="";sp.lastSync="";}}); Object.keys(spotifyLinks).forEach(c=>{if(spotifyLinks[c]===x.playlistId)delete spotifyLinks[c];}); playlistSpotifyCache=playlistSpotifyCache.filter(p=>p.id!==x.playlistId); createdPlaylistIds=createdPlaylistIds.filter(i=>i!==x.playlistId); hub.plan=null; hub.live=null; try{await saveRoleConfig();}catch{}
+      x.undone=true; saveChangeHistory(); renderChangeHistory(); if($("smartList")) renderSmartList(); if(!silent) alert(`✓ Deleted "${x.playlistName}" from Spotify. Your ratings and rules are kept.`); return;
     }
     if(x.type==="spotify-order"){
       if(!(await spotifyReady())) throw new Error("Connect Spotify first.");
@@ -2792,7 +2874,7 @@ function renderActivity(){
   html+=`<div style="display:flex;align-items:flex-end;gap:10px;height:130px;padding:6px 0;border-bottom:1px solid var(--line)">`+act.map(([w,a])=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px"><div style="display:flex;align-items:flex-end;gap:2px;height:100px">${[["classified","var(--accent)"],["oranges","var(--orange)"],["greens","var(--green)"]].map(([k,c])=>`<div title="${k}: ${a[k]}" style="width:9px;height:${Math.round(a[k]/maxA*100)}%;min-height:${a[k]?2:0}px;background:${c};border-radius:3px 3px 0 0"></div>`).join("")}</div><div class="sub" style="font-size:10px">${w.slice(5)}</div></div>`).join("")+`</div><div class="sub" style="font-size:12px;margin-top:4px">Per week (starting Monday): <span style="color:var(--accent)">■</span> classified · <span style="color:var(--orange)">■</span> Oranges resolved · <span style="color:var(--green)">■</span> Greens given. Counting starts from V10.3.</div>`;
   const sk=streaks();
   html=`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"><div class="stat-tile" style="background:linear-gradient(135deg,#ff9a3c22,#ff5e6222)"><div class="k">🔥 Current streak</div><div class="v">${sk.cur} day${sk.cur===1?"":"s"}</div></div><div class="stat-tile"><div class="k">🏆 Best streak</div><div class="v">${sk.best} day${sk.best===1?"":"s"}</div></div><div class="stat-tile"><div class="k">Ratings today</div><div class="v">${sk.today}</div></div></div>`+html;
-  $("activityBody").innerHTML=html;
+  $("activityBody").innerHTML='<h3>Mood calendar</h3><div class="sub" style="margin-bottom:8px">Each day you rated, colored by its main mood. Stronger color means more ratings.</div><div id="actMood" style="margin-bottom:20px"></div>'+html; renderMoodCalendar("actMood",53);
 }
 function renderStats(){
   const body=$("statsBody"); const n=Math.max(0,rows.length-1);
@@ -2818,7 +2900,7 @@ function renderStats(){
   body.innerHTML=html;
 }
 // ===== V9.5 Layout: newest panel on top, Stats/Settings at the bottom, ▲▼ to move =====
-const LAYOUT_PANELS=["editor","syncPanel","versusPanel","sessionPanel","achPanel","quickMixPanel","stalePanel","helpPanel","backupPanel","discoverPanel","autofillPanel","orphanPanel","recapPanel","overlapPanel","smartPanel","activityPanel","healthPanel","albumPanel","artistPanel","filterPanel","cleanupPanel","createPlaylistPanel","bulkPanel","reviewPanel","spotifyUpdatePanel","mismatchPanel","suggestPanel","orderPanel","latestChangesPanel","pendingSyncPanel","duplicatesPanel","membershipCheckPanel","addSongPanel","spotifyPanel","statsPanel","settingsPanel"];
+const LAYOUT_PANELS=["editor","syncPanel","plPanel","nrPanel","versusPanel","sessionPanel","achPanel","quickMixPanel","stalePanel","helpPanel","backupPanel","discoverPanel","autofillPanel","orphanPanel","recapPanel","overlapPanel","smartPanel","activityPanel","healthPanel","albumPanel","artistPanel","filterPanel","cleanupPanel","createPlaylistPanel","bulkPanel","reviewPanel","spotifyUpdatePanel","mismatchPanel","suggestPanel","orderPanel","latestChangesPanel","pendingSyncPanel","duplicatesPanel","membershipCheckPanel","addSongPanel","spotifyPanel","statsPanel","settingsPanel"];
 const LAYOUT_BOTTOM=new Set(["statsPanel","settingsPanel"]);
 function layoutAnchor(){return $("searchInput").closest(".card");}
 function placeOpenedPanel(p){
@@ -2842,7 +2924,7 @@ function setupLayout(){
     const dn=document.createElement("button"); dn.type="button"; dn.className="secondary"; dn.textContent="▼"; dn.title="Move this section down"; dn.onclick=()=>movePanel(p,1);
     m.append(up,dn); p.appendChild(m);
     let wasHidden=p.classList.contains("hidden");
-    new MutationObserver(()=>{const hidden=p.classList.contains("hidden"); if(wasHidden&&!hidden) placeOpenedPanel(p); wasHidden=hidden;}).observe(p,{attributes:true,attributeFilter:["class"]});
+    new MutationObserver(()=>{const hidden=p.classList.contains("hidden"); if(wasHidden&&!hidden) placeOpenedPanel(p); wasHidden=hidden; updatePage();}).observe(p,{attributes:true,attributeFilter:["class"]});
   });
 }
 
@@ -3405,9 +3487,9 @@ function renderSongOfTheDay(){
   if(!greens.length||hidden){ if(el) el.remove(); return; }
   let h=0; for(const ch of today+String(greens.length)) h=(h*31+ch.charCodeAt(0))>>>0;
   const [i,pls]=greens[h%greens.length], r=rows[i], ti=headers.indexOf("Track Name"), ai=headers.indexOf("Artist Name(s)");
-  const uri=spotifyMembershipKeysFromMaster(r).map(k=>spotifyUriByKey.get(k)).find(Boolean), cover=knownCover(r);
-  if(!el){ el=document.createElement("div"); el.id="sotd"; card.prepend(el); }
-  el.innerHTML=`${cover?`<img class="thumb" src="${escapeHtml(cover)}" style="width:48px;height:48px">`:'<div style="font-size:26px">🎵</div>'}<div style="flex:1;min-width:0"><div class="sub" style="font-size:11px;margin:0;text-transform:uppercase;letter-spacing:.06em">Song of the day</div><div class="song" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(r[ti])} <span class="sub" style="font-weight:500">· ${escapeHtml(r[ai])}</span></div><div class="sub" style="font-size:12px;margin:0">Green in ${escapeHtml(pls.slice(0,3).join(", "))}${pls.length>3?` +${pls.length-3}`:""}</div></div>${uri?`<a class="secondary" href="https://open.spotify.com/track/${escapeHtml(uri.split(":").pop())}" target="_blank" rel="noopener" style="text-decoration:none"><button class="secondary" style="font-size:12px;padding:7px 10px">▶ Spotify</button></a>`:""}<button class="secondary" id="sotdOpen" style="font-size:12px;padding:7px 10px">Open</button><button class="secondary" id="sotdHide" title="Hide for today" style="font-size:12px;padding:7px 9px">×</button>`;
+  const uri=spotifyMembershipKeysFromMaster(r).map(k=>spotifyUriByKey.get(k)).find(Boolean), cover=/^http/.test(knownCover(r)||"")?knownCover(r):"";
+  if(!el){ el=document.createElement("div"); el.id="sotd"; $("sotdSlot").appendChild(el); }
+  el.innerHTML=`${cover?`<img class="thumb" src="${escapeHtml(cover)}" style="width:104px;height:104px;border-radius:12px">`:'<div style="font-size:26px">🎵</div>'}<div style="flex:1;min-width:0"><div class="sub" style="font-size:11px;margin:0;text-transform:uppercase;letter-spacing:.06em">Song of the day</div><div class="song" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(r[ti])} <span class="sub" style="font-weight:500">· ${escapeHtml(r[ai])}</span></div><div class="sub" style="font-size:12px;margin:0">Green in ${escapeHtml(pls.slice(0,3).join(", "))}${pls.length>3?` +${pls.length-3}`:""}</div></div>${uri?`<a class="secondary" href="https://open.spotify.com/track/${escapeHtml(uri.split(":").pop())}" target="_blank" rel="noopener" style="text-decoration:none"><button class="secondary" style="font-size:12px;padding:7px 10px">▶ Spotify</button></a>`:""}<button class="secondary" id="sotdOpen" style="font-size:12px;padding:7px 10px">Open</button><button class="secondary" id="sotdHide" title="Hide for today" style="font-size:12px;padding:7px 9px">×</button>`;
   $("sotdOpen").onclick=()=>selectSong(i);
   $("sotdHide").onclick=()=>{try{localStorage.setItem("musicOrganizerSotdHidden",today);}catch{} el.remove();};
 }
@@ -3532,7 +3614,7 @@ function overlapSetup(){
 
 // ===== V10.8 cover mosaic =====
 function coverMosaic(idxs,size=64){
-  const covers=[...new Set(idxs.map(i=>knownCover(rows[i])).filter(Boolean))].slice(0,4);
+  const covers=[...new Set(idxs.map(i=>knownCover(rows[i])).filter(u=>/^http/.test(u||"")))].slice(0,4);
   if(!covers.length) return `<div style="width:${size}px;height:${size}px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;font-size:${size/2.6}px;flex:0 0 auto">♪</div>`;
   if(covers.length<4) return `<img src="${escapeHtml(covers[0])}" style="width:${size}px;height:${size}px;border-radius:12px;object-fit:cover;flex:0 0 auto">`;
   return `<div style="width:${size}px;height:${size}px;border-radius:12px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;flex:0 0 auto">${covers.map(u=>`<img src="${escapeHtml(u)}" style="width:100%;height:100%;object-fit:cover;display:block">`).join("")}</div>`;
@@ -3737,6 +3819,7 @@ async function addTrackToMaster(t){
 }
 function renderNowBar(t,playing,progress){
   const el=nowBarEl();
+  if(!t&&!sessionState){ hideNowBar(); return; }
   if(!t){ el.innerHTML=`<div style="font-size:22px">🎧</div><div style="flex:1" class="sub">Nothing playing on Spotify right now.</div><button class="secondary" id="npOff" title="Hide the Now Playing bar" style="font-size:12px;padding:6px 9px">×</button>`; $("npOff").onclick=()=>setNowOn(false); return; }
   const m=masterMatchForSpotifyTrack(t), cover=trackCoverUrl(t);
   const lights=m?playlistHeaders.map(h=>[h,colorFromCell(rows[m.index][headers.indexOf(h)])]).filter(x=>x[1]):[];
@@ -3768,7 +3851,8 @@ async function pollNowPlaying(){
   }catch(e){ console.warn("Now playing failed",e); }
   nowTimer=setTimeout(pollNowPlaying,sessionState?4000:nowTrack?6000:15000);
 }
-function setNowOn(on){ nowOn=on; try{localStorage.setItem("musicOrganizerNowOn",on?"1":"0");}catch{} if(on) pollNowPlaying(); else { clearTimeout(nowTimer); hideNowBar(); } }
+function nowLabel(){ const b=$("nowToggleBtn"); if(b) b.querySelector("b").textContent="🎧 Now Playing bar: "+(nowOn?"on":"off"); }
+function setNowOn(on){ nowOn=on; nowLabel(); try{localStorage.setItem("musicOrganizerNowOn",on?"1":"0");}catch{} if(on) pollNowPlaying(); else { clearTimeout(nowTimer); hideNowBar(); } }
 
 // ===== V11.3 Discover =====
 // Spotify now caps search at 10 results per request, so page through it
@@ -3982,7 +4066,7 @@ function renderHelp(){
   <li><b>Press Sync when you want Spotify to match.</b> It shows the differences, you choose, you press Apply. Or turn on "Update Spotify as I rate" and it happens by itself.</li>
   <li><b>Made a mistake?</b> ↩ Latest Changes undoes recent edits. 🛟 Backups brings back a whole earlier version.</li></ol>
   <h3>I want to...</h3>
-  <table class="help-table"><tr><th>Goal</th><th>Use</th></tr>${[["Rate what I'm hearing","Now Playing bar, or Listening Session"],["Finish half-rated songs","Quick Fill"],["Get my Greens onto Spotify","Sync"],["Bring in songs I added on Spotify","Sync, then \"Add to library\""],["Add a whole new playlist to the app","Sync, then \"Import one\""],["Know my best songs in a playlist","Versus"],["Change the playlist order","Order & Shuffle"],["Find new music","Discover"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>
+  <table class="help-table"><tr><th>Goal</th><th>Use</th></tr>${[["Rate what I'm hearing","Now Playing bar, or Listening Session"],["Finish half-rated songs","Quick Fill"],["Get my Greens onto Spotify","Sync"],["Bring in songs I added on Spotify","Sync, then \"Add to library\""],["See which playlists are missing in the app or on Spotify","Playlists"],["See new songs by my artists","New from your artists"],["Know my best songs in a playlist","Versus"],["Change the playlist order","Order & Shuffle"],["Find new music","Discover"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>
   <details class="hub-adv" style="margin-top:16px"><summary>Full details: what each action changes</summary>
   <table class="help-table">
   <tr><th>You do</th><th>Changes</th><th>Doesn't change</th><th>Undo?</th></tr>
@@ -4349,7 +4433,7 @@ function hubCompute(){
 }
 function hubSay(t,cls=""){ const el=$("hubStatus"); if(el){ el.textContent=t; el.className="status"+(cls?" "+cls:""); } }
 async function syncCheck(){
-  if(hub.busy) return; hub.busy=true; msg($("hubMsg"),""); $("hubCheckBtn").disabled=true;
+  if(hub.busy) return; if(plm.busy){ msg($("hubMsg"),"A playlist is still being added. Try again when it finishes.","err"); return; } hub.busy=true; msg($("hubMsg"),""); $("hubCheckBtn").disabled=true;
   try{
     if(!rows.length) throw new Error("Your library is still loading. Try again in a moment.");
     if(!(await spotifyReady())) throw new Error("Connect Spotify first (button above).");
@@ -4419,8 +4503,8 @@ function renderHubNotes(){
   const note=(text,label,fn)=>{ const d=document.createElement("div"); d.className="hub-note"; const t=document.createElement("span"); t.textContent=text; d.appendChild(t); if(label){ const b=document.createElement("button"); b.type="button"; b.className="secondary"; b.textContent=label; b.onclick=fn; d.appendChild(b); } box.appendChild(d); return d; };
   if(N.failed.length) note(`Could not read: ${N.failed.join(", ")}. Press Check again.`);
   N.unlinked.filter(c=>rows.some((r,i)=>i&&colorFromCell(r[headers.indexOf(c)])==="Green")).forEach(col=>{ const d=note(`"${col}" isn't connected to a Spotify playlist. Which one is it?`); const sel=document.createElement("select"); sel.className="chip-select"; sel.setAttribute("aria-label","Spotify playlist for "+col); sel.appendChild(new Option("Choose...","")); playlistSpotifyCache.forEach(p=>sel.appendChild(new Option(p.name||"Untitled",p.id))); sel.onchange=async()=>{ if(!sel.value) return; spotifyLinks[col]=sel.value; await savePrefs(); syncCheck(); }; d.appendChild(sel); });
-  if(N.gone.length) note(`No longer found in your Spotify: ${N.gone.join(", ")}.`,"Clean up",()=>openTool("orphanBtn"));
-  if(N.extra.length) note(`${N.extra.length} Spotify playlist${N.extra.length===1?" isn't":"s aren't"} in the app: ${N.extra.slice(0,4).map(p=>p.name).join(", ")}${N.extra.length>4?"...":""}`,"Import one",openImport);
+  if(N.gone.length) note(`No longer found in your Spotify: ${N.gone.join(", ")}.`,"See playlists",()=>openTool("plBtn"));
+  if(N.extra.length) note(`${N.extra.length} Spotify playlist${N.extra.length===1?" isn't":"s aren't"} in the app: ${N.extra.slice(0,4).map(p=>p.name).join(", ")}${N.extra.length>4?"...":""}`,"See them",()=>{plm.filter="all";openTool("plBtn");});
   if(N.followed.length) note(`Not yours, so the app can't change them on Spotify: ${N.followed.join(", ")}.`);
 }
 function openImport(){ if($("spotifyPanel").classList.contains("hidden")) $("spotifyBtn").click(); setTimeout(()=>$("importPlPanel").scrollIntoView({behavior:"smooth",block:"start"}),350); importPlLoad(); }
@@ -4434,7 +4518,7 @@ async function writeRatings(c,changes){
   changes.forEach((color,i)=>{rows[i][c]=color;});
 }
 async function syncApply(){
-  const sum=hubSummary(); if(!sum.length||hub.busy) return;
+  const sum=hubSummary(); if(!sum.length||hub.busy) return; if(plm.busy){ msg($("hubMsg"),"A playlist is still being added. Try again when it finishes.","err"); return; }
   const remN=(hubAct("del")==="remove"?hubPicked("del").length:0)+(hubAct("und")==="red"?hubPicked("und").length:0);
   if(!confirm(`Go ahead and:\n\n${sum.map(x=>"• "+x).join("\n")}${remN?"\n\nRemoved songs can be put back from Latest Changes.":""}`)) return;
   hub.busy=true; renderHubApply(); $("hubCheckBtn").disabled=true; msg($("hubMsg"),""); const notes=[], report={add:0,rem:0,rate:0,neu:0}, changedCols=new Set(); let skipSpotify=new Set();
@@ -4526,19 +4610,21 @@ function renderHomeSoon(){ clearTimeout(homeTimer); homeTimer=setTimeout(()=>{tr
 function renderHome(){
   if(!rows.length||!$("homeCard")) return; let todo=0, oranges=0; const cs=visiblePlaylistHeaders().map(h=>headers.indexOf(h)); for(let i=1;i<rows.length;i++){ if(!isClassified(rows[i])) todo++; cs.forEach(c=>{if(colorFromCell(rows[i][c])==="Orange")oranges++;}); }
   const ok=!!spotifyAccessToken&&Date.now()<spotifyExpiresAt, n=syncCount();
-  $("homeRateN").textContent=todo?todo.toLocaleString():"✓"; $("homeRateT").textContent=todo?"songs still have something to fill in":"Every song is fully rated";
-  $("homeOrangeN").textContent=oranges?oranges.toLocaleString():"✓"; $("homeOrangeT").textContent=oranges?"maybes waiting for a yes or no":"No maybes left";
-  $("homeSyncN").textContent=!ok?"!":n?n.toLocaleString():hub.plan?"✓":"↻"; $("homeSyncT").textContent=!ok?"Spotify is not connected":n?`difference${n===1?"":"s"} with Spotify`:prefs.lastSync?`Spotify checked ${agoText(prefs.lastSync)}`:"Not checked yet";
+  $("homeRateN").textContent=todo?todo.toLocaleString():"✓"; $("homeRateT").textContent=todo?"songs with something missing":"every song is fully rated";
+  $("homeOrangeN").textContent=oranges?oranges.toLocaleString():"✓"; $("homeOrangeT").textContent=oranges?"maybes to settle":"no maybes left";
+  $("homeSyncN").textContent=!ok?"!":n?n.toLocaleString():hub.plan?"✓":"↻"; $("homeSyncT").textContent=!ok?"Spotify is not connected":n?`difference${n===1?"":"s"} with Spotify`:prefs.lastSync?`checked ${agoText(prefs.lastSync)}`:"not checked yet";
+  const pls=playlistRowsAll(), a=pls.filter(x=>x.state==="app").length, b=pls.filter(x=>x.state==="spotify"&&!x.followed&&!x.smart).length, known=playlistSpotifyCache.length>0; $("homePlN").textContent=playlistHeaders.length; $("homePlT").textContent=known?(a+b?[a?`${a} only in the app`:"",b?`${b} only on Spotify`:""].filter(Boolean).join(", "):"all in the app and on Spotify"):"in the app";
+  renderGreeting(); renderMoodCalendar("homeMood",26);
 }
 function closeMenu(){ $("topMenuPanel").classList.add("hidden"); $("mainMenuBtn").classList.remove("active"); $("mainMenuBtn").setAttribute("aria-expanded","false"); }
-function openTool(btnId){ const b=$(btnId); if(!b) return; const m={syncHubBtn:"syncPanel",orphanBtn:"orphanPanel",reviewBtn:"reviewPanel",sessionBtn:"sessionPanel",cleanupBtn:"cleanupPanel",discoverBtn:"discoverPanel",suggestBtn:"suggestPanel",orderBtn:"orderPanel"}[btnId]; if(m&&!$(m).classList.contains("hidden")){ $(m).scrollIntoView({behavior:"smooth",block:"start"}); return; } b.click(); }
+function openTool(btnId){ const b=$(btnId); if(!b) return; const m=TOOL_PANELS.find(x=>x[0]===btnId)?.[1]; if(m&&!$(m).classList.contains("hidden")){ $(m).scrollIntoView({behavior:"smooth",block:"start"}); return; } b.click(); }
 const KEEP_OPEN=new Set(["editor","filterPanel","bulkPanel","createPlaylistPanel"]);
-function panelInUse(id){ return KEEP_OPEN.has(id)||(id==="reviewPanel"&&!!review)||(id==="cleanupPanel"&&!!cf)||(id==="syncPanel"&&hub.busy); }
+function panelInUse(id){ return KEEP_OPEN.has(id)||(id==="reviewPanel"&&!!review)||(id==="cleanupPanel"&&!!cf); }
 function closeOtherTools(keep){ if(prefs.oneTool===false||KEEP_OPEN.has(keep)) return; LAYOUT_PANELS.forEach(id=>{ if(id!==keep&&!panelInUse(id)) $(id)?.classList.add("hidden"); }); syncAllToggleButtons(); }
 function setupToolFinder(){
-  const q=$("toolFind"), apply=()=>{ const s=searchNorm(q.value).trim(); document.querySelectorAll("#topMenuPanel .menu-group").forEach(g=>{ let any=false; g.querySelectorAll(".menu-items button").forEach(b=>{const hit=!s||searchNorm(b.textContent+" "+(b.dataset.find||"")).includes(s); b.style.display=hit?"":"none"; if(b.classList.contains("ai-only")&&!aiEnabled()) b.style.display="none"; else if(hit) any=true;}); g.style.display=any?"":"none"; g.classList.toggle("finding",!!s); }); };
-  q.addEventListener("input",apply); q.addEventListener("keydown",e=>{ if(e.key==="Enter"){ const b=[...document.querySelectorAll("#topMenuPanel .menu-items button")].find(x=>x.style.display!=="none"&&x.closest(".menu-group").style.display!=="none"); if(b&&q.value.trim()){ q.value=""; apply(); b.click(); } } });
-  document.querySelectorAll("#topMenuPanel .menu-items button").forEach(b=>b.addEventListener("click",()=>{closeMenu(); if(q.value){q.value="";apply();}}));
+  const q=$("toolFind"), apply=()=>{ const s=searchNorm(q.value).trim(); document.querySelectorAll("#topMenuPanel .menu-group").forEach(g=>{ let any=false; g.querySelectorAll(".menu-items button").forEach(b=>{const hit=!s||searchNorm(b.textContent+" "+(b.dataset.find||"")).includes(s); b.style.display=hit?"":"none"; if(b.classList.contains("ai-only")&&!aiEnabled()) b.style.display="none"; else if(hit) any=true;}); g.style.display=any?"":"none"; g.classList.toggle("finding",!!s); }); document.querySelectorAll("#topMenuPanel .nav-top button").forEach(b=>{b.style.display=!s||searchNorm(b.textContent+" "+(b.dataset.find||"")).includes(s)?"":"none";}); };
+  q.addEventListener("input",apply); q.addEventListener("keydown",e=>{ if(e.key==="Enter"){ const b=[...document.querySelectorAll("#topMenuPanel .nav-top button,#topMenuPanel .menu-items button")].find(x=>x.style.display!=="none"&&x.closest(".menu-group")?.style.display!=="none"); if(b&&q.value.trim()){ q.value=""; apply(); b.click(); } } });
+  document.querySelectorAll("#topMenuPanel .menu-items button,#topMenuPanel .nav-top button").forEach(b=>b.addEventListener("click",()=>{closeMenu(); if(q.value){q.value="";apply();}}));
 }
 
 // ===== V12.3 Versus (pick the better of two Greens) =====
@@ -4550,12 +4636,14 @@ async function vsLoad(force=false){
   if(sh){ const v=(await graphRead("/me/drive/root:/"+escapePath(CONFIG.workbookPath)+":/workbook/worksheets/"+encodeURIComponent(sh.id||VS_SHEET)+"/usedRange(valuesOnly=true)"))?.values||[]; v.slice(1).forEach(r=>{ if(!r[0]||!r[1]) return; const p=String(r[0]); if(!m.has(p)) m.set(p,new Map()); m.get(p).set(String(r[1]),{s:Number(r[2])||1000,n:Number(r[3])||0}); }); }
   vs=m; vsLoaded=true;
 }
+function vsMark(t){ const e=$("vsSaved"); if(e) e.textContent=t; }
 async function vsSave(){
   clearTimeout(vsTimer); if(vsSaving) return vsSaving.then(()=>vsDirty?vsSave():null); if(!vsDirty||!vsLoaded) return; vsDirty=false;
   vsSaving=(async()=>{ const book="/me/drive/root:/"+escapePath(CONFIG.workbookPath)+":/workbook/worksheets"; let sh=(await workbookSheets()).find(x=>x.name===VS_SHEET);
     if(!sh){ sh=await graph(book+"/add",{method:"POST",body:JSON.stringify({name:VS_SHEET})}); try{await graph(book+"/"+encodeURIComponent(sh.id||VS_SHEET),{method:"PATCH",body:JSON.stringify({visibility:"Hidden"})});}catch{} }
     const vals=[["Playlist","Song key","Score","Duels"]]; vs.forEach((m,p)=>m.forEach((x,k)=>{if(x.n)vals.push(["'"+p,"'"+k,Math.round(x.s*10)/10,x.n]);})); vals.push(["","","",""]);
     for(let i=0;i<vals.length;i+=400){ const ch=vals.slice(i,i+400); await graphWithRetry(book+"/"+encodeURIComponent(sh.id||VS_SHEET)+"/range(address='A"+(i+1)+":D"+(i+ch.length)+"')",{method:"PATCH",body:JSON.stringify({values:ch})}); }
+    if(!vsDirty) vsMark("✓ All picks saved. You can stop any time.");
   })().catch(e=>{ vsDirty=true; vsTimer=setTimeout(()=>vsSave().catch(()=>{}),20000); msg($("vsMsg"),"Picks not saved yet: "+e.message+" Trying again soon.","err"); }).finally(()=>{vsSaving=null;}); return vsSaving;
 }
 function vsSongs(col){ const c=headers.indexOf(col), out=[], seen=new Set(); if(c<0) return out; for(let i=1;i<rows.length;i++){ if(colorFromCell(rows[i][c])!=="Green") continue; const k=rowIdentity(rows[i]); if(seen.has(k)||!String(rows[i][headers.indexOf("Track Name")]??"").trim()) continue; seen.add(k); out.push({i,k,...vsGet(col,k)}); } return out; }
@@ -4568,9 +4656,9 @@ function vsNext(){
 }
 function vsPick(w){
   if(!vsPair) return; const col=$("vsPlaylist").value, m=vsCol(col), [A,B]=[vsPair[w],vsPair[1-w]], a={...vsGet(col,A.k)}, b={...vsGet(col,B.k)}; vsUndo={col,pair:vsPair,a:[A.k,{...a}],b:[B.k,{...b}]};
-  const e=1/(1+Math.pow(10,(b.s-a.s)/400)), K=x=>x.n<4?56:28; a.s+=K(a)*(1-e); b.s-=K(b)*(1-e); a.n++; b.n++; m.set(A.k,a); m.set(B.k,b); vsDirty=true; clearTimeout(vsTimer); vsTimer=setTimeout(()=>vsSave().catch(()=>{}),6000); msg($("vsMsg"),""); vsNext();
+  const e=1/(1+Math.pow(10,(b.s-a.s)/400)), K=x=>x.n<4?56:28; a.s+=K(a)*(1-e); b.s-=K(b)*(1-e); a.n++; b.n++; m.set(A.k,a); m.set(B.k,b); vsDirty=true; vsMark("Saving your picks..."); clearTimeout(vsTimer); vsTimer=setTimeout(()=>vsSave().catch(()=>{}),2500); msg($("vsMsg"),""); vsNext();
 }
-function vsUndoPick(){ if(!vsUndo) return; const u=vsUndo, m=vsCol(u.col); m.set(...u.a); m.set(...u.b); vsUndo=null; vsDirty=true; clearTimeout(vsTimer); vsTimer=setTimeout(()=>vsSave().catch(()=>{}),6000); if($("vsPlaylist").value!==u.col) $("vsPlaylist").value=u.col; vsPair=u.pair; vsRender(); }
+function vsUndoPick(){ if(!vsUndo) return; const u=vsUndo, m=vsCol(u.col); m.set(...u.a); m.set(...u.b); vsUndo=null; vsDirty=true; vsMark("Saving your picks..."); clearTimeout(vsTimer); vsTimer=setTimeout(()=>vsSave().catch(()=>{}),2500); if($("vsPlaylist").value!==u.col) $("vsPlaylist").value=u.col; vsPair=u.pair; vsRender(); }
 function vsRender(){
   const col=$("vsPlaylist").value, L=vsSongs(col), box=$("vsDuel"); box.innerHTML=""; $("vsUndoBtn").disabled=!vsUndo; const solid=L.filter(x=>x.n>=3).length;
   $("vsStatus").textContent=L.length<2?`"${col}" needs at least 2 Green songs.`:`${solid} of ${L.length} Green songs have been compared 3 or more times.`; $("vsBar").style.width=(L.length?Math.round(solid/L.length*100):0)+"%"; $("vsActions").classList.toggle("hidden",!vsPair);
@@ -4583,13 +4671,148 @@ async function vsOpen(){ const s=$("vsPlaylist"), cur=s.value; s.innerHTML=""; p
 function setupV123(){
   $("syncHubBtn").onclick=()=>toggleSection("syncHubBtn","syncPanel",openSyncHub); $("syncPill").onclick=()=>$("syncHubBtn").click(); $("homeSync").onclick=()=>openTool("syncHubBtn"); $("closeSyncBtn").onclick=()=>{$("syncPanel").classList.add("hidden");syncAllToggleButtons();};
   $("hubConnectBtn").onclick=()=>{ try{sessionStorage.setItem("musicOrganizerOpenSync","1");}catch{} spotifyConnect(); }; $("hubCheckBtn").onclick=syncCheck; $("hubApplyBtn").onclick=syncApply; $("hubUndoBtn").onclick=()=>$("latestChangesBtn").click();
-  $("hubAutoPush").onchange=()=>{prefs.autoPush=$("hubAutoPush").checked; savePrefs();}; $("prefOneTool").onchange=()=>{prefs.oneTool=$("prefOneTool").checked; savePrefs();};
-  $("homeRandom").onclick=()=>randomUnclassified(); $("homeFill").onclick=()=>openTool("cleanupBtn"); $("homeListen").onclick=()=>openTool("sessionBtn"); $("homeReview").onclick=()=>openTool("reviewBtn"); $("homeDiscover").onclick=()=>openTool("discoverBtn"); $("homeSuggest").onclick=()=>openTool("suggestBtn");
+  $("hubAutoPush").onchange=()=>{prefs.autoPush=$("hubAutoPush").checked; savePrefs();}; $("prefOneTool").onchange=()=>{prefs.oneTool=$("prefOneTool").checked; savePrefs(); updatePage();};
+  $("homeRandom").onclick=()=>randomUnclassified(); $("homeFill").onclick=()=>openTool("cleanupBtn"); $("homeReview").onclick=()=>openTool("reviewBtn");
   $("versusBtn").onclick=()=>toggleSection("versusBtn","versusPanel",vsOpen); $("closeVersusBtn").onclick=()=>{$("versusPanel").classList.add("hidden");syncAllToggleButtons();vsSave().catch(()=>{});}; $("vsPlaylist").onchange=()=>{vsUndo=null;vsNext();}; $("vsSkipBtn").onclick=vsNext; $("vsUndoBtn").onclick=vsUndoPick;
   $("vsOrderBtn").onclick=()=>{ const col=$("vsPlaylist").value; openTool("orderBtn"); $("orderPlaylist").value=col; applyOrderPreset(); $("orderMode").value="rank"; orderPreview(); };
   document.addEventListener("keydown",e=>{ if($("versusPanel").classList.contains("hidden")||!vsPair||typingInField()||e.ctrlKey||e.metaKey||e.altKey||!$("reviewCard").classList.contains("hidden")&&!$("reviewPanel").classList.contains("hidden")) return; if(e.key==="ArrowLeft"){e.preventDefault();vsPick(0);} else if(e.key==="ArrowRight"){e.preventDefault();vsPick(1);} else if(e.key==="ArrowDown"){e.preventDefault();vsNext();} });
   document.addEventListener("visibilitychange",()=>{ if(document.hidden) vsSave().catch(()=>{}); else spotifyReady().then(()=>renderSyncStatus()); });
   setupToolFinder(); renderSyncStatus();
+}
+
+// ===== V12.4 Home / page switching =====
+function toolIsOpen(){ return prefs.oneTool!==false&&LAYOUT_PANELS.some(id=>{const p=$(id);return p&&!p.classList.contains("hidden");}); }
+function updatePage(){ const open=toolIsOpen(); document.body.classList.toggle("tool-open",open); document.body.classList.toggle("one-tool",prefs.oneTool!==false); $("navHome").classList.toggle("active",!open); }
+function goHome(){ closeMenu(); if(review) reviewFinish(); if(cf) cfStop(); if(selectedIndex!==null) cancel(); LAYOUT_PANELS.forEach(id=>{ $(id)?.classList.add("hidden"); }); cleanupReturn=false; syncAllToggleButtons(); renderHomeSoon(); window.scrollTo({top:0,behavior:"smooth"}); }
+function renderGreeting(){
+  const h=new Date().getHours(), part=h<5?"Late night":h<12?"Good morning":h<19?"Good afternoon":"Good evening"; $("greetTitle").textContent=part;
+  const s=streaks(), bits=[]; if(rows.length) bits.push(`${(rows.length-1).toLocaleString()} songs`); if(s.cur>1) bits.push(`${s.cur}-day rating streak`); if(s.today) bits.push(`${s.today} rated today`); $("greetSub").textContent=bits.join(" · ");
+}
+
+// ===== V12.4 Playlists: what is in the app, what is on Spotify =====
+let plm={ready:false,busy:"",filter:"all",open:""};
+const plKind=p=>smartPlaylists.some(s=>s.spotifyId===p.id)?"smart":"";
+function playlistRowsAll(){
+  const out=[], used=new Set(), own=new Set(playlistSpotifyCache.map(p=>p.id)), fol=new Map(spotifyFollowedCache.map(p=>[p.id,p]));
+  playlistHeaders.forEach(col=>{ const c=headers.indexOf(col), idx=[]; let green=0; for(let i=1;i<rows.length;i++) if(colorFromCell(rows[i][c])==="Green"){green++; if(idx.length<30) idx.push(i);}
+    const id=linkedSpotifyId(col); let sp=spotifyPlaylistForColumn(col), followed=false; if(!sp&&id&&fol.has(id)){ sp=fol.get(id); followed=true; } if(sp) used.add(sp.id);
+    out.push({key:"c:"+col,name:col,col,sp,followed,green,idx,rated:playlistRatedPct(col),shown:playlistTrafficLights[col]!==false,gone:!sp&&!!id&&plm.ready&&!own.has(id)&&!fol.has(id),state:sp?"both":"app"}); });
+  playlistSpotifyCache.filter(p=>!used.has(p.id)).forEach(p=>out.push({key:"s:"+p.id,name:p.name||"Untitled",sp:p,state:"spotify",smart:plKind(p)==="smart"}));
+  spotifyFollowedCache.filter(p=>!used.has(p.id)).forEach(p=>out.push({key:"s:"+p.id,name:p.name||"Untitled",sp:p,followed:true,state:"spotify"}));
+  return out;
+}
+const spTotal=p=>p?(p.items?.total??p.tracks?.total??null):null;
+async function openPlaylists(){
+  plm.ready=false; plm.open=""; renderPlaylistsPage(); msg($("plMsg"),"");
+  if(!(await spotifyReady())){ renderPlaylistsPage(); return; }
+  $("plStatus").textContent="Reading your Spotify playlists...";
+  try{ await spotifyLoadPlaylists(); plm.ready=true; }catch(e){ msg($("plMsg"),"Could not read Spotify: "+e.message,"err"); } $("plStatus").textContent=""; renderPlaylistsPage(); renderHomeSoon();
+}
+function renderPlaylistsPage(){
+  if(!$("plList")) return; const all=playlistRowsAll(), n={all:all.length,both:0,app:0,spotify:0}; all.forEach(x=>n[x.state]++);
+  const conn=!!spotifyAccessToken&&Date.now()<spotifyExpiresAt; $("plConnect").classList.toggle("hidden",conn);
+  const F=[["all","All"],["both","In both"],["app","Only in the app"],["spotify","Only on Spotify"]]; if(!plm.ready) plm.filter="all";
+  const fb=$("plFilters"); fb.innerHTML=""; F.forEach(([k,l])=>{ const b=document.createElement("button"); b.type="button"; b.className="pl-filter"+(plm.filter===k?" on":""); b.setAttribute("aria-pressed",plm.filter===k); b.innerHTML=`${l} <span>${plm.ready||k==="all"?n[k]:"–"}</span>`; b.disabled=!plm.ready&&k!=="all"; b.onclick=()=>{plm.filter=k;renderPlaylistsPage();}; fb.appendChild(b); });
+  const q=searchNorm($("plSearch").value).trim(), box=$("plList"); box.innerHTML=""; const order={app:0,spotify:1,both:2};
+  const list=all.filter(x=>(plm.filter==="all"||x.state===plm.filter)&&(!q||searchNorm(x.name).includes(q))).sort((a,b)=>(plm.ready&&plm.filter==="all"?order[a.state]-order[b.state]:0)||(a.followed?1:0)-(b.followed?1:0)||a.name.localeCompare(b.name));
+  let last=""; list.forEach(x=>{ if(plm.ready&&plm.filter==="all"&&x.state!==last){ last=x.state; const h=document.createElement("h3"); h.className="pl-group"; h.textContent={app:"Only in the app",spotify:"Only on Spotify",both:"In both"}[x.state]; box.appendChild(h); } box.appendChild(playlistRow(x)); });
+  if(!list.length) box.innerHTML=`<div class="empty">${q?"No playlist with that name.":plm.filter==="app"?"Every playlist in the app is on Spotify too.":plm.filter==="spotify"?"Every Spotify playlist is in the app too.":"No playlists yet."}</div>`;
+}
+function playlistRow(x){
+  const d=document.createElement("div"); d.className="plx"+(x.shown===false?" off":""); const img=x.sp?.images?.[0]?.url, tot=spTotal(x.sp), busy=plm.busy===x.key, any=!!plm.busy;
+  const L=x.col&&hub.live?.get(x.col)&&hub.plan?["add","del","neu"].reduce((k,g)=>k+hub.plan[g].filter(y=>y.col===x.col).length,0):0;
+  d.innerHTML=`<div class="plx-main">${img?`<img src="${escapeHtml(img)}" alt="" loading="lazy">`:x.idx?.length?coverMosaic(x.idx,52):'<div class="plx-ph">♪</div>'}<div class="plx-name"><b>${escapeHtml(x.name)}</b>${x.followed?'<span class="tag">Someone else\'s</span>':""}${x.smart?'<span class="tag">Smart playlist</span>':""}${x.shown===false?'<span class="tag">Hidden in the editor</span>':""}${x.sp&&x.col&&normalizeLabel(x.sp.name)!==normalizeLabel(x.col)?`<div class="sub">"${escapeHtml(x.sp.name)}" on Spotify</div>`:""}</div></div>
+  <div class="plx-side ${x.col?"yes":"no"}"><i>App</i><span>${x.col?`${x.green.toLocaleString()} Green · ${x.rated}% rated`:"Not in the app"}</span></div>
+  <div class="plx-side ${x.sp?"yes":"no"}"><i>Spotify</i><span>${x.sp?(tot===null?"On Spotify":`${tot.toLocaleString()} song${tot===1?"":"s"}`):!plm.ready?"Not checked":x.gone?"Deleted on Spotify":"Not on Spotify"}</span></div><div class="plx-act"></div>`;
+  const act=d.querySelector(".plx-act"), btn=(t,fn,cls="secondary")=>{const b=document.createElement("button"); b.type="button"; b.className=cls; b.textContent=t; b.disabled=any; b.onclick=fn; act.appendChild(b); return b;};
+  if(busy){ act.innerHTML='<span class="sub" id="plBusy">Working...</span>'; return d; }
+  if(x.state==="app"&&plm.ready) btn("Add to Spotify",()=>plAddToSpotify(x),""); else if(x.state==="spotify"&&!x.smart) btn("Add to app",()=>{plm.open=plm.open===x.key?"":x.key;renderPlaylistsPage();},""); else if(L) btn(`${L} to sync`,()=>openTool("syncHubBtn"),"");
+  const more=btn(plm.open===x.key+"+"?"Less":"More",()=>{plm.open=plm.open===x.key+"+"?"":x.key+"+";renderPlaylistsPage();}); more.setAttribute("aria-expanded",plm.open===x.key+"+"); more.setAttribute("aria-label","More options for "+x.name);
+  if(plm.open===x.key) d.appendChild(plImportForm(x)); if(plm.open===x.key+"+") d.appendChild(plMoreRow(x)); return d;
+}
+function plImportForm(x){
+  const f=document.createElement("form"); f.className="plx-form"; f.innerHTML=`<label>Name in the app <input name="n" value="${escapeHtml(plFreeName(x.name))}"></label><label class="ck"><input type="checkbox" name="s" checked> Add its songs that aren't in your library yet</label><label>Songs you have that are not in it <select name="o" class="chip-select"><option value="">leave unrated</option><option value="Orange">mark Orange</option><option value="Red">mark Red</option></select></label><div class="sub">Its songs become Green. Spotify is not changed.</div><button>Add to app</button>`;
+  f.onsubmit=e=>{ e.preventDefault(); plAddToApp(x,f.n.value.trim(),f.s.checked,f.o.value); }; return f;
+}
+function plFreeName(n){ n=String(n).trim()||"Playlist"; let k=n,i=2; while(headers.includes(k)) k=`${n} (${i++})`; return k; }
+function plMoreRow(x){
+  const r=document.createElement("div"); r.className="plx-more"; const b=(t,fn,danger)=>{const e=document.createElement("button"); e.type="button"; e.className="secondary"+(danger?" danger":""); e.textContent=t; e.onclick=fn; r.appendChild(e);};
+  if(x.sp) b("Open in Spotify",()=>window.open("https://open.spotify.com/playlist/"+x.sp.id,"_blank","noopener"));
+  if(x.col){ b("Rank with Versus",()=>{openTool("versusBtn"); $("vsPlaylist").value=x.col; $("vsPlaylist").dispatchEvent(new Event("change"));}); if(x.sp&&!x.followed) b("Order & shuffle",()=>{openTool("orderBtn"); $("orderPlaylist").value=x.col; applyOrderPreset();}); b(x.shown?"Hide in the editor":"Show in the editor",async()=>{await setPlaylistVisible(x.col,!x.shown);renderPlaylistsPage();}); }
+  if(x.col&&plm.ready){ const s=document.createElement("select"); s.className="chip-select"; s.setAttribute("aria-label","Connect to a Spotify playlist"); s.appendChild(new Option(x.sp?"Connect to a different playlist...":"Connect to one I already have...","")); playlistRowsAll().filter(y=>y.state==="spotify"&&!y.smart).forEach(y=>s.appendChild(new Option(y.name+(y.followed?" (not yours)":""),y.sp.id))); s.onchange=async()=>{ if(!s.value) return; spotifyLinks[x.col]=s.value; hub.plan=null; hub.live=null; try{ await saveRoleConfig(); msg($("plMsg"),`✓ "${x.col}" is connected now. Press Sync to compare the songs.`,"ok"); }catch(e){ msg($("plMsg"),"Could not save: "+e.message,"err"); } plm.open=""; renderPlaylistsPage(); }; r.appendChild(s); }
+  if(x.col) b("Remove from the app",()=>plRemoveFromApp(x),true); if(x.sp&&!x.followed) b("Delete on Spotify",()=>plDeleteOnSpotify(x),true); return r;
+}
+async function plRun(key,text,fn){ if(plm.busy) return; if(hub.busy){ msg($("plMsg"),"Sync is still working. Try again in a moment.","err"); return; } plm.busy=key; plm.open=""; msg($("plMsg"),""); renderPlaylistsPage(); const say=t=>{const e=$("plBusy"); if(e&&t) e.textContent=t;}; say(text); try{ await fn(say); }catch(e){ console.error(e); msg($("plMsg"),e.message,"err"); } finally{ plm.busy=""; renderPlaylistsPage(); renderSyncStatus(); } }
+async function plMakeOnSpotify(col,say){
+  if(!(await spotifyReady())) throw new Error("Connect Spotify first."); const c=headers.indexOf(col), greens=rows.slice(1).filter(r=>colorFromCell(r[c])==="Green"), uris=new Map(), missing=[]; let k=0;
+  for(const r of greens){ k++; const keys=spotifyMembershipKeysFromMaster(r); let uri=keys.map(q=>spotifyUriByKey.get(q)).find(Boolean); if(!uri){ say(`Finding songs ${k}/${greens.length}...`); uri=(await findSpotifyTrackForRow(r))?.uri; if(uri) keys.forEach(q=>spotifyUriByKey.set(q,uri)); } const t=String(r[headers.indexOf("Track Name")]??""); if(uri) uris.set(uri,t); else missing.push(t); }
+  say("Creating it on Spotify..."); const pl=await spotifyApi("/me/playlists",{method:"POST",body:JSON.stringify({name:col,public:false,collaborative:false,description:"Made with Music Organizer"})}); if(!pl?.id) throw new Error("Spotify did not create the playlist.");
+  spotifyLinks[col]=pl.id; rememberCreatedPlaylist({...pl,owner:pl.owner||{}}); changeHistory.push({type:"spotify-create",playlistId:pl.id,playlistName:col,count:uris.size,savedAt:new Date().toISOString()}); changeHistory=changeHistory.slice(-100); saveChangeHistory(); renderChangeHistory();
+  const L=[...uris.keys()]; try{ for(let i=0;i<L.length;i+=100){ say(`Adding songs ${Math.min(i+100,L.length)}/${L.length}...`); await spotifyApi(`/playlists/${encodeURIComponent(pl.id)}/items`,{method:"POST",body:JSON.stringify({uris:L.slice(i,i+100)})}); } }catch(e){ throw new Error(`"${col}" was created on Spotify, but not every song got in (${e.message}). Press Sync to add the rest.`); }
+  finally{ await saveRoleConfig().catch(e=>console.warn(e)); }
+  say("Updating Excel..."); try{ const tracks=await fetchSpotifyPlaylistTracks(pl); await refreshTabFor(col,pl,tracks); const tab=playlistSheetMap[pl.id]; Object.keys(playlistSheetMap).forEach(id=>{if(id!==pl.id&&playlistSheetMap[id]===tab) delete playlistSheetMap[id];}); setMembershipFromTracks(col,tracks); await saveRoleConfig(); }catch(e){ console.warn("tab",e); }
+  hub.plan=null; hub.live=null; await spotifyLoadPlaylists(); const p=playlistSpotifyCache.find(y=>y.id===pl.id); if(p&&spTotal(p)===null) p.items={total:uris.size}; return {n:uris.size,missing};
+}
+function plAddToSpotify(x){ if(!confirm(`Create "${x.col}" on Spotify as a private playlist with its ${x.green} Green song${x.green===1?"":"s"}?`)) return; plRun(x.key,"Starting...",async say=>{ const r=await plMakeOnSpotify(x.col,say); msg($("plMsg"),`✓ "${x.col}" is on Spotify now with ${r.n} song${r.n===1?"":"s"}.`+(r.missing.length?` Not found on Spotify: ${r.missing.slice(0,8).join(", ")}${r.missing.length>8?"...":""}`:""),"ok"); }); }
+function plAddToApp(x,name,songs,others){
+  if(!name){ msg($("plMsg"),"Give it a name.","err"); return; } if(headers.includes(name)){ msg($("plMsg"),`"${name}" is already used in Excel. Pick another name.`,"err"); return; }
+  plRun(x.key,"Starting...",async say=>{ const st=$("importPlStatus"), t=setInterval(()=>say(st.textContent),300), before=rows.length; try{ const ok=await importPlaylist({pl:x.sp,name,addSongs:songs,others}); if(!ok) throw new Error($("importPlMsg").textContent||"It was not added."); }finally{ clearInterval(t); } hub.plan=null; hub.live=null; msg($("plMsg"),`✓ "${name}" is in the app now.`+(rows.length>before?` ${rows.length-before} new song${rows.length-before===1?"":"s"} joined your library.`:""),"ok"); });
+}
+function plRemoveFromApp(x){ if(!confirm(`Remove "${x.col}" from the app?\n\nThis deletes its column in Excel, with its ratings. A backup is made first. The Spotify playlist is not touched.`)) return; plRun(x.key,"Removing...",async()=>{ const had=headers.length; await deletePlaylist(x.col,true); if(headers.length===had) throw new Error($("settingsMsg").textContent||"It was not removed.");
+  const id=linkedSpotifyId(x.col)||x.sp?.id, tab=id?playlistSheetMap[id]:""; delete spotifyLinks[x.col]; if(tab){ try{ await graph("/me/drive/root:/"+escapePath(CONFIG.workbookPath)+":/workbook/worksheets/"+encodeURIComponent(tab),{method:"DELETE"}); delete playlistSheetMap[id]; }catch(e){ console.warn(e); } } await saveRoleConfig(); invalidateMembershipIndex(); void loadExcelPlaylistMembership(); hub.plan=null; hub.live=null; msg($("plMsg"),`✓ "${x.col}" removed from the app. You can bring it back from Backups.`,"ok"); }); }
+function plDeleteOnSpotify(x){ plRun(x.key,"Deleting...",async()=>{ msg($("spotifyMsg"),""); await deleteSpotifyPlaylist(x.sp); const t=$("spotifyMsg"); if(t.textContent) msg($("plMsg"),t.textContent,t.classList.contains("err")?"err":"ok"); hub.plan=null; hub.live=null; }); }
+async function plCreateNew(e){
+  e.preventDefault(); const name=$("plNewName").value.trim(), sp=$("plNewSpotify").checked; if(!name) return; if(headers.includes(name)){ msg($("plMsg"),`"${name}" already exists.`,"err"); return; }
+  await plRun("new","",async()=>{ $("plStatus").textContent=`Creating "${name}"...`; try{ await freshMaster(); await addColumn(excelSafe(name)); headers[headers.length-1]=name; rows[0][headers.length-1]=name; playlistHeaders.push(name); playlistTrafficLights[name]=true; await saveRoleConfig(); renderPlaylistControls(); $("plNewName").value=""; if(sp) await plMakeOnSpotify(name,t=>{$("plStatus").textContent=t;}); msg($("plMsg"),`✓ "${name}" is ready${sp?" in the app and on Spotify":" in the app"}. Rate songs Green to fill it.`,"ok"); }finally{ $("plStatus").textContent=""; } });
+}
+
+// ===== V12.4 New from your artists =====
+let nr={sig:"",offset:0,seen:new Set(),items:[],busy:false};
+function nrArtists(col){ const m=new Map(), ai=headers.indexOf("Artist Name(s)"), cs=(col?[col]:playlistHeaders).map(h=>[h,headers.indexOf(h)]); for(let i=1;i<rows.length;i++){ const g=cs.filter(([,c])=>colorFromCell(rows[i][c])==="Green").map(x=>x[0]); if(!g.length) continue; String(rows[i][ai]??"").split(/[,;]/).map(x=>x.trim()).filter(Boolean).forEach(a=>{ const k=normalizeSpotifyText(a); if(!k) return; if(!m.has(k)) m.set(k,{a,k,n:0,pl:new Map()}); const e=m.get(k); e.n++; g.forEach(h=>e.pl.set(h,(e.pl.get(h)||0)+1)); }); } return [...m.values()].sort((x,y)=>y.n-x.n||x.a.localeCompare(y.a)); }
+async function nrFind(more=false){
+  if(nr.busy) return; const col=$("nrPlaylist").value, days=Number($("nrPeriod").value), sig=col+"|"+days, st=$("nrStatus"); msg($("nrMsg"),""); nr.busy=true; $("nrFindBtn").disabled=true; $("nrMoreBtn").classList.add("hidden");
+  if(!more||nr.sig!==sig) nr={...nr,sig,offset:0,seen:new Set(),items:[]};
+  try{
+    if(!(await spotifyReady())) throw new Error("Connect Spotify first (Sync button at the top)."); const A=nrArtists(col), batch=A.slice(nr.offset,nr.offset+20); if(!A.length) throw new Error("Rate some songs Green first, so I know your artists.");
+    const now=new Date(), from=new Date(now.getTime()-days*864e5), iso=dayKey(from), yr=from.getFullYear()===now.getFullYear()?String(now.getFullYear()):`${from.getFullYear()}-${now.getFullYear()}`; let done=0, failed=0, lastErr="";
+    await mapWithConcurrency(batch,3,async x=>{ try{ (await spotifySearchTracks(`artist:"${x.a.replace(/"/g,"")}" year:${yr}`,1)).forEach(t=>{ const d=String(t.album?.release_date||""); if(!t.uri||d.length<4||d<iso.slice(0,d.length)||!(t.artists||[]).some(z=>normalizeSpotifyText(z.name)===x.k)) return; const id=looseTitle(t.name)+"|"+normalizeSpotifyText(t.artists[0].name); if(nr.seen.has(id)||nr.seen.has(t.uri)||masterMatchForSpotifyTrack(t)) return; nr.seen.add(id); nr.seen.add(t.uri); nr.items.push({t,d,x}); }); }catch(e){ failed++; lastErr=e.message; } st.textContent=`Checking your artists ${++done}/${batch.length}...`; });
+    if(failed===batch.length) throw new Error(lastErr); nr.offset+=batch.length; nr.items.sort((a,b)=>b.d.localeCompare(a.d)); nrRender(col);
+    st.textContent=`${nr.items.length?`${nr.items.length} new song${nr.items.length===1?"":"s"}`:"Nothing new"} from your top ${nr.offset} artists.`+(failed?` ${failed} could not be checked.`:""); $("nrMoreBtn").classList.toggle("hidden",nr.offset>=A.length);
+  }catch(e){ st.textContent=""; msg($("nrMsg"),e.message,"err"); } finally{ nr.busy=false; $("nrFindBtn").disabled=false; }
+}
+function nrRender(col){
+  const box=$("nrList"); box.innerHTML=""; nr.items.forEach(o=>{ const {t,d,x}=o, best=col||[...x.pl].sort((a,b)=>b[1]-a[1])[0]?.[0]||"", cv=trackCoverUrl(t), el=document.createElement("div"); el.className="result nr-row"; const when=d.length===10?new Date(d+"T12:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):d;
+    el.innerHTML=`${cv?`<img class="thumb" src="${escapeHtml(cv)}" alt="" loading="lazy">`:'<div class="thumb"></div>'}<div class="nr-t"><div class="song">${escapeHtml(t.name)}</div><div class="artist">${escapeHtml((t.artists||[]).map(a=>a.name).join(", "))}</div><div class="sub">${escapeHtml(when)} · ${x.n} Green${x.n===1?"":"s"} by ${escapeHtml(x.a)}</div></div><div class="nr-b"><a href="https://open.spotify.com/track/${escapeHtml(t.uri.split(":").pop())}" target="_blank" rel="noopener" aria-label="Listen to ${escapeHtml(t.name)} on Spotify">▶ Listen</a><button type="button" class="secondary" data-a="add">Add to library</button><button type="button" data-a="green">Green in ${escapeHtml(best)}</button></div>`;
+    const bs=el.querySelectorAll("button"), off=l=>{bs.forEach(b=>b.disabled=true);el.classList.add("done");bs[1].textContent=l;bs[0].style.display="none";}; if(o.done) off(o.done);
+    bs.forEach(b=>b.onclick=async()=>{ bs.forEach(y=>y.disabled=true); try{ const i=await addTrackToMaster(t); const C=activityLog.counters||(activityLog.counters={}); C.discover=(C.discover||0)+1; if(b.dataset.a==="green"){ const c=headers.indexOf(best), before=[...rows[i]]; await updateCell(i,c,"Green"); await updateFill(i,c,"Green"); rows[i][c]="Green"; historyNote="new release"; addChangeHistory(before,rows[i]); historyNote=""; queuePendingPlaylistUpdate(rows[i]); spotifyDiffFor(before,rows[i]).forEach(z=>spTodo.set(z.id,z)); renderSyncStatus(); } else saveRoleConfig().catch(()=>{}); o.done=b.dataset.a==="green"?"✓ Green in "+best:"✓ In your library"; off(o.done); }catch(e){ msg($("nrMsg"),"Could not add: "+e.message,"err"); bs.forEach(y=>y.disabled=false); } }); box.appendChild(el); });
+  if(!nr.items.length) box.innerHTML='<div class="empty">Nothing you don\'t already have. Try a longer period or more artists.</div>';
+}
+function nrOpen(){ const s=$("nrPlaylist"), cur=s.value; s.innerHTML='<option value="">All my playlists</option>'; playlistHeaders.forEach(h=>s.appendChild(new Option(h,h))); s.value=cur; if(!nr.items.length&&!nr.busy) nrFind(); }
+
+// ===== V12.4 Mood calendar (stored next to the settings, cell A3) =====
+let moodLog={d:{}}, moodSel="", moodLoaded=false;
+const MOOD_LIGHT=["#257de0","#f47230","#00b894","#f2a600","#ee7fac","#008a17","#6a4ce2","#ec4647"], MOOD_DARK=["#338ced","#e76624","#00a888","#d28e05","#e24d8b","#0aac23","#9887ef","#eb6263"];
+function moodBackfill(){ if(moodLog.b) return; moodLog.b=1; const mi=headers.indexOf("Mood"); if(mi<0) return; changeHistory.forEach(x=>{ if(x.type!=="excel"||x.undone||x.note==="undo") return; const i=selectionIndexOfKey(x.key); if(i<1) return; const k=dayKey(new Date(x.savedAt)), o=moodLog.d[k]||(moodLog.d[k]={}); catTokens(rows[i][mi]).forEach(m=>{o[m]=(o[m]||0)+1;}); }); }
+function moodTrack(row){ const mi=headers.indexOf("Mood"); if(mi<0) return; const k=dayKey(), o=moodLog.d[k]||(moodLog.d[k]={}); catTokens(row[mi]).forEach(m=>{o[m]=(o[m]||0)+1;}); }
+function moodPacked(){ const ks=Object.keys(moodLog.d).sort().slice(-400), today=dayKey(), d={}; ks.forEach(k=>{ const e=Object.entries(moodLog.d[k]).sort((a,b)=>b[1]-a[1]); if(e.length) d[k]=Object.fromEntries(k===today?e:e.slice(0,3)); }); const all=Object.keys(d).sort(); let s=JSON.stringify({b:moodLog.b||0,d}); while(s.length>30000&&all.length){ all.splice(0,30).forEach(k=>delete d[k]); s=JSON.stringify({b:moodLog.b||0,d}); } return s; }
+function moodColor(m){ const i=settingsOptions("Mood").filter(Boolean).indexOf(m); return i>=0&&i<8?(document.body.classList.contains("dark")?MOOD_DARK:MOOD_LIGHT)[i]:"var(--muted)"; }
+function moodDay(k){ const n=activityLog.days?.[k]||0, m=Object.entries(moodLog.d[k]||{}).sort((a,b)=>b[1]-a[1]); return {n:Math.max(n,m.length?1:0),m}; }
+function moodText(k){ const {n,m}=moodDay(k), d=new Date(k+"T12:00:00").toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"}); return n?`${d}: ${n} rating${n===1?"":"s"}`+(m.length?`, mostly ${m[0][0]}`+(m.length>1?` (also ${m.slice(1,3).map(x=>x[0]).join(", ")})`:""):""):`${d}: nothing rated`; }
+function renderMoodCalendar(id,weeks){
+  const box=$(id); if(!box) return; const end=new Date(); end.setHours(12,0,0,0); const start=new Date(end); start.setDate(start.getDate()-((start.getDay()+6)%7)-7*(weeks-1)); const cells=[], months=[], used=new Map(); let max=1, any=0; for(const k in activityLog.days||{}) max=Math.max(max,activityLog.days[k]); let pm=-1;
+  for(let w=0;w<weeks;w++) for(let r=0;r<7;r++){ const d=new Date(start); d.setDate(d.getDate()+w*7+r); if(d>end) continue; const k=dayKey(d), x=moodDay(k); if(r===0&&d.getMonth()!==pm){ if(pm!==-1||w===0) months.push([w,d.toLocaleDateString(undefined,{month:"short"})]); pm=d.getMonth(); } if(x.n) any++; const top=x.m[0]?.[0]; if(top) used.set(top,(used.get(top)||0)+1);
+    const lvl=!x.n?0:x.n>=max*.5?1:x.n>=max*.15?.75:.5; cells.push(`<button type="button" class="mc${x.n?"":" z"}" data-k="${k}" style="grid-column:${w+1};grid-row:${r+2}${x.n?`;--c:${top?moodColor(top):"var(--muted)"};--o:${lvl}`:""}" title="${escapeHtml(moodText(k))}" aria-label="${escapeHtml(moodText(k))}" tabindex="${x.n?0:-1}"></button>`); }
+  const opts=settingsOptions("Mood").filter(Boolean), leg=[...used.keys()].filter(m=>opts.indexOf(m)>=0&&opts.indexOf(m)<8).sort((a,b)=>opts.indexOf(a)-opts.indexOf(b)), other=[...used.keys()].some(m=>!leg.includes(m));
+  box.innerHTML=`<div class="mc-scroll"><div class="mc-grid" style="grid-template-columns:repeat(${weeks},1fr)">${months.filter(([w],i)=>!(months[i+1]&&months[i+1][0]-w<3)).map(([w,t])=>`<span class="mc-m" style="grid-column:${w+1} / span 3">${t}</span>`).join("")}${cells.join("")}</div></div><div class="mc-leg">${leg.map(m=>`<span><i style="background:${moodColor(m)}"></i>${escapeHtml(m)}</span>`).join("")}${other||any?`<span><i style="background:var(--muted)"></i>${other?"Other mood or none":"No mood set"}</span>`:""}</div><div class="mc-say sub">${any?"Pick a day to see it.":"Rate a few songs and your days show up here, colored by their main mood."}</div>`;
+  const say=box.querySelector(".mc-say"); box.querySelectorAll(".mc").forEach(b=>{ b.onmouseenter=b.onfocus=b.onclick=()=>{say.textContent=moodText(b.dataset.k);}; }); const sc=box.querySelector(".mc-scroll"); sc.scrollLeft=sc.scrollWidth;
+}
+
+function setupV124(){
+  $("navHome").onclick=goHome; $("brandHome").onclick=goHome; $("plBtn").onclick=()=>toggleSection("plBtn","plPanel",openPlaylists); $("homePl").onclick=()=>openTool("plBtn"); $("closePlBtn").onclick=goHome;
+  $("plSearch").addEventListener("input",renderPlaylistsPage); $("plNewForm").onsubmit=plCreateNew; $("plConnect").onclick=()=>$("hubConnectBtn").click(); $("plSync").onclick=()=>openTool("syncHubBtn"); $("plNewToggle").onclick=()=>{ const f=$("plNewForm"); f.classList.toggle("hidden"); if(!f.classList.contains("hidden")) $("plNewName").focus(); };
+  $("nrBtn").onclick=()=>toggleSection("nrBtn","nrPanel",nrOpen); $("nrFindBtn").onclick=()=>nrFind(false); $("nrMoreBtn").onclick=()=>nrFind(true); $("nrPlaylist").onchange=$("nrPeriod").onchange=()=>nrFind(false); $("closeNrBtn").onclick=goHome;
+  [["qVersus","versusBtn"],["qAutofill","autofillBtn"],["qNew","nrBtn"],["homeDiscover","discoverBtn"],["homeSuggest","suggestBtn"],["homeListen","sessionBtn"]].forEach(([a,b])=>{$(a).onclick=()=>openTool(b);}); $("afNeedKeyBtn").onclick=()=>{openTool("settingsBtn"); setTimeout(()=>{$("aiKey").scrollIntoView({behavior:"smooth",block:"center"});$("aiKey").focus({preventScroll:true});},400);};
+  window.addEventListener("pagehide",()=>{ if(vsDirty) vsSave().catch(()=>{}); }); updatePage(); renderGreeting();
 }
 
 function syncToggleButton(buttonId,panelId){
@@ -4607,8 +4830,9 @@ function toggleSection(buttonId,panelId,openFn){
   syncToggleButton(buttonId,panelId);
   if(willOpen){ closeOtherTools(panelId); if(openFn)openFn(); if(!KEEP_OPEN.has(panelId)) setTimeout(()=>p.scrollIntoView({behavior:"smooth",block:"start"}),30); }
 }
+const TOOL_PANELS=[["plBtn","plPanel"],["nrBtn","nrPanel"],["syncHubBtn","syncPanel"],["versusBtn","versusPanel"],["sessionBtn","sessionPanel"],["achBtn","achPanel"],["quickMixBtn","quickMixPanel"],["staleBtn","stalePanel"],["helpBtn","helpPanel"],["backupBtn","backupPanel"],["discoverBtn","discoverPanel"],["autofillBtn","autofillPanel"],["orphanBtn","orphanPanel"],["recapBtn","recapPanel"],["overlapBtn","overlapPanel"],["activityBtn","activityPanel"],["smartBtn","smartPanel"],["healthBtn","healthPanel"],["albumBtn","albumPanel"],["artistBtn","artistPanel"],["suggestBtn","suggestPanel"],["orderBtn","orderPanel"],["statsBtn","statsPanel"],["mismatchBtn","mismatchPanel"],["bulkEditBtn","bulkPanel"],["reviewBtn","reviewPanel"],["spotifyUpdateBtn","spotifyUpdatePanel"],["membershipCheckBtn","membershipCheckPanel"],["addSongOpenBtn","addSongPanel"],["spotifyBtn","spotifyPanel"],["settingsBtn","settingsPanel"],["latestChangesBtn","latestChangesPanel"],["pendingSyncBtn","pendingSyncPanel"],["duplicatesBtn","duplicatesPanel"],["filterBtn","filterPanel"],["cleanupBtn","cleanupPanel"],["createPlaylistBtn","createPlaylistPanel"]];
 function syncAllToggleButtons(){
-  [["syncHubBtn","syncPanel"],["versusBtn","versusPanel"],["sessionBtn","sessionPanel"],["achBtn","achPanel"],["quickMixBtn","quickMixPanel"],["staleBtn","stalePanel"],["helpBtn","helpPanel"],["backupBtn","backupPanel"],["discoverBtn","discoverPanel"],["autofillBtn","autofillPanel"],["orphanBtn","orphanPanel"],["recapBtn","recapPanel"],["overlapBtn","overlapPanel"],["activityBtn","activityPanel"],["smartBtn","smartPanel"],["healthBtn","healthPanel"],["albumBtn","albumPanel"],["artistBtn","artistPanel"],["suggestBtn","suggestPanel"],["orderBtn","orderPanel"],["statsBtn","statsPanel"],["mismatchBtn","mismatchPanel"],["bulkEditBtn","bulkPanel"],["reviewBtn","reviewPanel"],["spotifyUpdateBtn","spotifyUpdatePanel"],["membershipCheckBtn","membershipCheckPanel"],["addSongOpenBtn","addSongPanel"],["spotifyBtn","spotifyPanel"],["settingsBtn","settingsPanel"],["latestChangesBtn","latestChangesPanel"],["pendingSyncBtn","pendingSyncPanel"],["duplicatesBtn","duplicatesPanel"],["filterBtn","filterPanel"],["cleanupBtn","cleanupPanel"],["createPlaylistBtn","createPlaylistPanel"]].forEach(x=>syncToggleButton(x[0],x[1]));
+  TOOL_PANELS.forEach(x=>syncToggleButton(x[0],x[1]));
 }
 $("mainMenuBtn").onclick=()=>{const panel=$("topMenuPanel"),open=panel.classList.contains("hidden");panel.classList.toggle("hidden",!open);$("mainMenuBtn").classList.toggle("active",open);$("mainMenuBtn").setAttribute("aria-expanded",open?"true":"false");};
 document.addEventListener("click",e=>{const menu=$("topMenuPanel"),btn=$("mainMenuBtn");if(menu&&!menu.classList.contains("hidden")&&!menu.contains(e.target)&&e.target!==btn){menu.classList.add("hidden");btn.classList.remove("active");btn.setAttribute("aria-expanded","false");}});
@@ -4663,11 +4887,11 @@ setupShortcuts(); setupReviewSwipe();
 $("discoverBtn").onclick=()=>toggleSection("discoverBtn","discoverPanel",()=>{fillPlaylistPicker("discPlaylist");restorePick("discPlaylist");});
 $("discFindBtn").onclick=()=>discoverFind(false); $("discMoreBtn").onclick=()=>discoverFind(true); $("discQuery").addEventListener("keydown",e=>{if(e.key==="Enter")discoverFind(false);}); $("discPlaylist").addEventListener("change",()=>{$("discQuery").value="";try{localStorage.setItem("musicOrganizerPick_discPlaylist",$("discPlaylist").value);}catch{}});
 $("closeDiscoverBtn").onclick=()=>{$("discoverPanel").classList.add("hidden");syncToggleButton("discoverBtn","discoverPanel")};
-$("nowToggleBtn").onclick=()=>{setNowOn(!$("nowBar")||!nowOn);};
+$("nowToggleBtn").onclick=()=>{setNowOn(!nowOn);nowLabel();}; nowLabel();
 $("listenRange").onchange=renderListening;
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&nowOn)pollNowPlaying();});
 setTimeout(pollNowPlaying,1500);
-$("autofillBtn").onclick=()=>toggleSection("autofillBtn","autofillPanel",()=>{const sel=$("afFitPl"),cur=sel.value;sel.innerHTML='<option value="">Fill the fields above</option>';playlistHeaders.forEach(h=>sel.appendChild(new Option("Rate for: "+h,h)));sel.value=cur;afillSetup();}); $("afillFindBtn").onclick=aiAutofillFind; $("afillApplyBtn").onclick=aiAutofillApply;
+$("autofillBtn").onclick=()=>toggleSection("autofillBtn","autofillPanel",()=>{const sel=$("afFitPl"),cur=sel.value;sel.innerHTML='<option value="">Fill the fields above</option>';playlistHeaders.forEach(h=>sel.appendChild(new Option("Rate for: "+h,h)));sel.value=cur;afillSetup();$("afNeedKey").classList.toggle("hidden",aiEnabled());}); $("afillFindBtn").onclick=aiAutofillFind; $("afillApplyBtn").onclick=aiAutofillApply;
 $("closeAutofillBtn").onclick=()=>{$("autofillPanel").classList.add("hidden");syncToggleButton("autofillBtn","autofillPanel")};
 $("orphanBtn").onclick=()=>toggleSection("orphanBtn","orphanPanel",renderOrphans); $("orphanRefreshBtn").onclick=renderOrphans;
 $("closeOrphanBtn").onclick=()=>{$("orphanPanel").classList.add("hidden");syncToggleButton("orphanBtn","orphanPanel")};
@@ -4686,7 +4910,7 @@ $("smartBtn").onclick=()=>toggleSection("smartBtn","smartPanel",renderSmartList)
 $("smartNewBtn").onclick=()=>openSmartEditor(null); $("smartSyncAllBtn").onclick=syncAllSmart;
 $("closeSmartBtn").onclick=()=>{$("smartPanel").classList.add("hidden");syncToggleButton("smartBtn","smartPanel")};
 setupAISettings(); refreshAIButtons(); setupSearchExtras();
-$("sotdBtn").onclick=()=>{try{localStorage.removeItem("musicOrganizerSotdHidden");}catch{} renderSongOfTheDay(); window.scrollTo({top:0,behavior:"smooth"});};
+$("sotdBtn").onclick=()=>{goHome();try{localStorage.removeItem("musicOrganizerSotdHidden");}catch{} renderSongOfTheDay(); window.scrollTo({top:0,behavior:"smooth"});};
 $("healthBtn").onclick=()=>toggleSection("healthBtn","healthPanel",renderHealth); $("healthRefreshBtn").onclick=renderHealth;
 $("closeHealthBtn").onclick=()=>{$("healthPanel").classList.add("hidden");syncToggleButton("healthBtn","healthPanel")};
 setupMenuGroups();
@@ -4763,10 +4987,11 @@ $("saveBtn").onclick=save;$("deleteSongBtn").onclick=deleteSong;$("cancelBtn").o
 $("reloadBtn").onclick=async()=>{try{invalidateMembershipIndex();await loadWorkbook();msg($("saveMsg"),"Reloaded workbook.","ok")}catch(e){msg($("saveMsg"),e.message,"err")}};
 renderPendingChanges();
 setupV123();
+setupV124();
 syncAllToggleButtons();
 $("logoutBtn").onclick=async()=>{await msalApp.logoutRedirect({account,postLogoutRedirectUri:"https://nicolas-barrera.github.io/music-organizer/"});};
 function applyDarkMode(){const on=localStorage.getItem("musicOrganizerDarkMode")==="1";document.body.classList.toggle("dark",on);const b=$("darkModeBtn");if(b)(b.querySelector("b")||b).textContent=on?"☀ Light Mode":"☾ Dark Mode";}
-$("darkModeBtn").onclick=()=>{const on=!document.body.classList.contains("dark");localStorage.setItem("musicOrganizerDarkMode",on?"1":"0");applyDarkMode();};
+$("darkModeBtn").onclick=()=>{const on=!document.body.classList.contains("dark");localStorage.setItem("musicOrganizerDarkMode",on?"1":"0");applyDarkMode();renderHomeSoon();if(!$("activityPanel").classList.contains("hidden"))renderMoodCalendar("actMood",53);};
 applyDarkMode();
 (async()=>{ const handled=await spotifyHandleCallback(); if(!handled&&!spotifyRestoreToken()) spotifyRefreshNow().then(ok=>{if(ok)pollNowPlaying();}); initAuth(); })();
 </script>
